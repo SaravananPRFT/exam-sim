@@ -338,6 +338,8 @@ export default function LobbyPage() {
   }
 
   const activeCert = certs.find(c => c.id === activeCertId)
+  const mockSets = sets.filter(s => !s.id.startsWith('domain-'))
+  const domainSets = sets.filter(s => s.id.startsWith('domain-'))
   const totalQuestions = sets.reduce((n, s) => n + s.questionCount, 0)
 
   const tabs = [
@@ -468,18 +470,73 @@ export default function LobbyPage() {
                 </div>
               )}
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-              {sets.map(set => (
-                <SetCard
-                  key={set.id}
-                  set={set}
-                  certId={activeCertId}
-                  selected={selectedSetIds.has(set.id)}
-                  onToggle={() => toggleSetSelection(set.id)}
-                  onStart={mode => startSingleSet(set, mode)}
-                />
-              ))}
-            </div>
+
+            {/* Full Mock Exams */}
+            {mockSets.length > 0 && (
+              <section className="mb-10">
+                <div className="flex items-center gap-3 mb-4">
+                  <h2 className="text-sm font-bold text-gray-700 uppercase tracking-widest">Full Mock Exams</h2>
+                  <span className="text-xs bg-slate-100 text-slate-500 px-2 py-0.5 rounded-full">
+                    {mockSets.length} sets · {mockSets.reduce((n, s) => n + s.questionCount, 0)}Q
+                  </span>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                  {mockSets.map(set => (
+                    <SetCard
+                      key={set.id}
+                      set={set}
+                      certId={activeCertId}
+                      selected={selectedSetIds.has(set.id)}
+                      onToggle={() => toggleSetSelection(set.id)}
+                      onStart={mode => startSingleSet(set, mode)}
+                    />
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {/* Domain Practice Sets */}
+            {domainSets.length > 0 && (
+              <section>
+                <div className="flex items-center gap-3 mb-4">
+                  <h2 className="text-sm font-bold text-gray-700 uppercase tracking-widest">Domain Practice Sets</h2>
+                  <span className="text-xs bg-indigo-100 text-indigo-600 px-2 py-0.5 rounded-full font-medium">
+                    {domainSets.length} domains · {domainSets.reduce((n, s) => n + s.questionCount, 0)}Q
+                  </span>
+                </div>
+                <p className="text-xs text-gray-400 mb-4">
+                  All questions from the full mock exams, grouped by domain for targeted practice.
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                  {domainSets.map(set => (
+                    <SetCard
+                      key={set.id}
+                      set={set}
+                      certId={activeCertId}
+                      selected={selectedSetIds.has(set.id)}
+                      onToggle={() => toggleSetSelection(set.id)}
+                      onStart={mode => startSingleSet(set, mode)}
+                    />
+                  ))}
+                </div>
+              </section>
+            )}
+
+            {/* Fallback: no domain sets generated yet */}
+            {domainSets.length === 0 && mockSets.length === 0 && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                {sets.map(set => (
+                  <SetCard
+                    key={set.id}
+                    set={set}
+                    certId={activeCertId}
+                    selected={selectedSetIds.has(set.id)}
+                    onToggle={() => toggleSetSelection(set.id)}
+                    onStart={mode => startSingleSet(set, mode)}
+                  />
+                ))}
+              </div>
+            )}
           </>
         ) : activeTab === 'builder' ? (
           <div className="max-w-2xl">
@@ -503,20 +560,44 @@ export default function LobbyPage() {
                   </button>
                 </div>
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                {sets.map(s => (
-                  <label key={s.id} className="flex items-center gap-2 text-sm cursor-pointer">
-                    <input
-                      type="checkbox"
-                      checked={selectedSetIds.has(s.id)}
-                      onChange={() => toggleSetSelection(s.id)}
-                      className="accent-indigo-600"
-                    />
-                    <span className="text-gray-700">{s.title}</span>
-                    <span className="text-gray-400 text-xs">({s.questionCount})</span>
-                  </label>
-                ))}
-              </div>
+              {mockSets.length > 0 && (
+                <>
+                  <div className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">Full Mock Exams</div>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 mb-4">
+                    {mockSets.map(s => (
+                      <label key={s.id} className="flex items-center gap-2 text-sm cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={selectedSetIds.has(s.id)}
+                          onChange={() => toggleSetSelection(s.id)}
+                          className="accent-indigo-600"
+                        />
+                        <span className="text-gray-700">{s.title}</span>
+                        <span className="text-gray-400 text-xs">({s.questionCount})</span>
+                      </label>
+                    ))}
+                  </div>
+                </>
+              )}
+              {domainSets.length > 0 && (
+                <>
+                  <div className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">Domain Practice Sets</div>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                    {domainSets.map(s => (
+                      <label key={s.id} className="flex items-center gap-2 text-sm cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={selectedSetIds.has(s.id)}
+                          onChange={() => toggleSetSelection(s.id)}
+                          className="accent-indigo-600"
+                        />
+                        <span className="text-gray-700">{s.title}</span>
+                        <span className="text-gray-400 text-xs">({s.questionCount})</span>
+                      </label>
+                    ))}
+                  </div>
+                </>
+              )}
               {selectedSetIds.size > 0 && (
                 <div className="mt-3 text-xs text-gray-500">
                   Pool: {totalSelectedQ} questions from {selectedSetIds.size} set(s)

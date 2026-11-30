@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CCAR-F Exam Cheatsheet</title>
+<style>
+:root {
+  --d1:#6d47d8;--d1-bg:#f0ecff;--d1-bd:#c4b5fd;
+  --d2:#0d7a6e;--d2-bg:#e6faf8;--d2-bd:#6ee7de;
+  --d3:#15803d;--d3-bg:#dcfce7;--d3-bd:#86efac;
+  --d4:#b45309;--d4-bg:#fef3c7;--d4-bd:#fcd34d;
+  --d5:#0369a1;--d5-bg:#e0f2fe;--d5-bd:#7dd3fc;
+  --trap:#b91c1c;--trap-bg:#fef2f2;--trap-bd:#fca5a5;
+  --mnem:#6d28d9;--mnem-bg:#f5f3ff;--mnem-bd:#c4b5fd;
+  --ok:#15803d;--ok-bg:#dcfce7;
+  --text:#1e293b;--muted:#64748b;--border:#e2e8f0;
+  --bg:#f1f5f9;--surface:#fff;
+  --radius:10px;--radius-sm:6px;
+  --shadow:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.05);
+  --shadow-lg:0 4px 16px rgba(0,0,0,.1);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:14px}
+body{font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+
+/* skip link */
+.skip{position:absolute;top:-100%;left:12px;z-index:9999;background:var(--d1);color:#fff;padding:8px 16px;border-radius:0 0 6px 6px;font-weight:700;text-decoration:none;font-size:13px}
+.skip:focus{top:0}
+
+/* layout */
+.wrap{display:flex;min-height:100vh}
+
+/* ── sidebar ── */
+.sidebar{width:240px;flex-shrink:0;position:fixed;top:0;left:0;bottom:0;overflow-y:auto;background:var(--surface);border-right:1px solid var(--border);padding:0 0 16px;z-index:200}
+.sb-logo{padding:16px;border-bottom:1px solid var(--border);margin-bottom:8px}
+.sb-logo h1{font-size:13px;font-weight:800;color:var(--text)}
+.sb-logo p{font-size:11px;color:var(--muted);margin-top:2px}
+.sb-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);padding:8px 16px 4px}
+.sb-link{display:flex;align-items:center;gap:8px;padding:7px 12px;margin:0 6px;border-radius:var(--radius-sm);font-size:12.5px;font-weight:500;color:var(--text);text-decoration:none;cursor:pointer;transition:background .12s,color .12s;border:none;background:none;width:calc(100% - 12px);text-align:left}
+.sb-link:hover{background:var(--bg)}
+.sb-link.active{background:var(--d1-bg);color:var(--d1);font-weight:700}
+.sb-link:focus-visible{outline:2px solid var(--d1);outline-offset:-1px;border-radius:var(--radius-sm)}
+.sb-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.sb-wt{margin-left:auto;font-size:10px;font-weight:700;opacity:.7}
+.sb-divider{height:1px;background:var(--border);margin:6px 14px}
+.sb-link.btn-link{color:var(--muted);font-size:12px}
+
+/* ── mobile nav ── */
+.mob-nav{display:none;position:sticky;top:0;z-index:100;background:var(--surface);border-bottom:1px solid var(--border);padding:8px 12px;overflow-x:auto;gap:6px;align-items:center;white-space:nowrap;box-shadow:var(--shadow)}
+.mob-nav a{font-size:11.5px;font-weight:700;padding:5px 12px;border-radius:20px;text-decoration:none;color:#fff;flex-shrink:0}
+@media(max-width:768px){.sidebar{display:none}.mob-nav{display:flex}.main{margin-left:0!important}}
+
+/* ── main ── */
+.main{flex:1;margin-left:240px;padding:20px;max-width:1000px}
+
+/* ── page header ── */
+.page-hd{background:linear-gradient(135deg,#1e293b,#2d3748);color:#fff;border-radius:var(--radius);padding:22px 24px;margin-bottom:16px;box-shadow:var(--shadow-lg)}
+.page-hd h1{font-size:18px;font-weight:800;letter-spacing:-.4px}
+.page-hd .sub{color:#94a3b8;font-size:12px;margin-top:3px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.chip{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:20px;padding:5px 12px;font-size:12px;font-weight:600}
+.chip strong{color:#93c5fd}
+.wbar{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;align-items:center}
+.wpill{border-radius:20px;padding:4px 12px;font-size:11.5px;font-weight:700;color:#fff}
+
+/* ── global controls ── */
+.gctrl{display:flex;gap:8px;justify-content:flex-end;margin-bottom:12px}
+.btn{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:var(--radius-sm);padding:7px 14px;font-size:12px;font-weight:600;cursor:pointer;transition:background .12s;display:inline-flex;align-items:center;gap:5px}
+.btn:hover{background:var(--bg)}
+.btn:focus-visible{outline:2px solid var(--d1);outline-offset:2px;border-radius:var(--radius-sm)}
+
+/* ── sections ── */
+.sec{background:var(--surface);border-radius:var(--radius);border:1px solid var(--border);margin-bottom:14px;overflow:hidden;box-shadow:var(--shadow)}
+.sec-hd{display:flex;align-items:center;gap:11px;padding:13px 16px;cursor:pointer;user-select:none;border:none;background:none;width:100%;text-align:left;transition:background .12s}
+.sec-hd:hover{background:var(--bg)}
+.sec-hd:focus-visible{outline:2px solid var(--d1);outline-offset:-2px}
+.sec-icon{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;color:#fff;flex-shrink:0}
+.sec-info{flex:1;min-width:0}
+.sec-info h2{font-size:14.5px;font-weight:800}
+.sec-info p{font-size:11.5px;color:var(--muted);margin-top:1px}
+.sec-badges{display:flex;gap:7px;align-items:center;flex-shrink:0}
+.wbadge{border-radius:20px;padding:4px 11px;font-size:12px;font-weight:700;color:#fff}
+.chev{width:18px;height:18px;color:var(--muted);flex-shrink:0;transition:transform .25s ease}
+.sec-hd[aria-expanded=false] .chev{transform:rotate(-90deg)}
+.sec-body{overflow:hidden;transition:max-height .35s ease}
+.sec-inner{padding:0 16px 16px}
+
+/* ── tabs ── */
+.tabs{display:flex;gap:1px;margin-bottom:12px;border-bottom:1px solid var(--border);overflow-x:auto}
+.tab{padding:8px 14px;font-size:12px;font-weight:600;color:var(--muted);border:none;background:none;cursor:pointer;border-bottom:2px solid transparent;transition:color .12s,border-color .12s;white-space:nowrap;flex-shrink:0}
+.tab:hover{color:var(--text)}
+.tab.on{color:var(--text);border-bottom-color:currentColor}
+.tab:focus-visible{outline:2px solid var(--d1);outline-offset:-1px}
+.pane{display:none}
+.pane.on{display:block}
+
+/* ── cards ── */
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+@media(max-width:620px){.cg{grid-template-columns:1fr}}
+.card{border-radius:var(--radius-sm);border:1px solid var(--border);padding:11px 13px;background:var(--bg)}
+.card.trap{background:var(--trap-bg);border-color:var(--trap-bd)}
+.card.mnem{background:var(--mnem-bg);border-color:var(--mnem-bd)}
+.card-hd{font-size:10.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;margin-bottom:9px}
+.card.trap .card-hd{color:var(--trap)}
+.card.mnem .card-hd{color:var(--mnem)}
+
+/* ── flow table ── */
+.ft{width:100%;border-collapse:collapse;font-size:12.5px}
+.ft td{padding:6px 8px;vertical-align:top;border-bottom:1px solid rgba(0,0,0,.05)}
+.ft tr:last-child td{border-bottom:none}
+.ft tr:nth-child(even) td{background:rgba(0,0,0,.025)}
+.ft .cond{font-weight:700;white-space:nowrap;color:#374151;padding-right:4px;min-width:170px}
+.ft .arr{color:#9ca3af;font-size:11px;padding:6px 2px;white-space:nowrap}
+.ft .ans{color:var(--text)}
+.good{color:var(--ok);font-weight:600}
+.bad{color:var(--trap);font-weight:600}
+code{background:rgba(0,0,0,.07);border-radius:3px;padding:1px 5px;font-family:ui-monospace,'Cascadia Code',monospace;font-size:11px}
+
+/* ── concept table ── */
+.ct{width:100%;border-collapse:collapse;font-size:12.5px}
+.ct th{background:rgba(0,0,0,.05);padding:6px 8px;text-align:left;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.3px;color:var(--muted)}
+.ct td{padding:6px 8px;vertical-align:top;border-bottom:1px solid rgba(0,0,0,.05)}
+.ct tr:last-child td{border-bottom:none}
+.ct td:first-child{font-weight:700;white-space:nowrap}
+
+/* ── trap items ── */
+.tl{display:flex;flex-direction:column;gap:7px}
+.ti{background:rgba(255,255,255,.75);border-left:3px solid var(--trap);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:8px 11px;font-size:12.5px}
+.ti .w{color:var(--trap);font-weight:700}
+.ti .r{color:var(--ok);font-size:11.5px;margin-top:2px}
+
+/* ── mnem items ── */
+.ml{display:flex;flex-direction:column;gap:9px}
+.mi{background:rgba(255,255,255,.7);border-radius:var(--radius-sm);border:1px solid rgba(109,40,217,.15);padding:9px 11px;font-size:12.5px}
+.mi .lbl{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--mnem);margin-bottom:3px}
+.mi .acr{font-size:14px;font-weight:900;color:var(--mnem);letter-spacing:1px;display:block;margin-bottom:3px}
+
+/* ── tips grid ── */
+.tg{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.ti2{background:var(--surface);border-left:3px solid #6366f1;border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:8px 12px;font-size:12.5px;box-shadow:var(--shadow)}
+
+/* ── scenarios ── */
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:9px}
+.sc{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;box-shadow:var(--shadow)}
+.sc-num{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
+.sc-name{font-size:13px;font-weight:700;margin:4px 0}
+.sc-tags{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.sc-tag{font-size:10.5px;font-weight:700;border-radius:4px;padding:2px 7px}
+
+/* ── master traps ── */
+.mtg{columns:2;gap:12px}
+@media(max-width:620px){.mtg{columns:1}}
+.mti{break-inside:avoid;background:var(--surface);border-left:3px solid var(--trap);border-radius:0 var(--radius-sm) var(--radius-sm) 0;padding:8px 11px;margin-bottom:8px;font-size:12px;box-shadow:var(--shadow)}
+.mti .dtag{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);display:block;margin-bottom:2px}
+.mti .mw{font-weight:700;color:var(--trap)}
+.mti .mr{color:var(--ok);font-size:11.5px;margin-top:2px;display:block}
+
+/* ── error table ── */
+.et{width:100%;border-collapse:collapse;font-size:12.5px}
+.et th{background:rgba(0,0,0,.05);padding:6px 8px;text-align:left;font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.3px;color:var(--muted)}
+.et td{padding:6px 8px;border-bottom:1px solid rgba(0,0,0,.05);vertical-align:top}
+.et tr:last-child td{border-bottom:none}
+.rt{color:var(--ok);font-weight:700}
+.fx{color:var(--trap);font-weight:700}
+
+/* ── note box ── */
+.nb{font-size:11.5px;padding:7px 9px;background:rgba(0,0,0,.03);border-radius:4px;color:var(--muted);margin-top:9px}
+.nb strong{color:var(--text)}
+
+footer{text-align:center;color:var(--muted);font-size:11px;padding:20px 0 28px}
+
+@media(prefers-reduced-motion:reduce){.sec-body,.chev,.tab{transition:none}html{scroll-behavior:auto}}
+@media print{.sidebar,.mob-nav,.gctrl{display:none!important}.main{margin:0;padding:8px}.sec-body{max-height:none!important}.pane{display:block!important}.tabs{display:none!important}}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to main content</a>
+
+<!-- mobile nav -->
+<nav class="mob-nav" aria-label="Domain navigation">
+  <a href="#overview" style="background:#334155">Overview</a>
+  <a href="#d1" style="background:#6d47d8">D1</a>
+  <a href="#d2" style="background:#0d7a6e">D2</a>
+  <a href="#d3" style="background:#15803d">D3</a>
+  <a href="#d4" style="background:#b45309">D4</a>
+  <a href="#d5" style="background:#0369a1">D5</a>
+  <a href="#scenarios" style="background:#334155">Scenarios</a>
+  <a href="#traps" style="background:#b91c1c">Traps</a>
+</nav>
+
+<div class="wrap">
+
+<!-- ── SIDEBAR ── -->
+<nav class="sidebar" aria-label="Page navigation">
+  <div class="sb-logo">
+    <h1>CCAR-F Cheatsheet</h1>
+    <p>60Q · 120 min · Pass 720/1000</p>
+  </div>
+  <div class="sb-label">Overview</div>
+  <a class="sb-link" href="#overview">📋 Exam Overview</a>
+  <a class="sb-link" href="#tips">⚡ Top 10 Tips</a>
+  <div class="sb-divider"></div>
+  <div class="sb-label">Domains</div>
+  <a class="sb-link" href="#d1"><span class="sb-dot" style="background:#6d47d8"></span>Agentic Architecture<span class="sb-wt">27%</span></a>
+  <a class="sb-link" href="#d2"><span class="sb-dot" style="background:#0d7a6e"></span>Tool Design &amp; MCP<span class="sb-wt">18%</span></a>
+  <a class="sb-link" href="#d3"><span class="sb-dot" style="background:#15803d"></span>Claude Code<span class="sb-wt">20%</span></a>
+  <a class="sb-link" href="#d4"><span class="sb-dot" style="background:#b45309"></span>Prompt Engineering<span class="sb-wt">20%</span></a>
+  <a class="sb-link" href="#d5"><span class="sb-dot" style="background:#0369a1"></span>Context &amp; Reliability<span class="sb-wt">15%</span></a>
+  <div class="sb-divider"></div>
+  <div class="sb-label">Quick Reference</div>
+  <a class="sb-link" href="#scenarios">🎭 Scenarios</a>
+  <a class="sb-link" href="#traps">⚠️ All Traps</a>
+  <div class="sb-divider"></div>
+  <button class="sb-link btn-link" onclick="expandAll()">↕ Expand All</button>
+  <button class="sb-link btn-link" onclick="collapseAll()">↕ Collapse All</button>
+</nav>
+
+<!-- ── MAIN ── -->
+<main class="main" id="main">
+
+  <!-- EXAM HEADER -->
+  <div class="page-hd" id="overview">
+    <h1>Claude Certified Architect — Foundations (CCAR-F)</h1>
+    <p class="sub">Quick Revision Cheatsheet · Based on official Exam Guide v1.0 (effective July 2026) · Beta exam</p>
+    <div class="chips">
+      <span class="chip">📋 <strong>60</strong> questions</span>
+      <span class="chip">⏱ <strong>120</strong> min</span>
+      <span class="chip">✅ Pass: <strong>720</strong> / 1000</span>
+      <span class="chip">📅 Valid: <strong>12 months</strong></span>
+      <span class="chip">🔄 Retake: <strong>14 days</strong> (1st fail) · <strong>30 days</strong> (2nd)</span>
+      <span class="chip">🎭 Scenarios: <strong>4 of 6</strong> per sitting</span>
+      <span class="chip">💰 <strong>$125</strong> · Pearson VUE</span>
+    </div>
+    <div class="wbar">
+      <span style="font-size:11px;color:#94a3b8;font-weight:600;margin-right:4px">WEIGHTS:</span>
+      <span class="wpill" style="background:#6d47d8">D1 · 27%</span>
+      <span class="wpill" style="background:#0d7a6e">D2 · 18%</span>
+      <span class="wpill" style="background:#15803d">D3 · 20%</span>
+      <span class="wpill" style="background:#b45309">D4 · 20%</span>
+      <span class="wpill" style="background:#0369a1">D5 · 15%</span>
+    </div>
+  </div>
+
+  <!-- TOP 10 TIPS -->
+  <div class="sec" id="tips">
+    <button class="sec-hd" aria-expanded="true" aria-controls="tips-b" onclick="toggle(this)">
+      <div class="sec-icon" style="background:#6366f1">⚡</div>
+      <div class="sec-info"><h2>Top 10 Exam Tips</h2><p>High-yield rules from the official study guide</p></div>
+      <svg class="chev" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0L5.21 8.27a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+    </button>
+    <div class="sec-body" id="tips-b" role="region" aria-label="Top 10 exam tips">
+      <div class="sec-inner">
+        <div class="tg">
+          <div class="ti2">Control the agent loop with <strong><code>stop_reason</code></strong> — never parse Claude's text to decide when to stop.</div>
+          <div class="ti2">For must-never-fail rules (security/money), use a <strong>deterministic PreToolUse hook</strong>, not CLAUDE.md or a prompt.</div>
+          <div class="ti2">Claude picks the wrong tool → fix the <strong>tool description first</strong>. Don't add routing layers.</div>
+          <div class="ti2"><strong>Batch API</strong> is NEVER right for real-time / blocking tasks — it has no latency SLA (up to 24 h).</div>
+          <div class="ti2">CI job hanging? You forgot the <strong><code>-p</code> / <code>--print</code></strong> non-interactive flag.</div>
+          <div class="ti2">Multi-agent coverage gaps → fix the <strong>coordinator's task decomposition</strong>, not the subagents.</div>
+          <div class="ti2">Guaranteed JSON shape → <strong>Structured Outputs / forced tool_choice</strong>. Business-rule validity → <strong>Pydantic + retry</strong>.</div>
+          <div class="ti2">Prompt caching: writes ≈ 1.25× input cost, reads ≈ 0.1×. <strong>Implementation details are out of scope.</strong></div>
+          <div class="ti2"><code>tool_result</code> content is <strong>untrusted data</strong> — a prompt-injection surface. Never treat it as system instructions.</div>
+          <div class="ti2">Tool errors must be returned as data (<code>is_error: true</code>), <strong>never raised as exceptions</strong> — so Claude can adapt and retry.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- global controls -->
+  <div class="gctrl">
+    <button class="btn" onclick="expandAll()">↕ Expand All Domains</button>
+    <button class="btn" onclick="collapseAll()">↕ Collapse All</button>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       D1 — Agentic Architecture (27%)
+  ═══════════════════════════════════════ -->
+  <div class="sec" id="d1">
+    <button class="sec-hd" aria-expanded="true" aria-controls="d1-b" onclick="toggle(this)">
+      <div class="sec-icon" style="background:#6d47d8">1</div>
+      <div class="sec-info">
+        <h2 style="color:#6d47d8">Agentic Architecture &amp; Orchestration</h2>
+        <p>Agentic loop, stop_reason, workflow patterns, hooks vs prompts, trust levels, state</p>
+      </div>
+      <div class="sec-badges"><span class="wbadge" style="background:#6d47d8">27% · ~16Q</span></div>
+      <svg class="chev" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0L5.21 8.27a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+    </button>
+    <div class="sec-body" id="d1-b" role="region" aria-label="Domain 1 content">
+      <div class="sec-inner">
+        <div class="tabs" role="tablist" aria-label="Domain 1 views">
+          <button class="tab on" role="tab" aria-selected="true" onclick="tab(this)">🔀 If → Then</button>
+          <button class="tab" role="tab" aria-selected="false" onclick="tab(this)">📋 Concepts</button>
+          <button class="tab" role="tab" aria-selected="false" onclick="tab(this)">⚠️ Traps</button>
+          <button class="tab" role="tab" aria-selected="false" onclick="tab(this)">🧠 Mnemonics</button>
+        </div>
+        <div class="pane on">
+          <div class="card">
+            <div class="card-hd" style="color:#6d47d8">🔀 Decision Flows — if this condition, choose this answer</div>
+            <table class="ft" aria-label="Domain 1 decision flows"><tbody>
+              <tr><td class="cond">Stop the agent loop?</td><td class="arr">→</td><td class="ans"><span class="good"><code>stop_reason == end_turn</code></span> — never parse Claude's text</td></tr>
+              <tr><td class="cond">Continue the loop?</td><td class="arr">→</td><td class="ans"><span class="good"><code>stop_reason == tool_use</code> or <code>pause_turn</code></span></td></tr>
+              <tr><td class="cond">Context truncated?</td><td class="arr">→</td><td class="ans"><span class="good">Handle <code>max_tokens</code></span> — do NOT ignore it</td></tr>
+              <tr><td class="cond">Must-never-fail rule?</td><td class="arr">→</td><td class="ans"><span class="good">PreToolUse hook + exit 2</span> (not CLAUDE.md)</td></tr>
+              <tr><td class="cond">Block before an action?</td><td class="arr">→</td><td class="ans"><span class="good">PreToolUse</span></td></tr>
+              <tr><td class="cond">Feedback after an action?</td><td class="arr">→</td><td class="ans"><span class="good">PostToolUse</span> (fires AFTER — cannot block)</td></tr>
+              <tr><td class="cond">High-stakes, irreversible?</td><td class="arr">→</td><td class="ans"><span class="good">Hook gate or Human-in-the-Loop approval</span></td></tr>
+              <tr><td class="cond">Multi-agent coverage gap?</td><td class="arr">→</td><td class="ans"><span class="good">Fix coordinator's task decomposition</span> — not the subagents</td></tr>
+              <tr><td class="cond">Subagent needs info?</td><td class="arr">→</td><td class="ans"><span class="good">Pass explicitly in the delegation prompt</span> — context is never inherited</td></tr>
+              <tr><td class="cond">Simple/deterministic/low-latency?</td><td class="arr">→</td><td class="ans"><span class="good">Single call or fixed workflow</span> — NOT an agent</td></tr>
+              <tr><td class="cond">Interface with a known API?</td><td class="arr">→</td><td class="ans"><span class="good">Call the API</span> — not Computer Use</td></tr>
+              <tr><td class="cond">NO programmatic access at all?</td><td class="arr">→</td><td class="ans"><span class="good">Computer Use</span> — only as a last resort</td></tr>
+              <tr><td class="cond">Untrusted third-party content?</td><td class="arr">→</td><td class="ans"><span class="good">Keep in <code>tool_result</code> blocks</span> (structural defense)</td></tr>
+            </tbody></table>
+          </div>
+        </div>
+        <div class="pane">
+          <div class="card">
+            <div class="card-hd" style="color:#6d47d8">📋 Concepts at a Glance</div>
+            <table class="ct" aria-label="Domain 1 concepts"><thead><tr><th>Concept</th><th>Key Rule</th></tr></thead><tbody>
+              <tr><td>Agentic Loop</td><td>Branch on <code>stop_reason</code>; never parse text to decide when to stop</td></tr>
+              <tr><td>5 Workflow Patterns</td><td>Chaining, Routing, Parallelization, Orchestrator-Workers, Evaluator-Optimizer (CRPOE)</td></tr>
+              <tr><td>Human-in-the-Loop</td><td>Safety <em>practice</em>, NOT one of the 5 patterns — common distractor</td></tr>
+              <tr><td>Coordinator</td><td>Decomposes tasks; subagents execute what they receive. Gaps = fix coordinator.</td></tr>
+              <tr><td>Context isolation</td><td>Subagents start blank — no inherited history or system prompt, ever</td></tr>
+              <tr><td>Hooks vs Prompts</td><td>Hook = deterministic (always fires); Prompt = probabilistic (may not)</td></tr>
+              <tr><td>Exit codes</td><td>Exit 2 = BLOCKS; all other non-zero = non-blocking (exit 1 = warns only)</td></tr>
+              <tr><td>Trust hierarchy</td><td>System prompt &gt; User turn &gt; Tool result (untrusted external data)</td></tr>
+              <tr><td>Claude's state</td><td>Stateless between API calls — state lives in messages array, storage, files</td></tr>
+              <tr><td>When to use an agent</td><td>All 4 must hold — Complexity, Value, Viability, low Cost-of-error (CVVC)</td></tr>
+            </tbody></table>
+          </div>
+        </div>
+        <div class="pane">
+          <div class="card trap">
+            <div class="card-hd">⚠️ Always-Wrong Answers — Domain 1</div>
+            <div class="tl">
+              <div class="ti"><div class="w">Parse Claude's text to stop the agent loop</div><div class="r">✓ Check <code>stop_reason == end_turn</code></div></div>
+              <div class="ti"><div class="w">Use an iteration cap as the primary stop condition</div><div class="r">✓ Cap is a backstop only; real stop is <code>end_turn</code></div></div>
+              <div class="ti"><div class="w">Add security rules to CLAUDE.md</div><div class="r">✓ Use PreToolUse hook (exit 2) for deterministic enforcement</div></div>
+              <div class="ti"><div class="w">exit 1 blocks a hook</div><div class="r">✓ Only exit 2 blocks (exception: WorktreeCreate)</div></div>
+              <div class="ti"><div class="w">PostToolUse can prevent a bad action</div><div class="r">✓ It fires AFTER — feedback only, cannot block</div></div>
+              <div class="ti"><div class="w">Human-in-the-Loop is the 6th workflow pattern</div><div class="r">✓ It's a safety practice, not one of the 5</div></div>
+              <div class="ti"><div class="w">Subagents inherit the coordinator's conversation history</div><div class="r">✓ They start completely blank every time</div></div>
+              <div class="ti"><div class="w">Coverage gaps? Blame the subagents</div><div class="r">✓ Fix the coordinator's task decomposition</div></div>
+              <div class="ti"><div class="w">System-prompt warning = primary injection defense</div><div class="r">✓ Structural isolation (keep untrusted content in tool_result) is</div></div>
+              <div class="ti"><div class="w">stop_reason is an HTTP error caught in try/except</div><div class="r">✓ It lives in a 200 OK response body</div></div>
+              <div class="ti"><div class="w">"Build an agent" for a simple/deterministic task</div><div class="r">✓ Single call or fixed workflow is correct</div></div>
+              <div class="ti"><div class="w">Use Computer Use when an API exists</div><div class="r">✓ Computer Use is last resort — only when no programmatic access</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="pane">
+          <div class="card mnem">
+            <div class="card-hd">🧠 Memory Anchors</div>
+            <div class="ml">
+              <div class="mi"><div class="lbl">Stop reason</div><span class="acr">SIR-LET</span>Stop_reason Is the Referee — Loop on <code>tool_use</code>, End on <code>end_turn</code>, Truncated on <code>max_tokens</code></div>
+              <div class="mi"><div class="lbl">5 Workflow patterns</div><span class="acr">CRPOE</span>Can Routers Parallelize Orchestrated Evaluations? → Chaining, Routing, Parallelization, Orchestrator-workers, Evaluator-optimizer</div>
+              <div class="mi"><div class="lbl">Multi-agent coordinator</div><span class="acr">HUB</span>History Unshared, Brief-in explicitly. The spoke starts blank; you hand it everything.</div>
+              <div class="mi"><div class="lbl">Hooks vs prompts</div>"<strong>Hooks = Hard rules</strong> (exit <strong>2</strong> = Two thumbs down = blocked). Prompts = Preferences."</div>
+              <div class="mi"><div class="lbl">Trust ladder</div><span class="acr">SUT</span>System trusts, User asks, Tool is untrusted. Keep the world's text on the bottom rung.</div>
+              <div class="mi"><div class="lbl">Agent state</div><span class="acr">SCRAP</span>State outside model, Checkpoint each step, Read environment for ground truth, Act on <code>stop_reason</code> not text, Prefer <code>is_error</code> over exceptions</div>
+              <div class="mi"><div class="lbl">When to use an agent</div><span class="acr">CVVC</span>Complexity, Value, Viability, low Cost-of-error — all 4 must hold. Computer Use = "camera-and-clicks, only when there's no API."</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       D2 — Tool Design & MCP (18%)
+  ═══════════════════════════════════════ -->
+  <div class="sec" id="d2">
+    <button class="sec-hd" aria-expanded="true" aria-controls="d2-b" onclick="toggle(this)">
+      <div class="sec-icon" style="background:#0d7a6e">2</div>
+      <div class="sec-info">
+        <h2 style="color:#0d7a6e">Tool Design &amp; MCP Integration</h2>
+        <p>Tool-call round trip, descriptions, tool_choice, MCP transports, is_error, built-in tools</p>
+      </div>
+      <div class="sec-badges"><span class="wbadge" style="background:#0d7a6e">18% · ~11Q</span></div>
+      <svg class="chev" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0L5.21 8.27a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+    </button>
+    <div class="sec-body" id="d2-b" role="region" aria-label="Domain 2 content">
+      <div class="sec-inner">
+        <div class="tabs" role="tablist" aria-label="Domain 2 views">
+          <button class="tab on" role="tab" aria-selected="true" onclick="tab(this)">🔀 If → Then</button>
+          <button class="tab" role="tab" aria-selected="false" onclick="tab(this)">📋 MCP Reference</button>
+          <button class="tab" role="tab" aria-selected="false" onclick="tab(this)">⚠️ Traps</button>
+          <button class="tab" role="tab" aria-selected="false" onclick="tab(this)">🧠 Mnemonics</button>
+        </div>
+        <div class="pane on">
+          <div class="card">
+            <div class="card-hd" style="color:#0d7a6e">🔀 Decision Flows</div>
+            <table class="ft"><tbody>
+              <tr><td class="cond">Claude picks wrong tool?</td><td class="arr">→</td><td class="ans"><span class="good">Improve the tool description first</span> — not a routing layer or model swap</td></tr>
+              <tr><td class="cond">Force a specific tool?</td><td class="arr">→</td><td class="ans"><span class="good"><code>tool_choice: { type: "tool", name: "X" }</code></span></td></tr>
+              <tr><td class="cond">Force any tool use?</td><td class="arr">→</td><td class="ans"><span class="good"><code>tool_choice: { type: "any" }</code></span> — suppresses all preamble text</td></tr>
+              <tr><td class="cond">Prevent any tool use?</td><td class="arr">→</td><td class="ans"><span class="good"><code>tool_choice: { type: "none" }</code></span></td></tr>
+              <tr><td class="cond">Tool fails mid-turn?</td><td class="arr">→</td><td class="ans"><span class="good">Return <code>tool_result</code> with <code>is_error: true</code></span> + descriptive message</td></tr>
+              <tr><td class="cond">Multiple tools called in one turn?</td><td class="arr">→</td><td class="ans"><span class="good">Execute ALL, return ALL results in one single user message</span></td></tr>
+              <tr><td class="cond">Tool only used in one app?</td><td class="arr">→</td><td class="ans"><span class="good">Direct API tool</span> (simpler)</td></tr>
+              <tr><td class="cond">Tool shared across multiple clients?</td><td class="arr">→</td><td class="ans"><span class="good">MCP server</span> (reusability is the trigger)</td></tr>
+              <tr><td class="cond">MCP: local process?</td><td class="arr">→</td><td class="ans"><span class="good">stdio transport</span></td></tr>
+              <tr><td class="cond">MCP: remote service?</td><td class="arr">→</td><td class="ans"><span class="good">Streamable HTTP transport</span></td></tr>
+              <tr><td class="cond">MCP read-only data?</td><td class="arr">→</td><td class="ans"><span class="good">Resource</span> (app-driven, URI, <code>resources/read</code>)</td></tr>
+              <tr><td class="cond">MCP take an action?</td><td class="arr">→</td><td class="ans"><span class="good">Tool</span> (model-invoked, <code>tools/call</code>)</td></tr>
+              <tr><td class="cond">Find code in codebase?</td><td class="arr">→</td><td class="ans"><span class="good">Grep/Glob first</span>, then Read the narrowed result set</td></tr>
+              <tr><td class="cond">Modify existing code?</td><td class="arr">→</td><td class="ans"><span class="good">Edit</span> (not Write — Write is for new files only)</td></tr>
+            </tbody></table>
+          </div>
+        </div>
+        <div class="pane">
+          <div class="cg">
+            <div class="card">
+              <div class="card-hd" style="color:#0d7a6e">📋 MCP Architecture</div>
+              <table class="ct"><thead><tr><th>Component</th><th>Role</th></tr></thead><tbody>
+                <tr><td>Host</td><td>Application connecting to MCP servers (e.g., Claude.ai, IDE)</td></tr>
+                <tr><td>Client</td><td>One per server connection, runs inside the host</td></tr>
+                <tr><td>Server</td><td>Exposes tools, resources, prompts via standard protocol</td></tr>
+                <tr><td>stdio</td><td>Local transport — server as a child process</td></tr>
+                <tr><td>Streamable HTTP</td><td>Remote transport — current standard</td></tr>
+                <tr><td>SSE (HTTP+SSE)</td><td>Legacy / deprecated — WRONG for "current standard"</td></tr>
+                <tr><td>Tools</td><td>Model-invoked actions (<code>tools/call</code>)</td></tr>
+                <tr><td>Resources</td><td>App-driven read-only data (<code>resources/read</code>, URI)</td></tr>
+                <tr><td>Prompts</td><td>Reusable prompt templates</td></tr>
+                <tr><td>API MCP connector</td><td>Attaches REMOTE HTTPS servers only — never local stdio</td></tr>
+              </tbody></table>
+            </div>
+            <div class="card">
+              <div class="card-hd" style="color:#0d7a6e">📋 Built-in Claude Code Tools</div>
+              <table class="ct"><thead><tr><th>Tool</th><th>When to use</th></tr></thead><tbody>
+                <tr><td>Grep</td><td>Search for patterns across files — <strong>narrow first</strong></td></tr>
+                <tr><td>Glob</td><td>Find files by name pattern</td></tr>
+                <tr><td>Read</td><td>Read specific files after Grep/Glob narrowing</td></tr>
+                <tr><td>Edit</td><td>Modify existing files (never Write for existing files)</td></tr>
+                <tr><td>Write</td><td>Create new files</td></tr>
+                <tr><td>Bash</td><td>Shell operations with no dedicated tool — loses gating/auditing</td></tr>
+              </tbody></table>
+            </div>
+          </div>
+        </div>
+        <div class="pane">
+          <div class="card trap">
+            <div class="card-hd">⚠️ Always-Wrong Answers — Domain 2</div>
+            <div class="tl">
+              <div class="ti"><div class="w">Add a routing layer when Claude picks the wrong tool</div><div class="r">✓ Fix the tool description first</div></div>
+              <div class="ti"><div class="w">WebSocket or HTTP+SSE as "current MCP transport standard"</div><div class="r">✓ stdio (local) and Streamable HTTP (remote) are the two standards; SSE is legacy</div></div>
+              <div class="ti"><div class="w">tool_choice any/tool allows preamble text</div><div class="r">✓ It suppresses ALL preamble text and is incompatible with extended thinking</div></div>
+              <div class="ti"><div class="w">disable_parallel_tool_use as a top-level parameter</div><div class="r">✓ It goes inside the tool_choice object</div></div>
+              <div class="ti"><div class="w">Raise an exception on tool failure</div><div class="r">✓ Return tool_result with is_error: true + descriptive message</div></div>
+              <div class="ti"><div class="w">Return multiple tool results in separate messages</div><div class="r">✓ All results in ONE user message</div></div>
+              <div class="ti"><div class="w">Use Bash instead of a dedicated tool that exists</div><div class="r">✓ Dedicated tool is gateable, auditable, and parallelizable</div></div>
+              <div class="ti"><div class="w">Read files speculatively without searching first</div><div class="r">✓ Grep/Glob to narrow the search, then Read</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="pane">
+          <div class="card mnem">
+            <div class="card-hd">🧠 Memory Anchors</div>
+            <div class="ml">
+              <div class="mi"><div class="lbl">Tool round trip</div><span class="acr">ID → RUN → RESULT, all in ONE</span>Match every <code>tool_use_id</code>, run tools (any order), return ALL results together in one message.</div>
+              <div class="mi"><div class="lbl">Wrong tool fix</div>"<strong>DESCRIBE first, then CHOOSE.</strong> Fix the Description before touching <code>tool_choice</code>. And 'AnyTool = No Talk, No Think.'"</div>
+              <div class="mi"><div class="lbl">MCP transports</div><span class="acr">S-H</span>Stdio + streamable-HTTP. MCP primitives = <strong>TRP</strong> — Tools act, Resources read, Prompts template.</div>
+              <div class="mi"><div class="lbl">Direct vs MCP</div>"<strong>ONE app = inline (direct). MANY clients = MCP.</strong> Transports: Stdio &amp; Streamable — two S's, no WebSocket."</div>
+              <div class="mi"><div class="lbl">Tool errors</div>"<strong>Errors are DATA, not CRASHES.</strong> Catch it, tag it (<code>is_error</code>), hand it back."</div>
+              <div class="mi"><div class="lbl">Built-in tools</div>"<strong>Grep to find, Read to understand, Edit to change.</strong> Bash for everything with no dedicated tool."</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       D3 — Claude Code (20%)
+  ═══════════════════════════════════════ -->
+  <div class="sec" id="d3">
+    <button class="sec-hd" aria-expanded="true" aria-controls="d3-b" onclick="toggle(this)">
+      <div class="sec-icon" style="background:#15803d">3</div>
+      <div class="sec-info">
+        <h2 style="color:#15803d">Claude Code Configuration &amp; Workflows</h2>
+        <p>CLAUDE.md, permissions, hooks, skills, rules, CI flags, plan mode, iterative refinement</p>
+      </div>
+      <div class="sec-badges"><span class="wbadge" style="background:#15803d">20% · ~12Q</span></div>
+      <svg class="chev" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0L5.21 8.27a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+    </button>
+    <div class="sec-body" id="d3-b" role="region" aria-label="Domain 3 content">
+      <div class="sec-inner">
+        <div class="tabs" role="tablist" aria-label="Domain 3 views">
+          <button class="tab on" role="tab" aria-selected="true" onclick="tab(this)">🔀 If → Then</button>
+          <button class="tab" role="tab" aria-selected="false" onclick="tab(this)">📋 Hierarchy</button>
+          <button class="tab" role="tab" aria-selected="false" onclick="tab(this)">⚠️ Traps</button>
+          <button class="tab" role="tab" aria-selected="false" onclick="tab(this)">🧠 Mnemonics</button>
+        </div>
+        <div class="pane on">
+          <div class="card">
+            <div class="card-hd" style="color:#15803d">🔀 Decision Flows</div>
+            <table class="ft"><tbody>
+              <tr><td class="cond">Guarantee action is blocked?</td><td class="arr">→</td><td class="ans"><span class="good">PreToolUse hook (exit 2)</span> or permission <code>deny</code> rule — NOT CLAUDE.md</td></tr>
+              <tr><td class="cond">Lint/check always runs?</td><td class="arr">→</td><td class="ans"><span class="good">Hook</span> — not CLAUDE.md or a skill (those are guidance only)</td></tr>
+              <tr><td class="cond">Project-wide guidance?</td><td class="arr">→</td><td class="ans"><span class="good">CLAUDE.md</span> (concatenated, not enforced)</td></tr>
+              <tr><td class="cond">Rule scoped to *.test.ts files?</td><td class="arr">→</td><td class="ans"><span class="good">Path-scoped rule in <code>.claude/rules/</code></span></td></tr>
+              <tr><td class="cond">Reusable procedure + slash command?</td><td class="arr">→</td><td class="ans"><span class="good">Skill (SKILL.md)</span> — also becomes a custom <code>/slash-command</code></td></tr>
+              <tr><td class="cond">Free context, history still relevant?</td><td class="arr">→</td><td class="ans"><span class="good">/compact</span> (summarize) — NOT /clear</td></tr>
+              <tr><td class="cond">Start completely fresh?</td><td class="arr">→</td><td class="ans"><span class="good">/clear</span> (session saved and resumable, not deleted)</td></tr>
+              <tr><td class="cond">Isolate parallel sessions?</td><td class="arr">→</td><td class="ans"><span class="good">Git worktrees</span></td></tr>
+              <tr><td class="cond">Risky multi-file refactor — first step?</td><td class="arr">→</td><td class="ans"><span class="good">Plan mode</span> (read-only → propose → approve → execute)</td></tr>
+              <tr><td class="cond">CI job hangs running Claude Code?</td><td class="arr">→</td><td class="ans"><span class="good"><code>-p</code> / <code>--print</code></span> non-interactive flag</td></tr>
+              <tr><td class="cond">CI: machine-parseable output?</td><td class="arr">→</td><td class="ans"><span class="good"><code>--output-format json</code></span> → result in <code>.result</code></td></tr>
+              <tr><td class="cond">Inconsistent output from prose description?</td><td class="arr">→</td><td class="ans"><span class="good">Provide 2–3 concrete input/output examples</span> — not a longer description</td></tr>
+              <tr><td class="cond">Fix an edge case in generated code?</td><td class="arr">→</td><td class="ans"><span class="good">Provide a specific test case</span> with input + expected output</td></tr>
+              <tr><td class="cond">Unfamiliar domain, unsure what matters?</td><td class="arr">→</td><td class="ans"><span class="good">Interview pattern first</span> — ask Claude to ask clarifying questions before coding</td></tr>
+            </tbody></table>
+          </div>
+        </div>
+        <div class="pane">
+          <div class="cg">
+            <div class="card">
+              <div class="card-hd" style="color:#15803d">📋 Configuration Hierarchy</div>
+              <table class="ct"><thead><tr><th>Mechanism</th><th>Behavior</th><th>Use for</th></tr></thead><tbody>
+                <tr><td>CLAUDE.md</td><td>Concatenated — all files from root to cwd join</td><td>Always-on context, project facts</td></tr>
+                <tr><td>settings.json permissions</td><td>Merge — deny wins from any scope (deny → ask → allow)</td><td>Enforcement, permission control</td></tr>
+                <tr><td>Managed enterprise policy</td><td>Tops both — nothing can override</td><td>Enterprise enforcement</td></tr>
+                <tr><td>Skill / SKILL.md</td><td>On-demand procedure, invoked as <code>/command</code></td><td>Reusable procedures</td></tr>
+                <tr><td>Path-scoped rules</td><td>Scoped to file patterns in <code>.claude/rules/</code></td><td>File-type-specific instructions</td></tr>
+                <tr><td>Hooks</td><td>Shell commands, fire on lifecycle events, <strong>always</strong></td><td>Deterministic enforcement</td></tr>
+              </tbody></table>
+            </div>
+            <div class="card">
+              <div class="card-hd" style="color:#15803d">📋 Key Details</div>
+              <table class="ct"><thead><tr><th>Item</th><th>Rule</th></tr></thead><tbody>
+                <tr><td>Skill command name</td><td>= the <em>directory</em> name, NOT the <code>name:</code> field</td></tr>
+                <tr><td>allowed-tools in skill</td><td>Grants no-prompt use — does NOT shrink the tool pool</td></tr>
+                <tr><td>defaultMode values</td><td>default, acceptEdits, plan, auto, dontAsk, bypassPermissions</td></tr>
+                <tr><td>Hook lifecycle events</td><td>PreToolUse, PostToolUse, PreCompact, Stop, SubagentStop, WorktreeCreate</td></tr>
+                <tr><td>/compact vs /clear</td><td>compact = summarize in place; clear = save session, start fresh</td></tr>
+                <tr><td>-p / --print</td><td>Non-interactive mode; required for CI/CD pipelines</td></tr>
+                <tr><td>--allowedTools</td><td>Pre-approve specific tools for unattended runs</td></tr>
+                <tr><td>Plan mode</td><td>Read-only analysis → Propose → human Approve → Execute</td></tr>
+              </tbody></table>
+            </div>
+          </div>
+        </div>
+        <div class="pane">
+          <div class="card trap">
+            <div class="card-hd">⚠️ Always-Wrong Answers — Domain 3</div>
+            <div class="tl">
+              <div class="ti"><div class="w">CLAUDE.md guarantees enforcement</div><div class="r">✓ It's guidance only — use hooks or deny rules for real enforcement</div></div>
+              <div class="ti"><div class="w">exit 1 blocks a hook</div><div class="r">✓ Only exit 2 blocks (exception: WorktreeCreate — any non-zero aborts)</div></div>
+              <div class="ti"><div class="w">PostToolUse prevents a bad action</div><div class="r">✓ It fires AFTER — feedback only</div></div>
+              <div class="ti"><div class="w">Higher-scope allow overrules lower-scope deny</div><div class="r">✓ Deny wins from ANY scope level</div></div>
+              <div class="ti"><div class="w">/clear deletes the conversation</div><div class="r">✓ The session is saved and fully resumable</div></div>
+              <div class="ti"><div class="w">acceptEdits for risky multi-file refactor</div><div class="r">✓ Use plan mode — acceptEdits removes the review gate</div></div>
+              <div class="ti"><div class="w">Fix CI hang with env vars / Docker / timeouts</div><div class="r">✓ Add the <code>-p</code> / <code>--print</code> flag</div></div>
+              <div class="ti"><div class="w">--dangerously-skip-permissions for trusted repo</div><div class="r">✓ Pre-approve with --allowedTools or use acceptEdits/dontAsk</div></div>
+              <div class="ti"><div class="w">/rewind undoes Bash-driven file changes</div><div class="r">✓ It only undoes Claude's own edits — use Git for everything else</div></div>
+              <div class="ti"><div class="w">Write a longer description for inconsistent output</div><div class="r">✓ Provide 2–3 concrete input/output examples</div></div>
+              <div class="ti"><div class="w">Fix multiple issues in one refinement round</div><div class="r">✓ Fix one narrow issue per round — each round re-decides shared design</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="pane">
+          <div class="card mnem">
+            <div class="card-hd">🧠 Memory Anchors</div>
+            <div class="ml">
+              <div class="mi"><div class="lbl">Hierarchy</div>"<strong>Context Concatenates, Permissions get Policed.</strong>" Merge priority: <span class="acr" style="display:inline;font-size:13px">DAA</span> — Deny beats Ask beats Allow.</div>
+              <div class="mi"><div class="lbl">Content-type routing</div><span class="acr">FACT→CLAUDE.md · FILE→rule · FLOW→skill · FORCE→hook</span>Never use the first three for enforcement — only hooks force.</div>
+              <div class="mi"><div class="lbl">Hook exit codes</div>"<strong>2 to block, 0 to flow.</strong> Hooks fire whether or not Claude 'chooses' to."</div>
+              <div class="mi"><div class="lbl">Session verbs</div>"<strong>CLEAR forgets, COMPACT summarizes, WORKTREE isolates.</strong> Summarize to stay; clear to start over."</div>
+              <div class="mi"><div class="lbl">CI flags</div><span class="acr">PJAB</span>Print, Json-output, Allowed-tools, Bare — the four flags that turn interactive Claude Code into a pipeline tool.</div>
+              <div class="mi"><div class="lbl">Plan mode</div><span class="acr">PLAN = Propose, Look, Approve, Nudge into execution.</span></div>
+              <div class="mi"><div class="lbl">Iterative refinement</div><span class="acr">ETI</span>Examples, Tests, Interview — three ways to hand Claude a target. Then one narrow fix per round.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       D4 — Prompt Engineering (20%)
+  ═══════════════════════════════════════ -->
+  <div class="sec" id="d4">
+    <button class="sec-hd" aria-expanded="true" aria-controls="d4-b" onclick="toggle(this)">
+      <div class="sec-icon" style="background:#b45309">4</div>
+      <div class="sec-info">
+        <h2 style="color:#b45309">Prompt Engineering &amp; Structured Output</h2>
+        <p>JSON guarantees, Structured Outputs, extended thinking, caching, Pydantic, multi-instance review</p>
+      </div>
+      <div class="sec-badges"><span class="wbadge" style="background:#b45309">20% · ~12Q</span></div>
+      <svg class="chev" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0L5.21 8.27a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+    </button>
+    <div class="sec-body" id="d4-b" role="region" aria-label="Domain 4 content">
+      <div class="sec-inner">
+        <div class="tabs" role="tablist" aria-label="Domain 4 views">
+          <button class="tab on" role="tab" aria-selected="true" onclick="tab(this)">🔀 If → Then</button>
+          <button class="tab" role="tab" aria-selected="false" onclick="tab(this)">📋 Output Ladder</button>
+          <button class="tab" role="tab" aria-selected="false" onclick="tab(this)">⚠️ Traps</button>
+          <button class="tab" role="tab" aria-selected="false" onclick="tab(this)">🧠 Mnemonics</button>
+        </div>
+        <div class="pane on">
+          <div class="card">
+            <div class="card-hd" style="color:#b45309">🔀 Decision Flows</div>
+            <table class="ft"><tbody>
+              <tr><td class="cond">Bad output — first fix?</td><td class="arr">→</td><td class="ans"><span class="good">Be clearer / add explicit instructions or examples</span> — not an exotic feature</td></tr>
+              <tr><td class="cond">Force machine-parseable JSON (shape)?</td><td class="arr">→</td><td class="ans"><span class="good">Structured Outputs</span> (<code>output_config.format</code>) or <span class="good">strict forced tool use</span></td></tr>
+              <tr><td class="cond">Business-rule validation (semantic)?</td><td class="arr">→</td><td class="ans"><span class="good">Pydantic + bounded retry loop</span> — schema can't express min/max/cross-field</td></tr>
+              <tr><td class="cond">Schema-valid but nonsensical value?</td><td class="arr">→</td><td class="ans"><span class="good">Add a semantic validator (Pydantic)</span> — tightening JSON schema won't help</td></tr>
+              <tr><td class="cond">Need deeper reasoning?</td><td class="arr">→</td><td class="ans"><span class="good">Extended thinking</span> (<code>output_config</code>, effort level)</td></tr>
+              <tr><td class="cond">Force tool + extended thinking?</td><td class="arr">→</td><td class="ans"><span class="bad">INCOMPATIBLE</span> — cannot combine <code>tool_choice: any/tool</code> with thinking enabled</td></tr>
+              <tr><td class="cond">Output review — catch blind spots?</td><td class="arr">→</td><td class="ans"><span class="good">Separate Claude instance</span> — no shared generator context</td></tr>
+              <tr><td class="cond">Review misses everything or uneven?</td><td class="arr">→</td><td class="ans"><span class="good">Multi-pass: one pass per aspect</span>, then integration pass</td></tr>
+              <tr><td class="cond">Force JSON on Claude 4.6+?</td><td class="arr">→</td><td class="ans"><span class="good">Structured Outputs or forced tool use</span> — NOT assistant-turn prefill (that returns 400)</td></tr>
+            </tbody></table>
+          </div>
+        </div>
+        <div class="pane">
+          <div class="cg">
+            <div class="card">
+              <div class="card-hd" style="color:#b45309">📋 Structured Output Ladder</div>
+              <table class="ct"><thead><tr><th>Method</th><th>Guarantee</th><th>Use when</th></tr></thead><tbody>
+                <tr><td>Prompt-and-parse</td><td>Probabilistic (may fail)</td><td>Low-stakes fallback only</td></tr>
+                <tr><td>Forced tool_use</td><td>Schema-valid (structural)</td><td>Need a parsed dict, already using tools</td></tr>
+                <tr><td>Structured Outputs</td><td>Token-level guarantee (shape + types)</td><td>Machine-parseable output required</td></tr>
+                <tr><td>Pydantic + retry</td><td>Business-rule (semantic)</td><td>Schema can't express min/max/cross-field</td></tr>
+              </tbody></table>
+              <div class="nb"><strong>What JSON schema cannot express:</strong> minimum, maximum, minLength, cross-field rules, date ranges<br><strong>Constrained decoding does NOT prevent:</strong> <code>stop_reason: refusal</code> or <code>max_tokens</code> truncation<br><strong>Always cap retries</strong> — unbounded retry loop is ALWAYS wrong</div>
+            </div>
+            <div class="card">
+              <div class="card-hd" style="color:#b45309">📋 Extended Thinking Rules</div>
+              <table class="ct"><thead><tr><th>Rule</th><th>Detail</th></tr></thead><tbody>
+                <tr><td>Billing</td><td>Thinking tokens billed as <strong>output tokens</strong> — never free, never input</td></tr>
+                <tr><td>Incompatible with</td><td><code>tool_choice: any/tool</code> — cannot force tool AND enable thinking</td></tr>
+                <tr><td>Temperature</td><td>Must be 1 when thinking is enabled</td></tr>
+                <tr><td>Replay thinking blocks</td><td>Must be unmodified — stripping or editing → 400 error</td></tr>
+                <tr><td>Effort levels</td><td>5 levels: low/medium/high/xhigh/max via <code>output_config</code></td></tr>
+                <tr><td>manual budget_tokens</td><td>400s on Opus 5/4.8/4.7 and Sonnet 5 — use adaptive + effort level instead</td></tr>
+              </tbody></table>
+            </div>
+          </div>
+        </div>
+        <div class="pane">
+          <div class="card trap">
+            <div class="card-hd">⚠️ Always-Wrong Answers — Domain 4</div>
+            <div class="tl">
+              <div class="ti"><div class="w">Prefill the assistant turn for JSON on Claude 4.6+</div><div class="r">✓ Returns a 400 error on current models — use Structured Outputs or forced tool use</div></div>
+              <div class="ti"><div class="w">Thinking tokens are free or billed as input</div><div class="r">✓ Always billed as output tokens</div></div>
+              <div class="ti"><div class="w">Combine tool_choice any/tool with extended thinking</div><div class="r">✓ Incompatible — causes an error</div></div>
+              <div class="ti"><div class="w">Pydantic retry = primary way to guarantee structure</div><div class="r">✓ It handles semantic (business-rule) validation; Structured Outputs/strict tool use give structural guarantees</div></div>
+              <div class="ti"><div class="w">Unbounded retry loop</div><div class="r">✓ Always cap the number of retry attempts</div></div>
+              <div class="ti"><div class="w">Tighten the JSON schema for schema-valid but nonsensical values</div><div class="r">✓ Schema can't express ranges; add a Pydantic semantic validator</div></div>
+              <div class="ti"><div class="w">Constrained decoding prevents refusal or max_tokens</div><div class="r">✓ It doesn't — always check stop_reason after every call</div></div>
+              <div class="ti"><div class="w">Same instance reviews what it generated</div><div class="r">✓ Shares the reasoning that produced the defect — use a separate instance</div></div>
+              <div class="ti"><div class="w">A bigger context window fixes an uneven review</div><div class="r">✓ Split into per-aspect passes instead</div></div>
+              <div class="ti"><div class="w">Jump to exotic features when output is bad</div><div class="r">✓ Be clearer first — add explicit instructions or 2–3 examples</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="pane">
+          <div class="card mnem">
+            <div class="card-hd">🧠 Memory Anchors</div>
+            <div class="ml">
+              <div class="mi"><div class="lbl">Core techniques</div><span class="acr">CFXP</span>CoT, Few-shot, XML, Prefill — but Prefill is retired on current models (returns 400).</div>
+              <div class="mi"><div class="lbl">Output method ladder</div><span class="acr">PTS</span>Prompt (probabilistic) → Tool_use (parsed dict) → Structured outputs (guaranteed). Grammar-constrained = structurally guaranteed, semantically not.</div>
+              <div class="mi"><div class="lbl">Extended thinking</div><span class="acr">THINK</span>Tokens billed (output), Hold minimum 1024, Immutable blocks (signature), No forced tools (any/tool), Keep temperature = 1</div>
+              <div class="mi"><div class="lbl">Validation layers</div>"<strong>Schema = SHAPE, Pydantic = SENSE.</strong> On failure, show Claude the error and let it fix itself."</div>
+              <div class="mi"><div class="lbl">Multi-instance review</div>"<strong>Fresh eyes, small jobs:</strong> a reviewer that did not generate it, and passes that each look for one thing."</div>
+              <div class="mi"><div class="lbl">Prompt caching</div>"<strong>Awareness only:</strong> write ≈ 1.25×, read ≈ 0.1×. Don't memorize breakpoints or TTLs."</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       D5 — Context & Reliability (15%)
+  ═══════════════════════════════════════ -->
+  <div class="sec" id="d5">
+    <button class="sec-hd" aria-expanded="true" aria-controls="d5-b" onclick="toggle(this)">
+      <div class="sec-icon" style="background:#0369a1">5</div>
+      <div class="sec-info">
+        <h2 style="color:#0369a1">Context Management &amp; Reliability</h2>
+        <p>Context strategies, escalation, error propagation, API errors, Batch API, idempotency, observability</p>
+      </div>
+      <div class="sec-badges"><span class="wbadge" style="background:#0369a1">15% · ~9Q</span></div>
+      <svg class="chev" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0L5.21 8.27a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+    </button>
+    <div class="sec-body" id="d5-b" role="region" aria-label="Domain 5 content">
+      <div class="sec-inner">
+        <div class="tabs" role="tablist" aria-label="Domain 5 views">
+          <button class="tab on" role="tab" aria-selected="true" onclick="tab(this)">🔀 If → Then</button>
+          <button class="tab" role="tab" aria-selected="false" onclick="tab(this)">📋 API Errors + Batch</button>
+          <button class="tab" role="tab" aria-selected="false" onclick="tab(this)">⚠️ Traps</button>
+          <button class="tab" role="tab" aria-selected="false" onclick="tab(this)">🧠 Mnemonics</button>
+        </div>
+        <div class="pane on">
+          <div class="card">
+            <div class="card-hd" style="color:#0369a1">🔀 Decision Flows</div>
+            <table class="ft"><tbody>
+              <tr><td class="cond">Long conversation degrading quality?</td><td class="arr">→</td><td class="ans"><span class="good">Server-side compaction/summarization</span> — not "use a bigger context window"</td></tr>
+              <tr><td class="cond">Explore large codebase?</td><td class="arr">→</td><td class="ans"><span class="good">Grep/Glob → Read</span> (narrow-then-read) or delegate to subagents</td></tr>
+              <tr><td class="cond">Context window getting full while coding?</td><td class="arr">→</td><td class="ans"><span class="good">Write findings to disk / delegate with subagents</span></td></tr>
+              <tr><td class="cond">Ambiguous but answerable?</td><td class="arr">→</td><td class="ans"><span class="good">Ask (clarify)</span></td></tr>
+              <tr><td class="cond">Beyond agent's reach/authority?</td><td class="arr">→</td><td class="ans"><span class="good">Escalate</span></td></tr>
+              <tr><td class="cond">Route extractions for human review?</td><td class="arr">→</td><td class="ans"><span class="good">Field-level calibrated confidence</span> (calibrated on labeled validation set)</td></tr>
+              <tr><td class="cond">Subagent failures in multi-agent run?</td><td class="arr">→</td><td class="ans"><span class="good">Return failures as values</span> — never silently drop them</td></tr>
+              <tr><td class="cond">Conflicting source values?</td><td class="arr">→</td><td class="ans"><span class="good">Preserve both with attribution</span> — never average</td></tr>
+              <tr><td class="cond">API error 429?</td><td class="arr">→</td><td class="ans"><span class="good">Exponential backoff + honor <code>retry-after</code></span> header</td></tr>
+              <tr><td class="cond">API error 529?</td><td class="arr">→</td><td class="ans"><span class="good">Back off with jitter, ramp gradually</span> (also transient)</td></tr>
+              <tr><td class="cond">API error 4xx (not 429)?</td><td class="arr">→</td><td class="ans"><span class="bad">DO NOT retry</span> — fix the broken request</td></tr>
+              <tr><td class="cond">Side-effecting tool under retries?</td><td class="arr">→</td><td class="ans"><span class="good">Client-generated idempotency key + check-then-act</span></td></tr>
+              <tr><td class="cond">Non-urgent, high-volume, cost-sensitive?</td><td class="arr">→</td><td class="ans"><span class="good">Batch API</span> (up to ~50% discount)</td></tr>
+              <tr><td class="cond">User is waiting / real-time / blocking?</td><td class="arr">→</td><td class="ans"><span class="bad">NOT Batch API</span> — it has no latency SLA (can take up to 24 h)</td></tr>
+              <tr><td class="cond">Verify caching is working?</td><td class="arr">→</td><td class="ans"><span class="good">Check <code>cache_read_input_tokens &gt; 0</code></span> in usage — not latency</td></tr>
+              <tr><td class="cond">First log fields for a Claude call?</td><td class="arr">→</td><td class="ans"><span class="good"><code>request_id</code>, <code>model</code>, <code>stop_reason</code>, <code>usage</code> (inc. cache fields), latency</span></td></tr>
+            </tbody></table>
+          </div>
+        </div>
+        <div class="pane">
+          <div class="cg">
+            <div class="card">
+              <div class="card-hd" style="color:#0369a1">📋 API Error Taxonomy</div>
+              <table class="et"><thead><tr><th>Code</th><th>Meaning</th><th>Action</th></tr></thead><tbody>
+                <tr><td><code>400</code></td><td>Bad request</td><td class="fx">FIX the request</td></tr>
+                <tr><td><code>401</code></td><td>Auth error</td><td class="fx">FIX (check API key)</td></tr>
+                <tr><td><code>403</code></td><td>Forbidden</td><td class="fx">FIX (permissions)</td></tr>
+                <tr><td><code>404</code></td><td>Not found</td><td class="fx">FIX (wrong endpoint)</td></tr>
+                <tr><td><code>429</code></td><td>Rate limited</td><td class="rt">RETRY with backoff + retry-after</td></tr>
+                <tr><td><code>500</code></td><td>Internal server error</td><td class="rt">RETRY with backoff</td></tr>
+                <tr><td><code>529</code></td><td>API overloaded</td><td class="rt">RETRY with jitter</td></tr>
+              </tbody></table>
+              <div class="nb"><strong>Rule:</strong> 5xx + 429 = retry · 4xx (except 429) = fix first. SDK defaults to ~2 automatic retries.</div>
+            </div>
+            <div class="card">
+              <div class="card-hd" style="color:#0369a1">📋 Batch API Quick Reference</div>
+              <table class="ct"><thead><tr><th>Topic</th><th>Detail</th></tr></thead><tbody>
+                <tr><td>Discount</td><td>~50% off vs real-time calls</td></tr>
+                <tr><td>Latency SLA</td><td style="color:var(--trap);font-weight:700">NONE — results can take up to 24 h</td></tr>
+                <tr><td>Per-request ID</td><td>Each request gets a <code>custom_id</code></td></tr>
+                <tr><td>Works with</td><td>Tool use ✓ · MCP ✓ · Vision ✓ · Multi-turn ✓</td></tr>
+                <tr><td>Does NOT work with</td><td>stream · Fast mode · Threads · cache hints · <code>max_tokens: 0</code></td></tr>
+                <tr><td>Disqualifier</td><td>Any latency requirement → use real-time API</td></tr>
+              </tbody></table>
+            </div>
+          </div>
+        </div>
+        <div class="pane">
+          <div class="card trap">
+            <div class="card-hd">⚠️ Always-Wrong Answers — Domain 5</div>
+            <div class="tl">
+              <div class="ti"><div class="w">"Just use a larger context window" for degrading quality</div><div class="r">✓ Doesn't fix context rot/attention dilution — use compaction/summarization</div></div>
+              <div class="ti"><div class="w">Prompt caching "frees up window space"</div><div class="r">✓ Caching reduces cost only; cached tokens still occupy the window</div></div>
+              <div class="ti"><div class="w">Retry a 400/401/403/404</div><div class="r">✓ The request is broken — it will fail identically every time</div></div>
+              <div class="ti"><div class="w">Increase max_tokens on a 429</div><div class="r">✓ Back off and honor the retry-after header</div></div>
+              <div class="ti"><div class="w">Batch API for real-time / blocking tasks</div><div class="r">✓ No latency SLA — use the synchronous real-time API</div></div>
+              <div class="ti"><div class="w">Batch API can't use tools or multi-turn</div><div class="r">✓ Outdated distractor — both work fine in Batch</div></div>
+              <div class="ti"><div class="w">Lower temperature makes a side-effecting tool safe under retries</div><div class="r">✓ Use idempotency key + check-then-act dedup</div></div>
+              <div class="ti"><div class="w">Messages API has an idempotency-key header</div><div class="r">✓ It doesn't — generate your own client-side key</div></div>
+              <div class="ti"><div class="w">Average conflicting source values</div><div class="r">✓ Averaging fabricates a figure no source reported — preserve both with attribution</div></div>
+              <div class="ti"><div class="w">Drop / filter failed subagents from the result set</div><div class="r">✓ Produces confident partial coverage — return failures as values</div></div>
+              <div class="ti"><div class="w">Uncalibrated self-confidence for escalation routing</div><div class="r">✓ Model is wrongly confident on hard cases — calibrate on a labeled validation set</div></div>
+              <div class="ti"><div class="w">Log input_tokens as total cost</div><div class="r">✓ Undercounts every cached request — always log cache_read and cache_write fields too</div></div>
+              <div class="ti"><div class="w">"The SDK never retries"</div><div class="r">✓ False — SDK retries ~2 times by default</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="pane">
+          <div class="card mnem">
+            <div class="card-hd">🧠 Memory Anchors</div>
+            <div class="ml">
+              <div class="mi"><div class="lbl">Context strategies</div><span class="acr">SUMR</span>Sliding window, sUmmarization/compaction, Memory tool, RAG — four ways to fight context rot.</div>
+              <div class="mi"><div class="lbl">Codebase exploration</div>"<strong>Search narrows, subagents absorb, disk remembers.</strong>"</div>
+              <div class="mi"><div class="lbl">Escalation</div>"<strong>Ambiguous but answerable → ask. Beyond reach or authority → escalate. Never guess silently.</strong>"</div>
+              <div class="mi"><div class="lbl">Multi-agent failure</div>"<strong>A dropped subagent is a silent lie.</strong> Make the failure a value the coordinator must read."</div>
+              <div class="mi"><div class="lbl">Conflicting sources</div>"<strong>Never average a disagreement — attribute it.</strong>"</div>
+              <div class="mi"><div class="lbl">API error rule</div>"<strong>5s RETRY, 4s FIX (except 429).</strong>" 500/529 and connection errors → back off. 400/401/403/404 → the request is broken.</div>
+              <div class="mi"><div class="lbl">Batch API</div><span class="acr">BATCH</span>Bulk, Async, Twice-cheap (~50%), 24-hour cap, Handle-by-custom_id.</div>
+              <div class="mi"><div class="lbl">Idempotency</div>"<strong>Same key, same effect — retries collapse, side effects don't double.</strong>"</div>
+              <div class="mi"><div class="lbl">Observability</div><span class="acr">R-M-S-U-L</span>Request-id, Model, Stop-reason, Usage (with cache fields), Latency — the five fields every Claude log line needs.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       SCENARIOS
+  ═══════════════════════════════════════ -->
+  <div class="sec" id="scenarios">
+    <button class="sec-hd" aria-expanded="true" aria-controls="scen-b" onclick="toggle(this)">
+      <div class="sec-icon" style="background:#334155;font-size:18px">🎭</div>
+      <div class="sec-info">
+        <h2>Real-World Exam Scenarios</h2>
+        <p>4 of these 6 appear per sitting (chosen at random) — know the primary domains for each</p>
+      </div>
+      <svg class="chev" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0L5.21 8.27a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+    </button>
+    <div class="sec-body" id="scen-b" role="region" aria-label="Exam scenarios">
+      <div class="sec-inner">
+        <div class="sg">
+          <div class="sc">
+            <div class="sc-num">Scenario 1</div>
+            <div class="sc-name">Customer Support Resolution Agent</div>
+            <div class="sc-tags">
+              <span class="sc-tag" style="background:#f0ecff;color:#6d47d8">D1 Agentic</span>
+              <span class="sc-tag" style="background:#e6faf8;color:#0d7a6e">D2 Tools</span>
+              <span class="sc-tag" style="background:#e0f2fe;color:#0369a1">D5 Reliability</span>
+            </div>
+          </div>
+          <div class="sc">
+            <div class="sc-num">Scenario 2</div>
+            <div class="sc-name">Code Generation with Claude Code</div>
+            <div class="sc-tags">
+              <span class="sc-tag" style="background:#dcfce7;color:#15803d">D3 Claude Code</span>
+              <span class="sc-tag" style="background:#e0f2fe;color:#0369a1">D5 Reliability</span>
+            </div>
+          </div>
+          <div class="sc">
+            <div class="sc-num">Scenario 3</div>
+            <div class="sc-name">Multi-Agent Research System</div>
+            <div class="sc-tags">
+              <span class="sc-tag" style="background:#f0ecff;color:#6d47d8">D1 Agentic</span>
+              <span class="sc-tag" style="background:#e6faf8;color:#0d7a6e">D2 Tools</span>
+              <span class="sc-tag" style="background:#e0f2fe;color:#0369a1">D5 Reliability</span>
+            </div>
+          </div>
+          <div class="sc">
+            <div class="sc-num">Scenario 4</div>
+            <div class="sc-name">Developer Productivity with Claude</div>
+            <div class="sc-tags">
+              <span class="sc-tag" style="background:#e6faf8;color:#0d7a6e">D2 Tools</span>
+              <span class="sc-tag" style="background:#dcfce7;color:#15803d">D3 Claude Code</span>
+              <span class="sc-tag" style="background:#f0ecff;color:#6d47d8">D1 Agentic</span>
+            </div>
+          </div>
+          <div class="sc">
+            <div class="sc-num">Scenario 5</div>
+            <div class="sc-name">Claude Code for Continuous Integration</div>
+            <div class="sc-tags">
+              <span class="sc-tag" style="background:#dcfce7;color:#15803d">D3 Claude Code</span>
+              <span class="sc-tag" style="background:#fef3c7;color:#b45309">D4 Prompts</span>
+            </div>
+          </div>
+          <div class="sc">
+            <div class="sc-num">Scenario 6</div>
+            <div class="sc-name">Structured Data Extraction Pipeline</div>
+            <div class="sc-tags">
+              <span class="sc-tag" style="background:#fef3c7;color:#b45309">D4 Prompts</span>
+              <span class="sc-tag" style="background:#e0f2fe;color:#0369a1">D5 Reliability</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       MASTER TRAPS — starts COLLAPSED
+  ═══════════════════════════════════════ -->
+  <div class="sec" id="traps">
+    <button class="sec-hd" aria-expanded="false" aria-controls="traps-b" onclick="toggle(this)">
+      <div class="sec-icon" style="background:#b91c1c">⚠</div>
+      <div class="sec-info">
+        <h2 style="color:#b91c1c">Master Trap List — All Always-Wrong Answers</h2>
+        <p>Every distractor across all 5 domains in one place · Click to expand</p>
+      </div>
+      <svg class="chev" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0L5.21 8.27a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+    </button>
+    <div class="sec-body" id="traps-b" role="region" aria-label="Master trap list" style="max-height:0">
+      <div class="sec-inner">
+        <div class="mtg">
+          <div class="mti"><span class="dtag">D1 Agentic</span><span class="mw">Parse Claude's text to stop the agent loop</span><span class="mr">✓ Check stop_reason == end_turn</span></div>
+          <div class="mti"><span class="dtag">D1 Agentic</span><span class="mw">Iteration cap as the primary termination condition</span><span class="mr">✓ Cap is a backstop; real stop is end_turn</span></div>
+          <div class="mti"><span class="dtag">D1 Agentic</span><span class="mw">Add security/money rules to CLAUDE.md</span><span class="mr">✓ Use PreToolUse hook (exit 2)</span></div>
+          <div class="mti"><span class="dtag">D1 Agentic</span><span class="mw">exit 1 blocks a hook</span><span class="mr">✓ Only exit 2 blocks</span></div>
+          <div class="mti"><span class="dtag">D1 Agentic</span><span class="mw">PostToolUse can prevent a bad action</span><span class="mr">✓ It fires AFTER — cannot block</span></div>
+          <div class="mti"><span class="dtag">D1 Agentic</span><span class="mw">Human-in-the-Loop is the 6th workflow pattern</span><span class="mr">✓ Safety practice, not a pattern</span></div>
+          <div class="mti"><span class="dtag">D1 Agentic</span><span class="mw">Subagents inherit coordinator's context/history</span><span class="mr">✓ They start completely blank</span></div>
+          <div class="mti"><span class="dtag">D1 Agentic</span><span class="mw">Coverage gaps? Blame the subagents</span><span class="mr">✓ Fix coordinator's task decomposition</span></div>
+          <div class="mti"><span class="dtag">D1 Agentic</span><span class="mw">System-prompt warning = primary injection defense</span><span class="mr">✓ Structural isolation (tool_result) is</span></div>
+          <div class="mti"><span class="dtag">D1 Agentic</span><span class="mw">stop_reason is an HTTP error caught in try/except</span><span class="mr">✓ Lives in a 200 OK body</span></div>
+          <div class="mti"><span class="dtag">D1 Agentic</span><span class="mw">"Build an agent" for a simple/deterministic task</span><span class="mr">✓ Single call or fixed workflow</span></div>
+          <div class="mti"><span class="dtag">D1 Agentic</span><span class="mw">Computer Use when an API exists</span><span class="mr">✓ Last resort — only when no programmatic access</span></div>
+          <div class="mti"><span class="dtag">D2 Tools</span><span class="mw">Add a routing layer when Claude picks the wrong tool</span><span class="mr">✓ Fix the tool description first</span></div>
+          <div class="mti"><span class="dtag">D2 Tools</span><span class="mw">WebSocket or HTTP+SSE as "current MCP transport"</span><span class="mr">✓ stdio + Streamable HTTP are the two; SSE is legacy</span></div>
+          <div class="mti"><span class="dtag">D2 Tools</span><span class="mw">tool_choice any/tool allows preamble text</span><span class="mr">✓ Suppresses all preamble; incompatible with extended thinking</span></div>
+          <div class="mti"><span class="dtag">D2 Tools</span><span class="mw">disable_parallel_tool_use as a top-level parameter</span><span class="mr">✓ It goes inside the tool_choice object</span></div>
+          <div class="mti"><span class="dtag">D2 Tools</span><span class="mw">Raise an exception on tool failure</span><span class="mr">✓ Return tool_result with is_error: true</span></div>
+          <div class="mti"><span class="dtag">D2 Tools</span><span class="mw">Return multiple tool results in separate messages</span><span class="mr">✓ All results in ONE user message</span></div>
+          <div class="mti"><span class="dtag">D2 Tools</span><span class="mw">Use Bash instead of a dedicated tool that exists</span><span class="mr">✓ Dedicated tool is gateable, auditable, parallelizable</span></div>
+          <div class="mti"><span class="dtag">D2 Tools</span><span class="mw">Read files speculatively without searching first</span><span class="mr">✓ Grep/Glob to narrow, then Read</span></div>
+          <div class="mti"><span class="dtag">D3 Claude Code</span><span class="mw">CLAUDE.md guarantees enforcement</span><span class="mr">✓ Guidance only — use hooks or deny rules</span></div>
+          <div class="mti"><span class="dtag">D3 Claude Code</span><span class="mw">Higher-scope allow overrules lower-scope deny</span><span class="mr">✓ Deny wins from ANY scope level</span></div>
+          <div class="mti"><span class="dtag">D3 Claude Code</span><span class="mw">/clear deletes the conversation</span><span class="mr">✓ Saved and fully resumable</span></div>
+          <div class="mti"><span class="dtag">D3 Claude Code</span><span class="mw">acceptEdits for risky multi-file refactor</span><span class="mr">✓ Use plan mode — acceptEdits removes the review gate</span></div>
+          <div class="mti"><span class="dtag">D3 Claude Code</span><span class="mw">Fix CI hang with env vars / Docker / timeouts</span><span class="mr">✓ Add -p / --print flag</span></div>
+          <div class="mti"><span class="dtag">D3 Claude Code</span><span class="mw">--dangerously-skip-permissions for trusted repo</span><span class="mr">✓ Pre-approve with --allowedTools instead</span></div>
+          <div class="mti"><span class="dtag">D3 Claude Code</span><span class="mw">/rewind undoes Bash-driven file changes</span><span class="mr">✓ Only undoes Claude's own edits — use Git</span></div>
+          <div class="mti"><span class="dtag">D3 Claude Code</span><span class="mw">Write a longer description for inconsistent output</span><span class="mr">✓ Provide 2–3 concrete input/output examples</span></div>
+          <div class="mti"><span class="dtag">D4 Prompts</span><span class="mw">Prefill the assistant turn for JSON on Claude 4.6+</span><span class="mr">✓ Returns 400 — use Structured Outputs or forced tool use</span></div>
+          <div class="mti"><span class="dtag">D4 Prompts</span><span class="mw">Thinking tokens are free or billed as input</span><span class="mr">✓ Always billed as output tokens</span></div>
+          <div class="mti"><span class="dtag">D4 Prompts</span><span class="mw">Combine tool_choice any/tool with extended thinking</span><span class="mr">✓ Incompatible — causes an error</span></div>
+          <div class="mti"><span class="dtag">D4 Prompts</span><span class="mw">Pydantic retry = primary structural guarantee</span><span class="mr">✓ Handles semantic validation; Structured Outputs gives structural guarantee</span></div>
+          <div class="mti"><span class="dtag">D4 Prompts</span><span class="mw">Unbounded retry loop</span><span class="mr">✓ Always cap retries</span></div>
+          <div class="mti"><span class="dtag">D4 Prompts</span><span class="mw">Tighten JSON schema for nonsensical but schema-valid values</span><span class="mr">✓ Schema can't express ranges — add Pydantic semantic validator</span></div>
+          <div class="mti"><span class="dtag">D4 Prompts</span><span class="mw">Constrained decoding prevents refusal or max_tokens</span><span class="mr">✓ It doesn't — always check stop_reason</span></div>
+          <div class="mti"><span class="dtag">D4 Prompts</span><span class="mw">Same instance reviews what it generated</span><span class="mr">✓ Shares the reasoning that produced the defect — use a separate instance</span></div>
+          <div class="mti"><span class="dtag">D5 Context</span><span class="mw">"Use a larger context window" for degrading quality</span><span class="mr">✓ Doesn't fix context rot — use compaction/summarization</span></div>
+          <div class="mti"><span class="dtag">D5 Context</span><span class="mw">Prompt caching "frees up window space"</span><span class="mr">✓ Cost reduction only; cached tokens still occupy the window</span></div>
+          <div class="mti"><span class="dtag">D5 Context</span><span class="mw">Retry a 400/401/403/404</span><span class="mr">✓ The request is broken — fix it</span></div>
+          <div class="mti"><span class="dtag">D5 Context</span><span class="mw">Increase max_tokens on a 429</span><span class="mr">✓ Back off and honor retry-after</span></div>
+          <div class="mti"><span class="dtag">D5 Context</span><span class="mw">Batch API for real-time / user-blocking tasks</span><span class="mr">✓ No latency SLA — use synchronous API</span></div>
+          <div class="mti"><span class="dtag">D5 Context</span><span class="mw">"Batch API can't use tools or multi-turn"</span><span class="mr">✓ Outdated distractor — both work fine</span></div>
+          <div class="mti"><span class="dtag">D5 Context</span><span class="mw">Lower temperature makes a side-effecting tool safe</span><span class="mr">✓ Use idempotency key + check-then-act</span></div>
+          <div class="mti"><span class="dtag">D5 Context</span><span class="mw">Messages API has an idempotency-key header</span><span class="mr">✓ It doesn't — generate your own client-side key</span></div>
+          <div class="mti"><span class="dtag">D5 Context</span><span class="mw">Average conflicting source values</span><span class="mr">✓ Fabricates a figure no source reported — preserve both with attribution</span></div>
+          <div class="mti"><span class="dtag">D5 Context</span><span class="mw">Drop failed subagents from the result</span><span class="mr">✓ Confident partial coverage — return failures as values</span></div>
+          <div class="mti"><span class="dtag">D5 Context</span><span class="mw">Uncalibrated self-confidence for escalation routing</span><span class="mr">✓ Model is wrongly confident on hard cases — calibrate on a labeled set</span></div>
+          <div class="mti"><span class="dtag">D5 Context</span><span class="mw">Log input_tokens as total cost</span><span class="mr">✓ Always log cache_read and cache_write fields too</span></div>
+          <div class="mti"><span class="dtag">D5 Context</span><span class="mw">"The SDK never retries"</span><span class="mr">✓ False — SDK retries ~2 times by default</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>CCAR-F Cheatsheet · Exam Guide v1.0 (effective July 2026) · 60Q · 120 min · Pass 720/1000</footer>
+
+</main>
+</div>
+
+<script>
+// ── Collapse / Expand ──
+function toggle(btn) {
+  const expanded = btn.getAttribute('aria-expanded') === 'true';
+  const body = document.getElementById(btn.getAttribute('aria-controls'));
+  if (!body) return;
+  if (expanded) {
+    body.style.maxHeight = body.scrollHeight + 'px';
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      body.style.maxHeight = '0';
+    }));
+    btn.setAttribute('aria-expanded', 'false');
+  } else {
+    body.style.maxHeight = body.scrollHeight + 'px';
+    btn.setAttribute('aria-expanded', 'true');
+    body.addEventListener('transitionend', function h() {
+      if (btn.getAttribute('aria-expanded') === 'true') body.style.maxHeight = 'none';
+      body.removeEventListener('transitionend', h);
+    });
+  }
+}
+
+function expandAll() {
+  document.querySelectorAll('.sec-hd[aria-expanded="false"]').forEach(toggle);
+}
+function collapseAll() {
+  document.querySelectorAll('.sec-hd[aria-expanded="true"]').forEach(toggle);
+}
+
+// init already-open bodies
+document.querySelectorAll('.sec-body').forEach(b => {
+  if (b.style.maxHeight !== '0') b.style.maxHeight = 'none';
+});
+
+// ── Tabs ──
+function tab(el) {
+  const bar = el.closest('.tabs');
+  const inner = el.closest('.sec-inner');
+  const tabs = bar.querySelectorAll('.tab');
+  const panes = inner.querySelectorAll('.pane');
+  const idx = Array.from(tabs).indexOf(el);
+  tabs.forEach((t, i) => { t.classList.toggle('on', i === idx); t.setAttribute('aria-selected', i === idx); });
+  panes.forEach((p, i) => p.classList.toggle('on', i === idx));
+}
+
+// ── Sidebar active on scroll ──
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const id = e.target.id;
+      document.querySelectorAll('.sb-link').forEach(a => {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + id);
+      });
+    }
+  });
+}, { rootMargin: '-15% 0px -75% 0px' });
+['overview','tips','d1','d2','d3','d4','d5','scenarios','traps'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) obs.observe(el);
+});
+</script>
+</body>
+</html>
