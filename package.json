@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "verify": "tsx scripts/verify-parse.ts"
+    "verify": "tsx scripts/verify-parse.ts",
+    "build:domains": "node scripts/build-domain-sets.mjs"
   },
   "dependencies": {
     "@vercel/blob": "^2.9.0",

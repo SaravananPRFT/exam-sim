@@ -33,8 +33,8 @@ function normalizeDomain(raw: string): Domain {
 
 export function parseSetFromHtml(html: string, filename: string): { set: QuestionSet; questions: Question[] } {
   const $ = cheerio.load(html)
-  const setId = deriveSetId(filename)
-  const title = deriveTitle(filename)
+  const setId = $('meta[name="set-id"]').attr('content') ?? deriveSetId(filename)
+  const title = $('meta[name="set-title"]').attr('content') ?? deriveTitle(filename)
 
   const questions: Question[] = []
   const domainBreakdown: Partial<Record<Domain, number>> = {}
@@ -58,7 +58,7 @@ export function parseSetFromHtml(html: string, filename: string): { set: Questio
     $c.find('.choice-row[data-idx]').each(function(_, row) {
       const $r = $(row)
       const idx = parseInt($r.attr('data-idx') ?? '0', 10)
-      const letters = ['A', 'B', 'C', 'D']
+      const letters = ['A', 'B', 'C', 'D', 'E']
       choices.push({
         idx,
         letter: letters[idx] ?? String(idx),
@@ -70,7 +70,7 @@ export function parseSetFromHtml(html: string, filename: string): { set: Questio
     $c.find('.expl-block[data-idx]').each(function(_, b) {
       const $b = $(b)
       const idx = parseInt($b.attr('data-idx') ?? '0', 10)
-      const letters = ['A', 'B', 'C', 'D']
+      const letters = ['A', 'B', 'C', 'D', 'E']
       explanations.push({
         idx,
         letter: letters[idx] ?? String(idx),
