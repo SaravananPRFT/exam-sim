@@ -43,6 +43,7 @@ export interface QuestionSet {
   questionCount: number
   domainBreakdown: Partial<Record<Domain, number>>
   parsedAt: string
+  rating: number  // 3 = standard, 5 = important
 }
 
 export interface Certification {
