@@ -55,6 +55,14 @@ function SetCard({
           />
           <div className="min-w-0">
             <div className="font-semibold text-gray-900 truncate">{set.title}</div>
+            <div className="flex items-center gap-0.5 mt-0.5">
+              {Array.from({ length: 5 }, (_, i) => (
+                <span key={i} className={i < (set.rating ?? 3) ? 'text-amber-400' : 'text-gray-200'}>★</span>
+              ))}
+              {(set.rating ?? 3) >= 5 && (
+                <span className="ml-1 text-xs font-semibold text-amber-600 bg-amber-50 px-1.5 py-0.5 rounded">Important</span>
+              )}
+            </div>
             <div className="text-xs text-gray-400 truncate">{set.filename}</div>
           </div>
         </label>

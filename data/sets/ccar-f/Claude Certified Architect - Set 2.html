@@ -1,0 +1,2595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="set-id" content="ccarch-s2">
+  <meta name="set-title" content="Certified Architect - Set 2">
+  <meta name="set-rating" content="5">
+</head>
+<body>
+  <div class="question-card" id="q1" data-qnum="1" data-correct="[3]">
+    <div class="question-body">
+      <div class="question-stem">
+        <p>After the web search agent and document analysis agent complete their tasks, the coordinator invokes the synthesis agent. However, the synthesis agent responds that it cannot complete the task because no research findings were provided.</p>
+        <p><strong>What is the most likely cause of this issue?</strong></p>
+      </div>
+      <div class="choices-section" id="choices-1">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">A.</span>
+          <div class="choice-text">The subagents need to share a single API connection to enable automatic context sharing between invocations.</div>
+        </div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">B.</span>
+          <div class="choice-text">The synthesis agent&#39;s context window is not large enough to hold the combined outputs from both previous agents.</div>
+        </div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">C.</span>
+          <div class="choice-text">The synthesis agent needs tools that can fetch results directly from the other agents&#39; conversation histories.</div>
+        </div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">D.</span>
+          <div class="choice-text">The coordinator did not include the outputs from the previous agents in the synthesis agent&#39;s prompt.</div>
+        </div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-1">
+        <div class="expl-block" data-idx="3">
+          <div class="expl-badge">D</div>
+          <div class="expl-body">
+            <div class="expl-label">Explanation</div>
+            <div class="expl-text">The coordinator did not include the outputs from the previous agents in the synthesis agent&#39;s prompt.</div>
+          </div>
+        </div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">After the web search agent and document analysis agent complete their tasks, the coordinator invokes the synthesis agent. Domain Agentic Architecture & Orchestration</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q2" data-qnum="2" data-correct="[3]">
+    <div class="question-body">
+      <div class="question-stem">
+        <p>The web search agent has gathered several relevant sources for a research topic. The document analysis agent now needs to examine these sources.</p>
+        <p><strong>How does information typically flow between these two specialized subagents?</strong></p>
+      </div>
+      <div class="choices-section" id="choices-2">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">A.</span>
+          <div class="choice-text">The agents communicate through an event-driven message queue, with the document analysis agent subscribing to web search completion events.</div>
+        </div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">B.</span>
+          <div class="choice-text">Both agents access a shared memory store where the web search agent writes findings and the document analysis agent reads them.</div>
+        </div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">C.</span>
+          <div class="choice-text">The web search agent directly invokes the document analysis agent, passing the discovered sources as parameters.</div>
+        </div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">D.</span>
+          <div class="choice-text">The coordinator agent receives the web search agent&#39;s output and includes relevant findings in the prompt when invoking the document analysis agent.</div>
+        </div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-2">
+        <div class="expl-block" data-idx="3">
+          <div class="expl-badge">D</div>
+          <div class="expl-body">
+            <div class="expl-label">Explanation</div>
+            <div class="expl-text">The coordinator agent receives the web search agent&#39;s output and includes relevant findings in the prompt when invoking the document analysis agent.</div>
+          </div>
+        </div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">The web search agent has gathered several relevant sources for a research topic. Domain Agentic Architecture & Orchestration</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q3" data-qnum="3" data-correct="[0]">
+    <div class="question-body">
+      <div class="question-stem">
+        <p>A user is expanding the research system beyond its single web search agent by adding specialized data sources. They add a financial API agent that returns structured JSON with revenue, margins, and growth rates; a news monitoring agent that returns prose summaries of recent developments; and a patent analysis agent that returns structured lists of technology areas. The synthesis agent combines these into executive briefings. Currently, it converts everything to bullet points, causing financial comparisons to lose tabular clarity and news summaries to lose narrative flow.</p>
+        <p><strong>What change would most improve briefing quality?</strong></p>
+      </div>
+      <div class="choices-section" id="choices-3">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">A.</span>
+          <div class="choice-text">Update the synthesis agent to render each content type appropriately—financial data as tables, news as prose</div>
+        </div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">B.</span>
+          <div class="choice-text">Standardize all subagent outputs to JSON with fields for claim, evidence, source, and confidence</div>
+        </div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">C.</span>
+          <div class="choice-text">Add a format conversion layer between subagents and synthesis that transforms all outputs to a common intermediate representation</div>
+        </div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">D.</span>
+          <div class="choice-text">Standardize all subagent outputs to prose summaries with inline citations</div>
+        </div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-3">
+        <div class="expl-block" data-idx="0">
+          <div class="expl-badge">A</div>
+          <div class="expl-body">
+            <div class="expl-label">Explanation</div>
+            <div class="expl-text">Update the synthesis agent to render each content type appropriately—financial data as tables, news as prose</div>
+          </div>
+        </div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">A user is expanding the research system beyond its single web search agent by adding specialized data sources. Domain Agentic Architecture & Orchestration</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q4" data-qnum="4" data-correct="[3]">
+    <div class="question-body">
+      <div class="question-stem">
+        <p>The synthesis agent receives summarized findings from the web search and document analysis agents, then passes a consolidated summary to the report generator. During testing, you discover the generated reports make factual claims without proper citations—the report generator cannot attribute statements to their original sources because that metadata was lost during the summarization steps.</p>
+        <p><strong>What&#39;s the most effective approach to ensure proper source attribution in the final reports?</strong></p>
+      </div>
+      <div class="choices-section" id="choices-4">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">A.</span>
+          <div class="choice-text">Skip summarization and pass full raw outputs from web search and document analysis directly to the report generator.</div>
+        </div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">B.</span>
+          <div class="choice-text">Have the report generator query the web search agent to re-locate sources for claims in the final report.</div>
+        </div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">C.</span>
+          <div class="choice-text">Instruct the synthesis agent to embed source references inline within its summary text using a consistent citation format.</div>
+        </div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">D.</span>
+          <div class="choice-text">Have each agent output structured data separating content summaries from source metadata (URLs, document names, page numbers).</div>
+        </div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-4">
+        <div class="expl-block" data-idx="3">
+          <div class="expl-badge">D</div>
+          <div class="expl-body">
+            <div class="expl-label">Explanation</div>
+            <div class="expl-text">Have each agent output structured data separating content summaries from source metadata (URLs, document names, page numbers).</div>
+          </div>
+        </div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">The synthesis agent receives summarized findings from the web search and document analysis agents, then passes a consolidated summary to the report generator. Domain Agentic Architecture & Orchestration</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q5" data-qnum="5" data-correct="[3]">
+    <div class="question-body">
+      <div class="question-stem">
+        <p>You&#39;ve configured the system so that all four subagents have access to the complete set of 18 tools. During testing, agents frequently call tools outside their specialization—the synthesis agent attempts web searches, and the report generator tries to analyze documents.</p>
+        <p><strong>What is the primary cause of this poor tool selection behavior?</strong></p>
+      </div>
+      <div class="choices-section" id="choices-5">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">A.</span>
+          <div class="choice-text">The tool definitions consume too much context window space, leaving insufficient room for task content.</div>
+        </div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">B.</span>
+          <div class="choice-text">The agents&#39; role descriptions in their system prompts conflict with having access to tools outside that role.</div>
+        </div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">C.</span>
+          <div class="choice-text">The coordinator cannot track which capabilities each subagent has, leading to misrouted tasks.</div>
+        </div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">D.</span>
+          <div class="choice-text">Choosing from 18 tools instead of 4-5 relevant ones increases decision complexity beyond reliable selection thresholds.</div>
+        </div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-5">
+        <div class="expl-block" data-idx="3">
+          <div class="expl-badge">D</div>
+          <div class="expl-body">
+            <div class="expl-label">Explanation</div>
+            <div class="expl-text">Choosing from 18 tools instead of 4-5 relevant ones increases decision complexity beyond reliable selection thresholds.</div>
+          </div>
+        </div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">You&#39;ve configured the system so that all four subagents have access to the complete set of 18 tools. Domain Agentic Architecture & Orchestration</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q6" data-qnum="6" data-correct="[2]">
+    <div class="question-body">
+      <div class="question-stem">
+        <p>After the web search and document analysis subagents complete their tasks, the coordinator needs to spawn the synthesis subagent to synthesize the findings.</p>
+        <p><strong>What is the correct approach for providing the synthesis subagent with the information it needs?</strong></p>
+      </div>
+      <div class="choices-section" id="choices-6">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">A.</span>
+          <div class="choice-text">Pass reference identifiers and configure the subagent with read access to a shared memory store where other subagents deposited their results</div>
+        </div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">B.</span>
+          <div class="choice-text">Provide the subagent with tool definitions that allow it to request outputs from other subagents via callbacks</div>
+        </div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">C.</span>
+          <div class="choice-text">Include the complete findings from both subagents directly in the synthesis subagent&#39;s prompt</div>
+        </div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">D.</span>
+          <div class="choice-text">Spawn the subagent with only a brief task description, relying on automatic context inheritance from the coordinator</div>
+        </div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-6">
+        <div class="expl-block" data-idx="2">
+          <div class="expl-badge">C</div>
+          <div class="expl-body">
+            <div class="expl-label">Explanation</div>
+            <div class="expl-text">Include the complete findings from both subagents directly in the synthesis subagent&#39;s prompt</div>
+          </div>
+        </div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">After the web search and document analysis subagents complete their tasks, the coordinator needs to spawn the synthesis subagent to synthesize the findings. Domain Agentic Architecture & Orchestration</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q7" data-qnum="7" data-correct="[3]">
+    <div class="question-body">
+      <div class="question-stem">
+        <p>Users report that final reports sometimes lack depth on specific subtopics. Investigation shows that the document analysis agent frequently identifies gaps—for instance, noting &quot;the retrieved sources discuss API authentication but lack details on token refresh patterns&quot;—but under the current strict pipeline, this insight isn&#39;t actionable since search has already completed.</p>
+        <p><strong>What&#39;s the most effective architectural change?</strong></p>
+      </div>
+      <div class="choices-section" id="choices-7">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">A.</span>
+          <div class="choice-text">Have the synthesis agent attach confidence scores to each section and flag areas with insufficient coverage for manual review.</div>
+        </div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">B.</span>
+          <div class="choice-text">Have the coordinator review analysis output for gap indicators and re-invoke search with gap-informed queries when gaps are detected.</div>
+        </div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">C.</span>
+          <div class="choice-text">Add a research planning agent before the search phase that decomposes topics into specific sub-questions.</div>
+        </div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">D.</span>
+          <div class="choice-text">Have the analysis agent report specific gaps to the coordinator, which triggers targeted searches and re-invokes analysis until sufficient.</div>
+        </div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-7">
+        <div class="expl-block" data-idx="3">
+          <div class="expl-badge">D</div>
+          <div class="expl-body">
+            <div class="expl-label">Explanation</div>
+            <div class="expl-text">Have the analysis agent report specific gaps to the coordinator, which triggers targeted searches and re-invokes analysis until sufficient.</div>
+          </div>
+        </div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Users report that final reports sometimes lack depth on specific subtopics. Domain Agentic Architecture & Orchestration</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q8" data-qnum="8" data-correct="[1]">
+    <div class="question-body">
+      <div class="question-stem">
+        <p>Production monitoring shows that follow-up queries like &quot;summarize what we learned about market trends&quot; consistently take 40+ seconds. Investigation reveals the coordinator spawns the synthesis subagent for each summarization request, passing 80K+ tokens of accumulated findings. The coordinator already has these findings in its context from orchestrating the research.</p>
+        <p><strong>What&#39;s the most effective way to improve response time for these follow-up summaries?</strong></p>
+      </div>
+      <div class="choices-section" id="choices-8">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">A.</span>
+          <div class="choice-text">Pre-generate and cache summaries at multiple granularities whenever new findings accumulate.</div>
+        </div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">B.</span>
+          <div class="choice-text">Have the coordinator handle straightforward summarization requests directly using its existing context, reserving subagent spawning for complex analysis.</div>
+        </div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">C.</span>
+          <div class="choice-text">Enable prompt caching on the synthesis subagent to reduce the overhead of repeatedly transferring the same research findings.</div>
+        </div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">D.</span>
+          <div class="choice-text">Spawn the synthesis subagent with reduced context and have it request specific findings from the coordinator on-demand.</div>
+        </div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-8">
+        <div class="expl-block" data-idx="1">
+          <div class="expl-badge">B</div>
+          <div class="expl-body">
+            <div class="expl-label">Explanation</div>
+            <div class="expl-text">Have the coordinator handle straightforward summarization requests directly using its existing context, reserving subagent spawning for complex analysis.</div>
+          </div>
+        </div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Production monitoring shows that follow-up queries like &quot;summarize what we learned about market trends&quot; consistently take 40+ seconds. Domain Agentic Architecture & Orchestration</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q9" data-qnum="9" data-correct="[3]">
+    <div class="question-body">
+      <div class="question-stem">
+        <p>The synthesis agent completes its initial pass but flags that three key research questions remain unanswered because the web search and document analysis agents didn&#39;t find relevant information on those specific subtopics. The coordinator currently proceeds directly to report generation, producing reports with incomplete coverage.</p>
+        <p><strong>What change would most effectively improve research completeness?</strong></p>
+      </div>
+      <div class="choices-section" id="choices-9">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">A.</span>
+          <div class="choice-text">Have the report generation agent note which research questions couldn&#39;t be answered, so users understand the limitations of the final output.</div>
+        </div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">B.</span>
+          <div class="choice-text">Increase the initial breadth of queries sent to web search and document analysis to reduce the probability of missing relevant information.</div>
+        </div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">C.</span>
+          <div class="choice-text">Give the synthesis agent direct access to web search tools so it can autonomously fill knowledge gaps without returning control to the coordinator.</div>
+        </div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">D.</span>
+          <div class="choice-text">Have the coordinator evaluate synthesis output for gaps, then re-delegate to web search and document analysis with targeted queries before invoking synthesis again.</div>
+        </div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-9">
+        <div class="expl-block" data-idx="3">
+          <div class="expl-badge">D</div>
+          <div class="expl-body">
+            <div class="expl-label">Explanation</div>
+            <div class="expl-text">Have the coordinator evaluate synthesis output for gaps, then re-delegate to web search and document analysis with targeted queries before invoking synthesis again.</div>
+          </div>
+        </div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">The synthesis agent completes its initial pass but flags that three key research questions remain unanswered because the web search and document analysis agents didn&#39;t find relevant information on those specific subtopics. Domain Agentic Architecture & Orchestration</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q10" data-qnum="10" data-correct="[2]">
+    <div class="question-body">
+      <div class="question-stem">
+        <p>The coordinator agent has `AgentDefinitions` configured for all four specialized subagents, each with appropriate descriptions, prompts, and tool restrictions. During testing, you notice the coordinator correctly reasons about when to delegate—it generates messages like &quot;I&#39;ll ask the web search agent to find sources on this topic&quot;—but no subagent execution ever occurs. The coordinator then proceeds as if the delegation happened and continues with incomplete information. Logs show no errors.</p>
+        <p><strong>What is the most likely cause?</strong></p>
+      </div>
+      <div class="choices-section" id="choices-10">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">A.</span>
+          <div class="choice-text">The coordinator&#39;s `max_tokens` setting is too low, causing the Task tool invocation to be truncated before the `subagent_type` parameter can be specified.</div>
+        </div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">B.</span>
+          <div class="choice-text">The `AgentDefinitions` are configured correctly, but the coordinator&#39;s system prompt doesn&#39;t explicitly list the available subagent types, preventing the model from knowing they can be invoked.</div>
+        </div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">C.</span>
+          <div class="choice-text">The coordinator&#39;s `allowedTools` configuration doesn&#39;t include &quot;Task&quot;, so while it can reason about delegation, it cannot invoke the tool required to spawn subagents.</div>
+        </div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">D.</span>
+          <div class="choice-text">Subagent context isolation means task descriptions from the coordinator don&#39;t automatically reach subagents; you need to configure explicit context forwarding in `ClaudeAgentOptions`.</div>
+        </div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-10">
+        <div class="expl-block" data-idx="2">
+          <div class="expl-badge">C</div>
+          <div class="expl-body">
+            <div class="expl-label">Explanation</div>
+            <div class="expl-text">The coordinator&#39;s `allowedTools` configuration doesn&#39;t include &quot;Task&quot;, so while it can reason about delegation, it cannot invoke the tool required to spawn subagents.</div>
+          </div>
+        </div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">The coordinator agent has `AgentDefinitions` configured for all four specialized subagents, each with appropriate descriptions, prompts, and tool restrictions. Domain Agentic Architecture & Orchestration</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q11" data-qnum="11" data-correct="[1]">
+    <div class="question-body">
+      <div class="question-stem">
+        <p>When analyzing complex legal cases that cite multiple precedents, the document analysis subagent processes each sequentially. A landmark case citing 12 precedents takes over 3 minutes to analyze completely.</p>
+        <p><strong>What&#39;s the most effective way to reduce this latency while preserving the coordinator&#39;s ability to monitor and debug the system?</strong></p>
+      </div>
+      <div class="choices-section" id="choices-11">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">A.</span>
+          <div class="choice-text">Implement a message queue where precedent analysis tasks are processed asynchronously by a pool of worker agents</div>
+        </div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">B.</span>
+          <div class="choice-text">Have the coordinator spawn parallel document analysis subagents, each handling a subset of precedents, then aggregate results before synthesis</div>
+        </div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">C.</span>
+          <div class="choice-text">Enable the document analysis subagent to spawn its own specialized subagents dynamically when it encounters cases with many citations</div>
+        </div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">D.</span>
+          <div class="choice-text">Create a recursive agent hierarchy where analysis agents subdivide work among child agents until reaching single-precedent granularity</div>
+        </div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-11">
+        <div class="expl-block" data-idx="1">
+          <div class="expl-badge">B</div>
+          <div class="expl-body">
+            <div class="expl-label">Explanation</div>
+            <div class="expl-text">Have the coordinator spawn parallel document analysis subagents, each handling a subset of precedents, then aggregate results before synthesis</div>
+          </div>
+        </div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">When analyzing complex legal cases that cite multiple precedents, the document analysis subagent processes each sequentially. Domain Agentic Architecture & Orchestration</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q12" data-qnum="12" data-correct="[1]">
+    <div class="question-body">
+      <div class="question-stem">
+        <p>After the web search agent finds 25 sources (120K tokens of raw content), the document analysis agent extracts key insights (15K tokens), and the synthesis agent produces a coherent narrative draft (3K tokens), the coordinator must pass context to the report generation agent for the final output with proper source citations.</p>
+        <p><strong>What context-passing strategy provides the best balance of completeness and efficiency?</strong></p>
+      </div>
+      <div class="choices-section" id="choices-12">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">A.</span>
+          <div class="choice-text">Pass a condensed summary of all prior stages that preserves the main findings and attributes them to sources by name only.</div>
+        </div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">B.</span>
+          <div class="choice-text">Pass the synthesis draft along with a structured source index that maps key claims to their source URLs and relevant excerpts.</div>
+        </div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">C.</span>
+          <div class="choice-text">Pass only the synthesis draft and have a separate post-processing pipeline match claims to sources and insert citations after the report is generated.</div>
+        </div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">D.</span>
+          <div class="choice-text">Pass the full accumulated context from all prior agents.</div>
+        </div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-12">
+        <div class="expl-block" data-idx="1">
+          <div class="expl-badge">B</div>
+          <div class="expl-body">
+            <div class="expl-label">Explanation</div>
+            <div class="expl-text">Pass the synthesis draft along with a structured source index that maps key claims to their source URLs and relevant excerpts.</div>
+          </div>
+        </div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">After the web search agent finds 25 sources (120K tokens of raw content), the document analysis agent extracts key insights (15K tokens), and the synthesis agent produces a coherent narrative draft (3K tokens), the coordinator must pass context to the report generation agent for the final output with proper source citations. Domain Agentic Architecture & Orchestration</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q13" data-qnum="13" data-correct="[0]">
+    <div class="question-body">
+      <div class="question-stem">
+        <p>The coordinator provides detailed step-by-step instructions to the web search subagent, specifying exact search queries, source priorities, and date filters. Production monitoring reveals three issues: (1) the subagent reports &quot;insufficient results&quot; rather than trying alternative approaches when pre-specified searches fail, (2) research quality drops for emerging topics that don&#39;t match expected patterns, and (3) the subagent rarely surfaces valuable tangential sources.</p>
+        <p><strong>What&#39;s the most effective way to improve subagent adaptability?</strong></p>
+      </div>
+      <div class="choices-section" id="choices-13">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">A.</span>
+          <div class="choice-text">Specify research goals and quality criteria (coverage breadth, source diversity, recency) rather than procedural steps, letting the subagent determine its search strategy.</div>
+        </div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">B.</span>
+          <div class="choice-text">Remove procedural details entirely, delegating with simple goals like &quot;research X thoroughly&quot; and relying on the subagent&#39;s general capabilities.</div>
+        </div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">C.</span>
+          <div class="choice-text">Implement a topic classification step where the coordinator categorizes requests as &quot;well-defined&quot; or &quot;exploratory&quot; and uses different instruction styles for each category.</div>
+        </div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">D.</span>
+          <div class="choice-text">Add explicit fallback directives to the detailed instructions: &quot;If specified searches yield fewer than N results, attempt alternative query formulations before reporting failure.&quot;</div>
+        </div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-13">
+        <div class="expl-block" data-idx="0">
+          <div class="expl-badge">A</div>
+          <div class="expl-body">
+            <div class="expl-label">Explanation</div>
+            <div class="expl-text">Specify research goals and quality criteria (coverage breadth, source diversity, recency) rather than procedural steps, letting the subagent determine its search strategy.</div>
+          </div>
+        </div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">The coordinator provides detailed step-by-step instructions to the web search subagent, specifying exact search queries, source priorities, and date filters. Domain Agentic Architecture & Orchestration</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q14" data-qnum="14" data-correct="[0]">
+    <div class="question-body">
+      <div class="question-stem">
+        <p>In production, you observe that simple fact-checking queries (e.g., &quot;What year was the Paris Climate Agreement signed?&quot;) traverse all four subagents sequentially, consuming 40+ seconds and significant tokens per query. Complex comparative research benefits from the full pipeline. Your query distribution is diverse and evolving as users discover new applications.</p>
+        <p><strong>What&#39;s the most effective approach to optimize for varying query complexity?</strong></p>
+      </div>
+      <div class="choices-section" id="choices-14">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">A.</span>
+          <div class="choice-text">Have the coordinator analyze each query and dynamically decide which subagents to invoke based on its assessment of query requirements.</div>
+        </div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">B.</span>
+          <div class="choice-text">Implement pattern-based routing that categorizes queries by structure (single-fact vs. comparative vs. analytical) and maps each category to a predefined subagent combination.</div>
+        </div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">C.</span>
+          <div class="choice-text">Create a fast-path for factual questions that bypasses subagents entirely, routing all other queries through the complete pipeline to ensure research thoroughness.</div>
+        </div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">D.</span>
+          <div class="choice-text">Train a query complexity classifier on labeled historical data to predict optimal subagent combinations, retraining periodically as query patterns evolve.</div>
+        </div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-14">
+        <div class="expl-block" data-idx="0">
+          <div class="expl-badge">A</div>
+          <div class="expl-body">
+            <div class="expl-label">Explanation</div>
+            <div class="expl-text">Have the coordinator analyze each query and dynamically decide which subagents to invoke based on its assessment of query requirements.</div>
+          </div>
+        </div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">In production, you observe that simple fact-checking queries (e.g., &quot;What year was the Paris Climate Agreement signed?&quot;) traverse all four subagents sequentially, consuming 40+ seconds and significant tokens per query. Domain Agentic Architecture & Orchestration</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q15" data-qnum="15" data-correct="[1]">
+    <div class="question-body">
+      <div class="question-stem">
+        <p>Production reviews reveal inconsistent handling of uncertainty in final reports. Sometimes conflicting subagent findings are synthesized into a single confident statement (losing nuance), while other times reports over-hedge with excessive qualifications (becoming unhelpful). When the web search agent returns &quot;industry analysts estimate $50B market size (methodology varies)&quot; and the document analysis agent returns &quot;peer-reviewed study estimates $35B (±$7B, 95% CI),&quot; the coordinator either picks one arbitrarily or produces vague statements like &quot;the market may be $35B-$50B depending on factors.&quot;</p>
+        <p><strong>What systematic approach best addresses this?</strong></p>
+      </div>
+      <div class="choices-section" id="choices-15">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">A.</span>
+          <div class="choice-text">Configure subagents to only report findings meeting a high-confidence threshold, filtering uncertain information before it reaches the coordinator.</div>
+        </div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">B.</span>
+          <div class="choice-text">Instruct the synthesis agent to structure reports with explicit sections distinguishing well-established findings from contested ones, preserving original source characterizations and methodological context.</div>
+        </div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">C.</span>
+          <div class="choice-text">Add a verification subagent that cross-references findings across sources, only passing claims to synthesis that are corroborated by at least two independent sources.</div>
+        </div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">D.</span>
+          <div class="choice-text">Implement a confidence calibration layer that normalizes subagent uncertainty expressions to standardized probability scores (0.0-1.0), then weight-average findings by their calibrated confidence.</div>
+        </div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-15">
+        <div class="expl-block" data-idx="1">
+          <div class="expl-badge">B</div>
+          <div class="expl-body">
+            <div class="expl-label">Explanation</div>
+            <div class="expl-text">Instruct the synthesis agent to structure reports with explicit sections distinguishing well-established findings from contested ones, preserving original source characterizations and methodological context.</div>
+          </div>
+        </div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Production reviews reveal inconsistent handling of uncertainty in final reports. Domain Agentic Architecture & Orchestration</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q16" data-qnum="16" data-correct="[0]">
+    <div class="question-body">
+      <div class="question-stem">
+        <p>Users report that responses feel repetitive across turns—each message begins with phrases like &quot;Certainly!&quot; or &quot;I&#39;d be happy to help!&quot; even deep into conversations. You want responses to start naturally without these repetitive openers.</p>
+        <p><strong>What&#39;s the most effective approach?</strong></p>
+      </div>
+      <div class="choices-section" id="choices-16">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">A.</span>
+          <div class="choice-text">Append a partial assistant message with a direct response opening that the model will continue from</div>
+        </div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">B.</span>
+          <div class="choice-text">Lower the temperature parameter to make response openings more deterministic and less variable</div>
+        </div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">C.</span>
+          <div class="choice-text">Implement post-processing to detect and strip common greeting phrases from response beginnings</div>
+        </div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">D.</span>
+          <div class="choice-text">Add system prompt instructions specifying phrases to avoid, such as &quot;Never begin responses with &#39;Certainly&#39; or similar affirmations&quot;</div>
+        </div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-16">
+        <div class="expl-block" data-idx="0">
+          <div class="expl-badge">A</div>
+          <div class="expl-body">
+            <div class="expl-label">Explanation</div>
+            <div class="expl-text">Append a partial assistant message with a direct response opening that the model will continue from</div>
+          </div>
+        </div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Users report that responses feel repetitive across turns—each message begins with phrases like &quot;Certainly!&quot; or &quot;I&#39;d be happy to help!&quot; even deep into conversations. Domain Context Management & Reliability</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q17" data-qnum="17" data-correct="[0]">
+    <div class="question-body">
+      <div class="question-stem">
+        <p>After three months of weekly sessions, your conversation history has grown to 85,000 tokens. When users ask &quot;What did we conclude about the theme of isolation?&quot;, the assistant provides generic literary analysis rather than referencing the group&#39;s specific insights from earlier sessions. Discussions often build on previous meetings&#39; conclusions, so maintaining narrative flow is important.</p>
+        <p><strong>What&#39;s the most effective approach?</strong></p>
+      </div>
+      <div class="choices-section" id="choices-17">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">A.</span>
+          <div class="choice-text">Implement progressive summarization where older conversation blocks are replaced with concise summaries that explicitly extract key conclusions, decisions, and recurring themes, while keeping recent exchanges verbatim.</div>
+        </div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">B.</span>
+          <div class="choice-text">Add structured XML tags to mark significant discussion conclusions throughout the conversation history.</div>
+        </div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">C.</span>
+          <div class="choice-text">Implement rolling window truncation to keep only the most recent 25,000 tokens.</div>
+        </div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">D.</span>
+          <div class="choice-text">Use semantic embedding to index the full conversation history and retrieve only relevant past exchanges for each user query, replacing the linear conversation format with retrieved chunks.</div>
+        </div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-17">
+        <div class="expl-block" data-idx="0">
+          <div class="expl-badge">A</div>
+          <div class="expl-body">
+            <div class="expl-label">Explanation</div>
+            <div class="expl-text">Implement progressive summarization where older conversation blocks are replaced with concise summaries that explicitly extract key conclusions, decisions, and recurring themes, while keeping recent exchanges verbatim.</div>
+          </div>
+        </div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">After three months of weekly sessions, your conversation history has grown to 85,000 tokens. Domain Context Management & Reliability</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q18" data-qnum="18" data-correct="[0]">
+    <div class="question-body">
+      <div class="question-stem">
+        <p>During a conversation about order tracking, your external system receives a webhook indicating the user&#39;s package has shipped. The user is actively chatting and will likely send a follow-up message soon. You want the assistant to naturally incorporate this status change in its next response.</p>
+        <p><strong>What&#39;s the most effective approach?</strong></p>
+      </div>
+      <div class="choices-section" id="choices-18">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">A.</span>
+          <div class="choice-text">Add the current shipping status to the system prompt before the next API call.</div>
+        </div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">B.</span>
+          <div class="choice-text">Configure the assistant to call a `get_order_status` tool at the start of every response.</div>
+        </div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">C.</span>
+          <div class="choice-text">Immediately send an API request with the update as a synthetic user message, generating an unsolicited assistant response.</div>
+        </div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">D.</span>
+          <div class="choice-text">Append the status update as a prefix to the next user message before calling the API.</div>
+        </div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-18">
+        <div class="expl-block" data-idx="0">
+          <div class="expl-badge">A</div>
+          <div class="expl-body">
+            <div class="expl-label">Explanation</div>
+            <div class="expl-text">Add the current shipping status to the system prompt before the next API call.</div>
+          </div>
+        </div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">During a conversation about order tracking, your external system receives a webhook indicating the user&#39;s package has shipped. Domain Context Management & Reliability</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q19" data-qnum="19" data-correct="[0]">
+    <div class="question-body">
+      <div class="question-stem">
+        <p>Your music discovery assistant should consistently maintain an enthusiastic tone, explain its reasoning for each recommendation, and ask clarifying questions to better understand user preferences. You want this behavior to persist reliably across all user interactions.</p>
+        <p><strong>Where should you define these behavioral guidelines?</strong></p>
+      </div>
+      <div class="choices-section" id="choices-19">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">A.</span>
+          <div class="choice-text">In the system prompt</div>
+        </div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">B.</span>
+          <div class="choice-text">Prepended to each user message before sending to the API</div>
+        </div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">C.</span>
+          <div class="choice-text">In the first assistant message, instructing Claude to follow these guidelines going forward</div>
+        </div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">D.</span>
+          <div class="choice-text">In environmental variables that your application passes to the API client</div>
+        </div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-19">
+        <div class="expl-block" data-idx="0">
+          <div class="expl-badge">A</div>
+          <div class="expl-body">
+            <div class="expl-label">Explanation</div>
+            <div class="expl-text">In the system prompt</div>
+          </div>
+        </div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Your music discovery assistant should consistently maintain an enthusiastic tone, explain its reasoning for each recommendation, and ask clarifying questions to better understand user preferences. Domain Context Management & Reliability</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q20" data-qnum="20" data-correct="[2]">
+    <div class="question-body">
+      <div class="question-stem">
+        <p>Your conversation history includes two types of content: persistent story elements (character backgrounds, plot structure, world rules) that must remain consistent throughout, and extensive brainstorming discussion that&#39;s mostly ephemeral. After 40+ turns, you&#39;re hitting context limits and users report the assistant &quot;forgets&quot; established character traits, breaking narrative consistency.</p>
+        <p><strong>Which approach best ensures persistent story elements remain available to the model while reclaiming context space?</strong></p>
+      </div>
+      <div class="choices-section" id="choices-20">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">A.</span>
+          <div class="choice-text">Apply a sliding-window approach keeping only the most recent 25 turns, relying on the model to infer earlier context from recent discussion flow.</div>
+        </div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">B.</span>
+          <div class="choice-text">Summarize the entire conversation history into a condensed synopsis every 20 turns, replacing the full history to free up tokens.</div>
+        </div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">C.</span>
+          <div class="choice-text">Separate persistent story elements into a retained &quot;story bible&quot; section at context start, applying trimming or summarization only to brainstorming discussion.</div>
+        </div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">D.</span>
+          <div class="choice-text">Store all history in a vector database and retrieve semantically similar passages for each new message, replacing conversation history with retrieved chunks.</div>
+        </div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-20">
+        <div class="expl-block" data-idx="2">
+          <div class="expl-badge">C</div>
+          <div class="expl-body">
+            <div class="expl-label">Explanation</div>
+            <div class="expl-text">Separate persistent story elements into a retained &quot;story bible&quot; section at context start, applying trimming or summarization only to brainstorming discussion.</div>
+          </div>
+        </div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Your conversation history includes two types of content: persistent story elements (character backgrounds, plot structure, world rules) that must remain consistent throughout, and extensive brainstorming discussion that&#39;s mostly ephemeral. Domain Context Management & Reliability</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q21" data-qnum="21" data-correct="[2]">
+    <div class="question-body">
+      <div class="question-stem">
+        <p>Users report that during extended conversations, the AI loses track of specific topics, examples, and preferences they mentioned earlier in the session. Your current implementation uses a sliding window that keeps only the most recent 25 message pairs to stay within context limits.</p>
+        <p><strong>What&#39;s the most effective approach to maintain awareness of earlier conversation content while managing context size?</strong></p>
+      </div>
+      <div class="choices-section" id="choices-21">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">A.</span>
+          <div class="choice-text">Increase the window size to 50 message pairs to retain more conversation history before truncation.</div>
+        </div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">B.</span>
+          <div class="choice-text">Implement vector similarity search over the full conversation history, retrieving relevant past messages for each user query.</div>
+        </div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">C.</span>
+          <div class="choice-text">Replace the sliding window with a hybrid approach: summarize older messages while keeping recent messages verbatim.</div>
+        </div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">D.</span>
+          <div class="choice-text">Add a separate API call each turn to summarize messages being dropped, prepending this running summary to the conversation.</div>
+        </div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-21">
+        <div class="expl-block" data-idx="2">
+          <div class="expl-badge">C</div>
+          <div class="expl-body">
+            <div class="expl-label">Explanation</div>
+            <div class="expl-text">Replace the sliding window with a hybrid approach: summarize older messages while keeping recent messages verbatim.</div>
+          </div>
+        </div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Users report that during extended conversations, the AI loses track of specific topics, examples, and preferences they mentioned earlier in the session. Domain Context Management & Reliability</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q22" data-qnum="22" data-correct="[1]">
+    <div class="question-body">
+      <div class="question-stem">
+        <p>Your fitness coaching assistant uses a system prompt with detailed conditional logic: &quot;If the user mentions being a beginner, provide step-by-step form instructions. If they use terms like &#39;progressive overload&#39; or &#39;superset&#39;, respond concisely. If they ask about injury history, always recommend consulting a physician.&quot; During evaluation, you find the assistant correctly adapts to explicit expertise declarations but struggles when users don&#39;t clearly state their level—often defaulting to overly detailed responses regardless of contextual cues like technical terminology.</p>
+        <p><strong>Which change to the system prompt would most directly address this failure to pick up on implicit expertise signals?</strong></p>
+      </div>
+      <div class="choices-section" id="choices-22">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">A.</span>
+          <div class="choice-text">Implement a pre-conversation intake that asks users to rate their experience level, then inject that rating into the system prompt as context for all subsequent responses.</div>
+        </div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">B.</span>
+          <div class="choice-text">Replace most conditionals with a general principle: &quot;Adapt explanation depth to match user expertise, mirroring their terminology.&quot; Keep only the safety-critical conditional about injury consultations.</div>
+        </div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">C.</span>
+          <div class="choice-text">Add an explicit instruction for the model to ask a clarifying question about experience level whenever the user&#39;s expertise isn&#39;t immediately clear from their first message.</div>
+        </div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">D.</span>
+          <div class="choice-text">Add more conditional branches to cover additional expertise signals, such as &quot;If user mentions specific rep ranges or asks about periodization, treat as advanced.&quot;</div>
+        </div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-22">
+        <div class="expl-block" data-idx="1">
+          <div class="expl-badge">B</div>
+          <div class="expl-body">
+            <div class="expl-label">Explanation</div>
+            <div class="expl-text">Replace most conditionals with a general principle: &quot;Adapt explanation depth to match user expertise, mirroring their terminology.&quot; Keep only the safety-critical conditional about injury consultations.</div>
+          </div>
+        </div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Your fitness coaching assistant uses a system prompt with detailed conditional logic: &quot;If the user mentions being a beginner, provide step-by-step form instructions. Domain Context Management & Reliability</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q23" data-qnum="23" data-correct="[0]">
+    <div class="question-body">
+      <div class="question-stem">
+        <p>Your home renovation planning assistant uses a system prompt defining an expert contractor persona with specific guidelines: always ask about budget, suggest alternatives at multiple price points, and confirm timeline requirements. During testing, responses follow these guidelines for turns 1-4, but by turn 7, the assistant gives generic advice without asking about budget or timeline. The conversation totals only 2,500 tokens.</p>
+        <p><strong>What is the most likely cause?</strong></p>
+      </div>
+      <div class="choices-section" id="choices-23">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">A.</span>
+          <div class="choice-text">The system prompt is only sent with the first API request.</div>
+        </div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">B.</span>
+          <div class="choice-text">The model&#39;s attention on system prompt instructions naturally weakens as turns accumulate.</div>
+        </div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">C.</span>
+          <div class="choice-text">The assistant&#39;s accumulated responses are diluting the system prompt&#39;s influence.</div>
+        </div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">D.</span>
+          <div class="choice-text">System prompts only establish initial behavior and don&#39;t persist across all turns.</div>
+        </div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-23">
+        <div class="expl-block" data-idx="0">
+          <div class="expl-badge">A</div>
+          <div class="expl-body">
+            <div class="expl-label">Explanation</div>
+            <div class="expl-text">The system prompt is only sent with the first API request.</div>
+          </div>
+        </div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Your home renovation planning assistant uses a system prompt defining an expert contractor persona with specific guidelines: always ask about budget, suggest alternatives at multiple price points, and confirm timeline requirements. Domain Context Management & Reliability</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q24" data-qnum="24" data-correct="[3]">
+    <div class="question-body">
+      <div class="question-stem">
+        <p>Users frequently refine their search criteria mid-conversation. You notice a pattern: when users say things like &quot;Actually, let&#39;s raise the budget to $650K&quot; or &quot;I&#39;d prefer a condo now instead of a house,&quot; the assistant sometimes continues referencing the original preferences in later responses—even though the updates are clearly present in the conversation history. Context usage is only at 35% capacity.</p>
+        <p><strong>Which solution most reliably ensures the model uses the current preferences?</strong></p>
+      </div>
+      <div class="choices-section" id="choices-24">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">A.</span>
+          <div class="choice-text">Implement conversation pruning to remove turns containing outdated preferences, ensuring only current ones remain in context.</div>
+        </div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">B.</span>
+          <div class="choice-text">Include few-shot examples showing the assistant correctly acknowledging and applying preference changes in responses.</div>
+        </div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">C.</span>
+          <div class="choice-text">Add system prompt instructions emphasizing that the model should always prioritize the most recently stated preferences over earlier ones.</div>
+        </div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">D.</span>
+          <div class="choice-text">Maintain a structured state object with current preferences, update it on changes, and include it in each request.</div>
+        </div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-24">
+        <div class="expl-block" data-idx="3">
+          <div class="expl-badge">D</div>
+          <div class="expl-body">
+            <div class="expl-label">Explanation</div>
+            <div class="expl-text">Maintain a structured state object with current preferences, update it on changes, and include it in each request.</div>
+          </div>
+        </div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Users frequently refine their search criteria mid-conversation. Domain Context Management & Reliability</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q25" data-qnum="25" data-correct="[3]">
+    <div class="question-body">
+      <div class="question-stem">
+        <p>Your conversational assistant frequently generates multiple clarifying questions when users make ambiguous requests. When a user asks &quot;Can you help me with the report?&quot;, the assistant responds: &quot;I&#39;d be happy to help! Could you tell me: 1) Which report? 2) What kind of help—drafting, reviewing, or formatting? 3) What&#39;s your deadline?&quot; User analytics show a 40% conversation abandonment rate after these multi-question responses.</p>
+        <p><strong>What&#39;s the most effective way to reduce friction while appropriately handling ambiguity?</strong></p>
+      </div>
+      <div class="choices-section" id="choices-25">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">A.</span>
+          <div class="choice-text">Add a preprocessing step using a smaller model to classify request ambiguity on a 1-5 scale, routing high-ambiguity requests to a clarification dialog and low-ambiguity requests directly to the assistant.</div>
+        </div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">B.</span>
+          <div class="choice-text">Limit the assistant to one clarifying question per turn, using conversation history to accumulate answers over multiple exchanges rather than requesting everything upfront.</div>
+        </div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">C.</span>
+          <div class="choice-text">Create a lookup table of common request patterns with predefined default interpretations, having the assistant respond with those defaults without stating the assumptions made.</div>
+        </div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">D.</span>
+          <div class="choice-text">Modify the system prompt to instruct the assistant to make reasonable assumptions from available context, state those assumptions explicitly, and offer to adjust if the interpretation is wrong.</div>
+        </div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-25">
+        <div class="expl-block" data-idx="3">
+          <div class="expl-badge">D</div>
+          <div class="expl-body">
+            <div class="expl-label">Explanation</div>
+            <div class="expl-text">Modify the system prompt to instruct the assistant to make reasonable assumptions from available context, state those assumptions explicitly, and offer to adjust if the interpretation is wrong.</div>
+          </div>
+        </div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Your conversational assistant frequently generates multiple clarifying questions when users make ambiguous requests. Domain Context Management & Reliability</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q26" data-qnum="26" data-correct="[1]">
+    <div class="question-body">
+      <div class="question-stem">
+        <p>A new user&#39;s first message is &quot;Set up my focus music.&quot; This could mean configure preferences, create a playlist, or play music immediately. Your system supports all three actions.</p>
+        <p><strong>What&#39;s the most effective approach?</strong></p>
+      </div>
+      <div class="choices-section" id="choices-26">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">A.</span>
+          <div class="choice-text">Create a new &quot;Focus&quot; playlist with curated tracks and notify the user it&#39;s ready.</div>
+        </div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">B.</span>
+          <div class="choice-text">Ask one clarifying question about action type: play now or configure for later.</div>
+        </div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">C.</span>
+          <div class="choice-text">Play popular focus tracks immediately and let the user redirect if needed.</div>
+        </div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">D.</span>
+          <div class="choice-text">Start preference configuration by asking about genres, tempo, and artists they prefer for focus.</div>
+        </div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-26">
+        <div class="expl-block" data-idx="1">
+          <div class="expl-badge">B</div>
+          <div class="expl-body">
+            <div class="expl-label">Explanation</div>
+            <div class="expl-text">Ask one clarifying question about action type: play now or configure for later.</div>
+          </div>
+        </div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">A new user&#39;s first message is &quot;Set up my focus music.&quot; This could mean configure preferences, create a playlist, or play music immediately. Domain Context Management & Reliability</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q27" data-qnum="27" data-correct="[1]">
+    <div class="question-body">
+      <div class="question-stem">
+        <p>After 30+ turns, your conversational assistant shows noticeably slower responses and occasionally produces less coherent outputs. Investigation reveals: (1) average conversations reach 50,000 tokens by turn 35, (2) production logs show 94% of user messages only reference the previous 3-5 exchanges, (3) the 6% of queries referencing earlier context typically ask about information the user could easily re-state. Your goal is to improve response speed and quality while maintaining good user experience.</p>
+        <p><strong>What&#39;s the most effective approach?</strong></p>
+      </div>
+      <div class="choices-section" id="choices-27">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">A.</span>
+          <div class="choice-text">Enable prompt caching and continue sending the complete conversation history, using cached prefixes to reduce per-request costs while preserving all context.</div>
+        </div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">B.</span>
+          <div class="choice-text">Implement a sliding window keeping only the system prompt and last 8-10 turns. When users reference earlier context, acknowledge the limitation and ask them to re-state the relevant information.</div>
+        </div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">C.</span>
+          <div class="choice-text">Build a retrieval system that stores all conversation turns and uses semantic search to pull in relevant historical context only when the current query appears to reference past information.</div>
+        </div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">D.</span>
+          <div class="choice-text">Implement a summarization layer that progressively compresses older conversation turns into a running summary while keeping the most recent 5-6 turns verbatim, maintaining full historical context in condensed form.</div>
+        </div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-27">
+        <div class="expl-block" data-idx="1">
+          <div class="expl-badge">B</div>
+          <div class="expl-body">
+            <div class="expl-label">Explanation</div>
+            <div class="expl-text">Implement a sliding window keeping only the system prompt and last 8-10 turns. When users reference earlier context, acknowledge the limitation and ask them to re-state the relevant information.</div>
+          </div>
+        </div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">After 30+ turns, your conversational assistant shows noticeably slower responses and occasionally produces less coherent outputs. Domain Context Management & Reliability</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q28" data-qnum="28" data-correct="[3]">
+    <div class="question-body">
+      <div class="question-stem">
+        <p>You&#39;re implementing a feature where users refine their playlist preferences through multiple conversation turns. After deploying, you notice Claude&#39;s responses don&#39;t reflect what users said earlier in the same conversation—for example, a user says they love jazz, but two messages later Claude asks what genres they enjoy.</p>
+        <p><strong>What is the most likely cause?</strong></p>
+      </div>
+      <div class="choices-section" id="choices-28">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">A.</span>
+          <div class="choice-text">The model&#39;s context window has been exceeded by the conversation length</div>
+        </div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">B.</span>
+          <div class="choice-text">The Claude API requires a `session_id` parameter that you haven&#39;t configured</div>
+        </div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">C.</span>
+          <div class="choice-text">Claude requires a vector database connection to maintain conversation memory</div>
+        </div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">D.</span>
+          <div class="choice-text">Your application isn&#39;t including prior messages in the `messages` array</div>
+        </div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-28">
+        <div class="expl-block" data-idx="3">
+          <div class="expl-badge">D</div>
+          <div class="expl-body">
+            <div class="expl-label">Explanation</div>
+            <div class="expl-text">Your application isn&#39;t including prior messages in the `messages` array</div>
+          </div>
+        </div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">You&#39;re implementing a feature where users refine their playlist preferences through multiple conversation turns. Domain Context Management & Reliability</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q29" data-qnum="29" data-correct="[3]">
+    <div class="question-body">
+      <div class="question-stem">
+        <p>During QA testing, you notice that Claude follows your system prompt guidelines consistently in the first 10-15 turns, but by turn 25-30, responses begin deviating—using informal tone when formality was specified, occasionally skipping required formatting, or providing information types the guidelines restrict. Conversation length is well within context limits (typically 30,000 tokens out of 200,000 available).</p>
+        <p><strong>What&#39;s the most effective approach to maintain consistent behavior throughout extended conversations?</strong></p>
+      </div>
+      <div class="choices-section" id="choices-29">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">A.</span>
+          <div class="choice-text">Implement post-response validation that regenerates each response until it conforms to the specified guidelines.</div>
+        </div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">B.</span>
+          <div class="choice-text">Move behavioral guidelines from the system prompt into the first user message.</div>
+        </div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">C.</span>
+          <div class="choice-text">Automatically start a new conversation after 20 turns, passing a summary of the prior context to maintain continuity.</div>
+        </div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">D.</span>
+          <div class="choice-text">Insert user-role messages that reinforce critical guidelines at natural conversation breakpoints, especially before complex requests.</div>
+        </div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-29">
+        <div class="expl-block" data-idx="3">
+          <div class="expl-badge">D</div>
+          <div class="expl-body">
+            <div class="expl-label">Explanation</div>
+            <div class="expl-text">Insert user-role messages that reinforce critical guidelines at natural conversation breakpoints, especially before complex requests.</div>
+          </div>
+        </div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">During QA testing, you notice that Claude follows your system prompt guidelines consistently in the first 10-15 turns, but by turn 25-30, responses begin deviating—using informal tone when formality was specified, occasionally skipping required formatting, or providing information types the guidelines restrict. Domain Context Management & Reliability</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q30" data-qnum="30" data-correct="[3]">
+    <div class="question-body">
+      <div class="question-stem">
+        <p>Over several turns discussing investment strategy, a user has stated: &quot;I have a very low risk tolerance—I can&#39;t handle seeing my portfolio drop&quot; and later, &quot;I want to maximize my returns—I&#39;ve seen friends do well in crypto and tech stocks.&quot; They now ask &quot;What should I invest in?&quot;</p>
+        <p><strong>Which approach best ensures the resulting recommendation aligns with the user&#39;s actual priority?</strong></p>
+      </div>
+      <div class="choices-section" id="choices-30">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">A.</span>
+          <div class="choice-text">Recommend a balanced portfolio that moderates both preferences without explicitly addressing the conflict.</div>
+        </div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">B.</span>
+          <div class="choice-text">Proceed with the most recently stated preference.</div>
+        </div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">C.</span>
+          <div class="choice-text">Provide separate recommendations for both scenarios (conservative and growth-oriented) without clarifying which the user prefers, and let them choose.</div>
+        </div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">D.</span>
+          <div class="choice-text">Surface the contradiction and ask the user to clarify which matters more—capital preservation or growth potential—before recommending.</div>
+        </div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-30">
+        <div class="expl-block" data-idx="3">
+          <div class="expl-badge">D</div>
+          <div class="expl-body">
+            <div class="expl-label">Explanation</div>
+            <div class="expl-text">Surface the contradiction and ask the user to clarify which matters more—capital preservation or growth potential—before recommending.</div>
+          </div>
+        </div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Over several turns discussing investment strategy, a user has stated: &quot;I have a very low risk tolerance—I can&#39;t handle seeing my portfolio drop&quot; and later, &quot;I want to maximize my returns—I&#39;ve seen friends do well in crypto and tech stocks.&quot; They now ask &quot;What should I invest in?&quot; Domain Context Management & Reliability</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q31" data-qnum="31" data-correct="[1]">
+    <div class="question-body">
+      <div class="question-stem">
+        <p>An engineer submits two requests:
+- Request A: &quot;Rename the `getUserData` function to `fetchUserProfile` everywhere it&#39;s used.&quot;
+- Request B: &quot;Improve error handling throughout the data processing module—add try/catch blocks, meaningful error messages, and ensure failures don&#39;t silently corrupt data.&quot;</p>
+        <p><strong>For which request does specifying an explicit multi-phase workflow (such as analyze → propose → implement with review) most improve outcome quality?</strong></p>
+      </div>
+      <div class="choices-section" id="choices-31">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">A.</span>
+          <div class="choice-text">Request A, the function rename task</div>
+        </div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">B.</span>
+          <div class="choice-text">Request B, the error handling task</div>
+        </div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">C.</span>
+          <div class="choice-text">Neither request benefits significantly</div>
+        </div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">D.</span>
+          <div class="choice-text">Both requests benefit equally</div>
+        </div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-31">
+        <div class="expl-block" data-idx="1">
+          <div class="expl-badge">B</div>
+          <div class="expl-body">
+            <div class="expl-label">Explanation</div>
+            <div class="expl-text">Request B, the error handling task</div>
+          </div>
+        </div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">An engineer submits two requests:
+- Request A: &quot;Rename the `getUserData` function to `fetchUserProfile` everywhere it&#39;s used.&quot;
+- Request B: &quot;Improve error handling throughout the data processing module—add try/catch blocks, meaningful error messages, and ensure failures don&#39;t silently corrupt data.&quot; Domain Agentic Architecture & Orchestration</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q32" data-qnum="32" data-correct="[0]">
+    <div class="question-body">
+      <div class="question-stem">
+        <p>You&#39;re building a security scanning workflow. When engineers need to locate all occurrences of a dangerous function like `eval()` across a large codebase, which tool should your agent use for content search?</p>
+        <p><strong>Select the most appropriate built-in tool:</strong></p>
+      </div>
+      <div class="choices-section" id="choices-32">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">A.</span>
+          <div class="choice-text">Use Grep to search for the pattern &quot;eval(&quot; across all files in the codebase.</div>
+        </div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">B.</span>
+          <div class="choice-text">Read the project&#39;s main entry file and follow import statements to trace where `eval` might be used.</div>
+        </div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">C.</span>
+          <div class="choice-text">Use Bash to run `ls -R | grep eval` to recursively list files containing eval.</div>
+        </div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">D.</span>
+          <div class="choice-text">Use Glob with a pattern like `**/*eval*` to find files, then Read each matching file.</div>
+        </div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-32">
+        <div class="expl-block" data-idx="0">
+          <div class="expl-badge">A</div>
+          <div class="expl-body">
+            <div class="expl-label">Explanation</div>
+            <div class="expl-text">Use Grep to search for the pattern &quot;eval(&quot; across all files in the codebase.</div>
+          </div>
+        </div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">You&#39;re building a security scanning workflow. Domain Agentic Architecture & Orchestration</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q33" data-qnum="33" data-correct="[0]">
+    <div class="question-body">
+      <div class="question-stem">
+        <p>An engineer sees an unfamiliar error message `&quot;SYNC_CONFLICT: entity version mismatch detected&quot;` in production logs but doesn&#39;t know which of the 12 services in the codebase generates it. They ask the agent to help locate the source code.</p>
+        <p><strong>What exploration approach will most efficiently find the responsible code?</strong></p>
+      </div>
+      <div class="choices-section" id="choices-33">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">A.</span>
+          <div class="choice-text">Use Grep to search for distinctive text from the error message (like &quot;SYNC_CONFLICT&quot; or &quot;entity version mismatch&quot;), then Read the matching files to understand context.</div>
+        </div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">B.</span>
+          <div class="choice-text">Use Glob to find files in directories commonly associated with error handling (such as `errors/`, `exceptions/`, or `handlers/`) across all services, then Read each matching file.</div>
+        </div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">C.</span>
+          <div class="choice-text">Read the project&#39;s README and service configuration files to understand the architecture, then systematically Read source files in each service directory.</div>
+        </div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">D.</span>
+          <div class="choice-text">Use Grep to find all files that import the project&#39;s error handling module, then Read those files to locate custom error definitions.</div>
+        </div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-33">
+        <div class="expl-block" data-idx="0">
+          <div class="expl-badge">A</div>
+          <div class="expl-body">
+            <div class="expl-label">Explanation</div>
+            <div class="expl-text">Use Grep to search for distinctive text from the error message (like &quot;SYNC_CONFLICT&quot; or &quot;entity version mismatch&quot;), then Read the matching files to understand context.</div>
+          </div>
+        </div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">An engineer sees an unfamiliar error message `&quot;SYNC_CONFLICT: entity version mismatch detected&quot;` in production logs but doesn&#39;t know which of the 12 services in the codebase generates it. Domain Agentic Architecture & Orchestration</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q34" data-qnum="34" data-correct="[3]">
+    <div class="question-body">
+      <div class="question-stem">
+        <p>An engineer asks your agent to add comprehensive tests to a legacy codebase with 200 files and minimal existing test coverage. The engineer hasn&#39;t specified which modules to prioritize.</p>
+        <p><strong>How should the agent decompose this open-ended task?</strong></p>
+      </div>
+      <div class="choices-section" id="choices-34">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">A.</span>
+          <div class="choice-text">Start writing tests for the first module alphabetically, using test failures and imports to discover related files organically.</div>
+        </div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">B.</span>
+          <div class="choice-text">Create a fixed testing schedule upfront based on directory structure, allocating equal effort to each top-level directory regardless of code complexity or business importance.</div>
+        </div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">C.</span>
+          <div class="choice-text">Systematically read all 200 files to create a complete function inventory before writing any tests, ensuring the testing plan accounts for every function before beginning.</div>
+        </div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">D.</span>
+          <div class="choice-text">Use Glob and Grep to map codebase structure, identify heavily-coupled modules, create a prioritized plan for high-impact areas, and revise as dependencies are discovered.</div>
+        </div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-34">
+        <div class="expl-block" data-idx="3">
+          <div class="expl-badge">D</div>
+          <div class="expl-body">
+            <div class="expl-label">Explanation</div>
+            <div class="expl-text">Use Glob and Grep to map codebase structure, identify heavily-coupled modules, create a prioritized plan for high-impact areas, and revise as dependencies are discovered.</div>
+          </div>
+        </div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">An engineer asks your agent to add comprehensive tests to a legacy codebase with 200 files and minimal existing test coverage. Domain Agentic Architecture & Orchestration</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q35" data-qnum="35" data-correct="[1]">
+    <div class="question-body">
+      <div class="question-stem">
+        <p>Your productivity agent connects to three MCP servers: an issue tracker (`search_issues`, `get_issue`, `create_comment`), a documentation wiki (`search_docs`, `get_page`, `list_spaces`), and a database explorer (`run_query`, `get_schema`, `list_databases`). When engineers ask cross-system questions like &quot;What database tables are affected by the authentication refactor in PROJ-1234?&quot;, monitoring shows the agent makes 8-10 sequential tool calls, frequently issues exploratory calls because it lacks visibility into what content each server contains, and exhausts context space before completing complex investigations.</p>
+        <p><strong>What architectural change best leverages MCP capabilities to address these issues?</strong></p>
+      </div>
+      <div class="choices-section" id="choices-35">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">A.</span>
+          <div class="choice-text">Add a `prepare_investigation` tool to each server that accepts a natural language question and returns relevant content summaries</div>
+        </div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">B.</span>
+          <div class="choice-text">Expose each server&#39;s content catalog as MCP resources—issue summaries, documentation hierarchy, database schemas</div>
+        </div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">C.</span>
+          <div class="choice-text">Add an orchestrator that routes questions to a single server based on keywords</div>
+        </div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">D.</span>
+          <div class="choice-text">Consolidate all three servers into a unified MCP server with cross-referencing capabilities</div>
+        </div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-35">
+        <div class="expl-block" data-idx="1">
+          <div class="expl-badge">B</div>
+          <div class="expl-body">
+            <div class="expl-label">Explanation</div>
+            <div class="expl-text">Expose each server&#39;s content catalog as MCP resources—issue summaries, documentation hierarchy, database schemas</div>
+          </div>
+        </div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Your productivity agent connects to three MCP servers: an issue tracker (`search_issues`, `get_issue`, `create_comment`), a documentation wiki (`search_docs`, `get_page`, `list_spaces`), and a database explorer (`run_query`, `get_schema`, `list_databases`). Domain Agentic Architecture & Orchestration</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q36" data-qnum="36" data-correct="[3]">
+    <div class="question-body">
+      <div class="question-stem">
+        <p>An engineer asks the agent to find all callers of a function before removing it. The function is defined in a core library but is also exposed through wrapper modules that rename the function for domain-specific use (e.g., `calculateTax` in the library becomes `computeOrderTax` in the orders module).</p>
+        <p><strong>What exploration strategy will most reliably identify all callers?</strong></p>
+      </div>
+      <div class="choices-section" id="choices-36">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">A.</span>
+          <div class="choice-text">Use Grep to find all files that import from the library or wrapper modules, then read each file to check whether it uses the function.</div>
+        </div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">B.</span>
+          <div class="choice-text">Use Grep to search for the function&#39;s original name across the codebase.</div>
+        </div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">C.</span>
+          <div class="choice-text">Search for the function name in project documentation to understand intended usage patterns and navigate to documented integration points.</div>
+        </div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">D.</span>
+          <div class="choice-text">Read the library and wrapper modules to identify all exposed names for the function, then Grep for each name across the codebase.</div>
+        </div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-36">
+        <div class="expl-block" data-idx="3">
+          <div class="expl-badge">D</div>
+          <div class="expl-body">
+            <div class="expl-label">Explanation</div>
+            <div class="expl-text">Read the library and wrapper modules to identify all exposed names for the function, then Grep for each name across the codebase.</div>
+          </div>
+        </div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">An engineer asks the agent to find all callers of a function before removing it. Domain Agentic Architecture & Orchestration</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q37" data-qnum="37" data-correct="[2]">
+    <div class="question-body">
+      <div class="question-stem">
+        <p>During testing, you observe that in extended exploration sessions (30+ minutes), the agent starts giving inconsistent answers about code structure it discussed earlier. Engineers report having to repeat context about modules they&#39;ve already explored.</p>
+        <p><strong>What&#39;s the most effective approach to address this?</strong></p>
+      </div>
+      <div class="choices-section" id="choices-37">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">A.</span>
+          <div class="choice-text">Create summaries of all source files before exploration begins, loading only these compressed representations into context.</div>
+        </div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">B.</span>
+          <div class="choice-text">Implement automatic context clearing every 15 minutes to ensure the agent starts with fresh, uncontaminated context.</div>
+        </div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">C.</span>
+          <div class="choice-text">Have the agent maintain a scratchpad file that records key findings, referencing it for subsequent questions.</div>
+        </div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">D.</span>
+          <div class="choice-text">Switch to a higher-capacity model tier to provide more context window space for accumulated exploration data.</div>
+        </div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-37">
+        <div class="expl-block" data-idx="2">
+          <div class="expl-badge">C</div>
+          <div class="expl-body">
+            <div class="expl-label">Explanation</div>
+            <div class="expl-text">Have the agent maintain a scratchpad file that records key findings, referencing it for subsequent questions.</div>
+          </div>
+        </div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">During testing, you observe that in extended exploration sessions (30+ minutes), the agent starts giving inconsistent answers about code structure it discussed earlier. Domain Agentic Architecture & Orchestration</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q38" data-qnum="38" data-correct="[0]">
+    <div class="question-body">
+      <div class="question-stem">
+        <p>An engineer asks the agent to understand how the caching layer works before adding a new cache invalidation trigger. After initial Grep searches, the agent has identified that caching logic spans 15 files including decorators, middleware, and service classes (~8,000 lines total).</p>
+        <p><strong>What&#39;s the most effective next step for building understanding while managing context constraints?</strong></p>
+      </div>
+      <div class="choices-section" id="choices-38">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">A.</span>
+          <div class="choice-text">Analyze imports and class hierarchies to identify the base cache class, Read that file to understand the interface, then trace specific invalidation implementations.</div>
+        </div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">B.</span>
+          <div class="choice-text">Use the Read tool to sequentially load all 15 files, building complete understanding across the full caching implementation.</div>
+        </div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">C.</span>
+          <div class="choice-text">Use Grep to search for &quot;invalidate&quot; and &quot;expire&quot; patterns across all files, then Read only those specific line ranges with minimal surrounding context.</div>
+        </div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">D.</span>
+          <div class="choice-text">Use Glob to find files matching common caching patterns (`*cache.py`, `caching/`), prioritize the largest files by reading them first, then check smaller files for gaps.</div>
+        </div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-38">
+        <div class="expl-block" data-idx="0">
+          <div class="expl-badge">A</div>
+          <div class="expl-body">
+            <div class="expl-label">Explanation</div>
+            <div class="expl-text">Analyze imports and class hierarchies to identify the base cache class, Read that file to understand the interface, then trace specific invalidation implementations.</div>
+          </div>
+        </div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">An engineer asks the agent to understand how the caching layer works before adding a new cache invalidation trigger. Domain Agentic Architecture & Orchestration</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q39" data-qnum="39" data-correct="[0]">
+    <div class="question-body">
+      <div class="question-stem">
+        <p>Your agent needs to insert a new helper function into the middle of a 150-line utility module, between two existing functions. The Edit tool fails because its `old_string` parameter cannot find unique text to match—the file has repetitive docstrings, variable names, and structural patterns.</p>
+        <p><strong>What&#39;s the most reliable way to complete this insertion?</strong></p>
+      </div>
+      <div class="choices-section" id="choices-39">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">A.</span>
+          <div class="choice-text">Use Read to load the file, add the function at the appropriate location, then Write the updated file</div>
+        </div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">B.</span>
+          <div class="choice-text">Use Edit with an extremely long `old_string` capturing 30+ lines of context to guarantee uniqueness</div>
+        </div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">C.</span>
+          <div class="choice-text">Use Bash to append the function definition to the end of the file using heredoc syntax</div>
+        </div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">D.</span>
+          <div class="choice-text">Use Edit&#39;s `replace_all` parameter to target a common pattern and embed the new function in the replacement text</div>
+        </div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-39">
+        <div class="expl-block" data-idx="0">
+          <div class="expl-badge">A</div>
+          <div class="expl-body">
+            <div class="expl-label">Explanation</div>
+            <div class="expl-text">Use Read to load the file, add the function at the appropriate location, then Write the updated file</div>
+          </div>
+        </div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Your agent needs to insert a new helper function into the middle of a 150-line utility module, between two existing functions. Domain Agentic Architecture & Orchestration</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q40" data-qnum="40" data-correct="[1]">
+    <div class="question-body">
+      <div class="question-stem">
+        <p>Your agent has analyzed a complex service module—reading 23 source files, tracing request flows, and identifying error handling patterns. A developer wants to compare two testing strategies before committing to one: end-to-end tests with mocked external services vs. snapshot tests capturing expected outputs. They need to independently develop both approaches to evaluate trade-offs.</p>
+        <p><strong>How should you manage the sessions?</strong></p>
+      </div>
+      <div class="choices-section" id="choices-40">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">A.</span>
+          <div class="choice-text">Continue in the original session, developing end-to-end tests first, then snapshot tests sequentially.</div>
+        </div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">B.</span>
+          <div class="choice-text">Resume the analysis session with `fork_session` enabled, creating a separate branch for each testing strategy.</div>
+        </div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">C.</span>
+          <div class="choice-text">Export the analysis session&#39;s key findings to a file, then create two new sessions that reference this file.</div>
+        </div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">D.</span>
+          <div class="choice-text">Start two fresh sessions, having each re-read the relevant source files before beginning.</div>
+        </div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-40">
+        <div class="expl-block" data-idx="1">
+          <div class="expl-badge">B</div>
+          <div class="expl-body">
+            <div class="expl-label">Explanation</div>
+            <div class="expl-text">Resume the analysis session with `fork_session` enabled, creating a separate branch for each testing strategy.</div>
+          </div>
+        </div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Your agent has analyzed a complex service module—reading 23 source files, tracing request flows, and identifying error handling patterns. Domain Agentic Architecture & Orchestration</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q41" data-qnum="41" data-correct="[0]">
+    <div class="question-body">
+      <div class="question-stem">
+        <p>An engineer who just joined the team asks the agent to help them understand the authentication and authorization architecture before making security improvements. The codebase has 800+ files across multiple services.</p>
+        <p><strong>What exploration strategy will most effectively build understanding, given Claude built-in tools and context limits?</strong></p>
+      </div>
+      <div class="choices-section" id="choices-41">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">A.</span>
+          <div class="choice-text">Use Grep to find authentication entry points, read those files, then follow imports and function calls to map the auth flow incrementally.</div>
+        </div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">B.</span>
+          <div class="choice-text">Read any `CLAUDE.md` and `README` files first, then ask the engineer to specify which 10-15 files are most important for understanding the auth system.</div>
+        </div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">C.</span>
+          <div class="choice-text">Launch parallel subagents to explore different services simultaneously, then synthesize their findings into an architectural overview.</div>
+        </div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">D.</span>
+          <div class="choice-text">Read all files containing &quot;auth&quot;, &quot;login&quot;, &quot;permission&quot;, or &quot;token&quot; in their content or filename.</div>
+        </div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-41">
+        <div class="expl-block" data-idx="0">
+          <div class="expl-badge">A</div>
+          <div class="expl-body">
+            <div class="expl-label">Explanation</div>
+            <div class="expl-text">Use Grep to find authentication entry points, read those files, then follow imports and function calls to map the auth flow incrementally.</div>
+          </div>
+        </div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">An engineer who just joined the team asks the agent to help them understand the authentication and authorization architecture before making security improvements. Domain Agentic Architecture & Orchestration</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q42" data-qnum="42" data-correct="[0]">
+    <div class="question-body">
+      <div class="question-stem">
+        <p>An engineer used the agent yesterday to analyze a legacy authentication module, identifying two distinct refactoring approaches: extracting a microservice versus refactoring in-place. Today, they want to explore both approaches in depth—having the agent propose specific code changes for each before deciding which to implement.</p>
+        <p><strong>What&#39;s the most effective way to structure this exploration?</strong></p>
+      </div>
+      <div class="choices-section" id="choices-42">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">A.</span>
+          <div class="choice-text">Use `fork_session` to create two branches from yesterday&#39;s analysis, exploring one approach in each fork.</div>
+        </div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">B.</span>
+          <div class="choice-text">Resume yesterday&#39;s session to explore the first approach, then start a new session for the second, manually recreating the original context.</div>
+        </div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">C.</span>
+          <div class="choice-text">Resume yesterday&#39;s session and explore both approaches sequentially within the same conversation thread.</div>
+        </div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">D.</span>
+          <div class="choice-text">Start two fresh sessions, manually providing a summary of yesterday&#39;s analysis findings to establish context.</div>
+        </div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-42">
+        <div class="expl-block" data-idx="0">
+          <div class="expl-badge">A</div>
+          <div class="expl-body">
+            <div class="expl-label">Explanation</div>
+            <div class="expl-text">Use `fork_session` to create two branches from yesterday&#39;s analysis, exploring one approach in each fork.</div>
+          </div>
+        </div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">An engineer used the agent yesterday to analyze a legacy authentication module, identifying two distinct refactoring approaches: extracting a microservice versus refactoring in-place. Domain Agentic Architecture & Orchestration</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q43" data-qnum="43" data-correct="[1]">
+    <div class="question-body">
+      <div class="question-stem">
+        <p>You&#39;ve configured your Claude agent with three MCP servers: one for git operations, one for Jira ticket management, and one for documentation search.</p>
+        <p><strong>When a user asks the agent to &quot;create a branch for JIRA-123 and add documentation links to the ticket,&quot; how does the agent access tools across these servers?</strong></p>
+      </div>
+      <div class="choices-section" id="choices-43">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">A.</span>
+          <div class="choice-text">You must specify which MCP server to use for each turn, and the agent can only access one server&#39;s tools at a time.</div>
+        </div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">B.</span>
+          <div class="choice-text">Tools from all configured MCP servers are discovered at connection time and available simultaneously to the agent.</div>
+        </div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">C.</span>
+          <div class="choice-text">The agent automatically selects the most relevant server based on the request and loads only that server&#39;s tools.</div>
+        </div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">D.</span>
+          <div class="choice-text">The agent queries each server sequentially to determine which handles each tool, routing calls based on tool name prefixes.</div>
+        </div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-43">
+        <div class="expl-block" data-idx="1">
+          <div class="expl-badge">B</div>
+          <div class="expl-body">
+            <div class="expl-label">Explanation</div>
+            <div class="expl-text">Tools from all configured MCP servers are discovered at connection time and available simultaneously to the agent.</div>
+          </div>
+        </div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">You&#39;ve configured your Claude agent with three MCP servers: one for git operations, one for Jira ticket management, and one for documentation search. Domain Agentic Architecture & Orchestration</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q44" data-qnum="44" data-correct="[0]">
+    <div class="question-body">
+      <div class="question-stem">
+        <p>Engineers frequently ask the agent to cross-reference code changes with Jira tickets during reviews—checking ticket descriptions, acceptance criteria, and recent comments. This currently requires manually copy-pasting content into conversations. The team wants the agent to access this standard Jira ticket data directly.</p>
+        <p><strong>What&#39;s the most effective approach?</strong></p>
+      </div>
+      <div class="choices-section" id="choices-44">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">A.</span>
+          <div class="choice-text">Integrate an existing Jira MCP server that exposes tickets, comments, and metadata through discoverable tool interfaces.</div>
+        </div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">B.</span>
+          <div class="choice-text">Build a custom MCP server wrapping Jira&#39;s API with tools designed specifically for this team&#39;s code review workflow.</div>
+        </div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">C.</span>
+          <div class="choice-text">Use the Bash tool with `curl` to call Jira&#39;s REST API, including authentication headers and parsing JSON responses inline.</div>
+        </div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">D.</span>
+          <div class="choice-text">Export Jira tickets to markdown files in the repository that the agent accesses using the Read tool.</div>
+        </div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-44">
+        <div class="expl-block" data-idx="0">
+          <div class="expl-badge">A</div>
+          <div class="expl-body">
+            <div class="expl-label">Explanation</div>
+            <div class="expl-text">Integrate an existing Jira MCP server that exposes tickets, comments, and metadata through discoverable tool interfaces.</div>
+          </div>
+        </div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Engineers frequently ask the agent to cross-reference code changes with Jira tickets during reviews—checking ticket descriptions, acceptance criteria, and recent comments. Domain Agentic Architecture & Orchestration</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q45" data-qnum="45" data-correct="[0]">
+    <div class="question-body">
+      <div class="question-stem">
+        <p>An engineer&#39;s exploration subagent spent 30 minutes analyzing a legacy payment system, reading 47 files and documenting data flows. The session was interrupted when the engineer&#39;s connection dropped. While away, a teammate merged a PR that renamed two utility functions. The engineer wants to continue the same exploration.</p>
+        <p><strong>What&#39;s the most effective approach?</strong></p>
+      </div>
+      <div class="choices-section" id="choices-45">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">A.</span>
+          <div class="choice-text">Resume the subagent from its previous transcript and inform it about the renamed functions.</div>
+        </div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">B.</span>
+          <div class="choice-text">Launch a fresh subagent with a summary of prior findings.</div>
+        </div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">C.</span>
+          <div class="choice-text">Resume the subagent from its previous transcript without mentioning the changes—the architecture understanding remains valid.</div>
+        </div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">D.</span>
+          <div class="choice-text">Launch a fresh subagent and include the prior transcript in the initial prompt for context.</div>
+        </div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-45">
+        <div class="expl-block" data-idx="0">
+          <div class="expl-badge">A</div>
+          <div class="expl-body">
+            <div class="expl-label">Explanation</div>
+            <div class="expl-text">Resume the subagent from its previous transcript and inform it about the renamed functions.</div>
+          </div>
+        </div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">An engineer&#39;s exploration subagent spent 30 minutes analyzing a legacy payment system, reading 47 files and documenting data flows. Domain Agentic Architecture & Orchestration</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q46" data-qnum="46" data-correct="[1]">
+    <div class="question-body">
+      <div class="question-stem">
+        <p>Your `process_refund` tool returns two types of errors: technical errors (&quot;503 Service Unavailable&quot;, &quot;Connection timeout&quot;) that are transient (~5% of calls), and business errors (&quot;Order exceeds 30-day return window&quot;, &quot;Item already refunded&quot;) that are permanent (~12% of calls). Monitoring shows the agent wastes 3-4 turns retrying business errors that can never succeed. Currently, both error types return only a plain text message to Claude.</p>
+        <p><strong>What&#39;s the most effective way to reduce wasted retries while improving customer-facing response quality?</strong></p>
+      </div>
+      <div class="choices-section" id="choices-46">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">A.</span>
+          <div class="choice-text">Add a `check_refund_eligibility` tool that must be called before `process_refund` to prevent business rule violations.</div>
+        </div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">B.</span>
+          <div class="choice-text">Return structured error responses with `retriable: false` for business errors and a customer-friendly explanation for Claude to use.</div>
+        </div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">C.</span>
+          <div class="choice-text">Implement automatic retry logic at the tool level for technical errors only, passing business errors to Claude without retries.</div>
+        </div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">D.</span>
+          <div class="choice-text">Add few-shot examples showing how to distinguish retriable from non-retriable errors by parsing error message text.</div>
+        </div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-46">
+        <div class="expl-block" data-idx="1">
+          <div class="expl-badge">B</div>
+          <div class="expl-body">
+            <div class="expl-label">Explanation</div>
+            <div class="expl-text">Return structured error responses with `retriable: false` for business errors and a customer-friendly explanation for Claude to use.</div>
+          </div>
+        </div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Your `process_refund` tool returns two types of errors: technical errors (&quot;503 Service Unavailable&quot;, &quot;Connection timeout&quot;) that are transient (~5% of calls), and business errors (&quot;Order exceeds 30-day return window&quot;, &quot;Item already refunded&quot;) that are permanent (~12% of calls). Domain Agentic Architecture & Orchestration</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q47" data-qnum="47" data-correct="[2]">
+    <div class="question-body">
+      <div class="question-stem">
+        <p>During a billing dispute resolution, your agent successfully retrieves customer info via `get_customer` and order details via `lookup_order`, but when attempting to call `process_refund`, the tool returns a timeout error. The agent has enough information to explain the charges and verify refund eligibility, but cannot actually process the refund due to the backend failure.</p>
+        <p><strong>What approach best balances first-contact resolution with appropriate error handling?</strong></p>
+      </div>
+      <div class="choices-section" id="choices-47">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">A.</span>
+          <div class="choice-text">Escalate immediately to a human agent since the refund action cannot be completed</div>
+        </div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">B.</span>
+          <div class="choice-text">Confirm the refund will be processed and close the conversation, since the system has all necessary information to complete it automatically</div>
+        </div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">C.</span>
+          <div class="choice-text">Explain the billing, confirm refund eligibility, acknowledge the system issue preventing immediate processing, and offer escalation or retry later</div>
+        </div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">D.</span>
+          <div class="choice-text">Implement automatic retries with exponential backoff for `process_refund`, keeping the conversation open until the refund is successfully processed</div>
+        </div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-47">
+        <div class="expl-block" data-idx="2">
+          <div class="expl-badge">C</div>
+          <div class="expl-body">
+            <div class="expl-label">Explanation</div>
+            <div class="expl-text">Explain the billing, confirm refund eligibility, acknowledge the system issue preventing immediate processing, and offer escalation or retry later</div>
+          </div>
+        </div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">During a billing dispute resolution, your agent successfully retrieves customer info via `get_customer` and order details via `lookup_order`, but when attempting to call `process_refund`, the tool returns a timeout error. Domain Agentic Architecture & Orchestration</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q48" data-qnum="48" data-correct="[2]">
+    <div class="question-body">
+      <div class="question-stem">
+        <p>The agent verifies customer identity through a multi-step process before resetting passwords. During testing, you notice that after the customer answers the third verification question, the agent asks them to provide their name again, as if the earlier exchange never happened.</p>
+        <p><strong>What&#39;s the most likely cause of this behavior?</strong></p>
+      </div>
+      <div class="choices-section" id="choices-48">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">A.</span>
+          <div class="choice-text">The verification tool is clearing the agent&#39;s internal state after each successful validation step.</div>
+        </div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">B.</span>
+          <div class="choice-text">The prompt lacks instructions telling Claude to remember information across multiple exchanges.</div>
+        </div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">C.</span>
+          <div class="choice-text">The conversation history isn&#39;t being passed in subsequent API requests.</div>
+        </div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">D.</span>
+          <div class="choice-text">Claude&#39;s memory retention is limited to two conversational turns by default, requiring explicit configuration to extend it.</div>
+        </div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-48">
+        <div class="expl-block" data-idx="2">
+          <div class="expl-badge">C</div>
+          <div class="expl-body">
+            <div class="expl-label">Explanation</div>
+            <div class="expl-text">The conversation history isn&#39;t being passed in subsequent API requests.</div>
+          </div>
+        </div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">The agent verifies customer identity through a multi-step process before resetting passwords. Domain Agentic Architecture & Orchestration</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q49" data-qnum="49" data-correct="[2]">
+    <div class="question-body">
+      <div class="question-stem">
+        <p>You&#39;re implementing the escalation logic for when the agent should call `escalate_to_human`. Your team proposes four different approaches for triggering escalation.</p>
+        <p><strong>Which approach will most reliably identify cases that genuinely require human intervention?</strong></p>
+      </div>
+      <div class="choices-section" id="choices-49">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">A.</span>
+          <div class="choice-text">Implement sentiment analysis that monitors for frustration indicators (negative language, repeated questions, exclamation marks) and trigger escalation when the frustration score exceeds a configured threshold.</div>
+        </div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">B.</span>
+          <div class="choice-text">Configure the agent to escalate after three consecutive tool calls that fail to resolve the customer&#39;s stated issue, ensuring a reasonable attempt before involving a human.</div>
+        </div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">C.</span>
+          <div class="choice-text">Instruct the agent to escalate when the customer requests a human, when the issue requires policy exceptions, or when the agent cannot make meaningful progress.</div>
+        </div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">D.</span>
+          <div class="choice-text">Build a rules engine that maps specific issue types, customer segments, and product categories to escalation decisions, removing the need for model judgment calls.</div>
+        </div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-49">
+        <div class="expl-block" data-idx="2">
+          <div class="expl-badge">C</div>
+          <div class="expl-body">
+            <div class="expl-label">Explanation</div>
+            <div class="expl-text">Instruct the agent to escalate when the customer requests a human, when the issue requires policy exceptions, or when the agent cannot make meaningful progress.</div>
+          </div>
+        </div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">You&#39;re implementing the escalation logic for when the agent should call `escalate_to_human`. Domain Agentic Architecture & Orchestration</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q50" data-qnum="50" data-correct="[0]">
+    <div class="question-body">
+      <div class="question-stem">
+        <p>A customer returns 4 hours after their initial session about the same billing dispute. The previous 32-turn session contains `lookup_order` results showing &quot;Status: PENDING, Expected resolution: 24-48 hours.&quot; In testing, you observe that when resuming sessions with stale tool results, the agent often references the outdated data in responses (e.g., &quot;I see your refund is still being processed&quot;) even after subsequent fresh tool calls return different information.</p>
+        <p><strong>What approach most reliably handles returning customers?</strong></p>
+      </div>
+      <div class="choices-section" id="choices-50">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">A.</span>
+          <div class="choice-text">Start a new session, inject a structured summary of the previous interaction (issue type, actions taken, resolution status), then make fresh tool calls before engaging.</div>
+        </div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">B.</span>
+          <div class="choice-text">Resume with full history but filter out previous `tool_result` messages before resuming, keeping only the human/assistant turns so the agent must re-fetch needed data.</div>
+        </div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">C.</span>
+          <div class="choice-text">Resume with full history and configure the agent to automatically re-call all previously-used tools at session start to ensure data freshness.</div>
+        </div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">D.</span>
+          <div class="choice-text">Resume with full history and add a system prompt instruction telling the agent to always prefer the most recent tool results when multiple calls to the same tool exist in context.</div>
+        </div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-50">
+        <div class="expl-block" data-idx="0">
+          <div class="expl-badge">A</div>
+          <div class="expl-body">
+            <div class="expl-label">Explanation</div>
+            <div class="expl-text">Start a new session, inject a structured summary of the previous interaction (issue type, actions taken, resolution status), then make fresh tool calls before engaging.</div>
+          </div>
+        </div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">A customer returns 4 hours after their initial session about the same billing dispute. Domain Agentic Architecture & Orchestration</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q51" data-qnum="51" data-correct="[1]">
+    <div class="question-body">
+      <div class="question-stem">
+        <p>Your agent has called `lookup_order` multiple times while investigating a customer&#39;s return requests. Each response includes 40+ fields (items, shipping details, payment info, status history) and tool outputs now represent the majority of the conversation&#39;s context. The customer mentions two more orders they want to discuss.</p>
+        <p><strong>What&#39;s the most effective approach before making additional lookups?</strong></p>
+      </div>
+      <div class="choices-section" id="choices-51">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">A.</span>
+          <div class="choice-text">Have the model generate a natural language summary of each order&#39;s key details, replacing structured responses with prose descriptions</div>
+        </div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">B.</span>
+          <div class="choice-text">Extract only return-relevant fields (items, purchase date, return window, status) from each existing order response, removing verbose details</div>
+        </div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">C.</span>
+          <div class="choice-text">Proceed with additional lookups without modifying the existing tool output context</div>
+        </div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">D.</span>
+          <div class="choice-text">Move all tool responses to a vector database with semantic indexing, retrieving relevant portions as the conversation continues</div>
+        </div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-51">
+        <div class="expl-block" data-idx="1">
+          <div class="expl-badge">B</div>
+          <div class="expl-body">
+            <div class="expl-label">Explanation</div>
+            <div class="expl-text">Extract only return-relevant fields (items, purchase date, return window, status) from each existing order response, removing verbose details</div>
+          </div>
+        </div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Your agent has called `lookup_order` multiple times while investigating a customer&#39;s return requests. Domain Agentic Architecture & Orchestration</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q52" data-qnum="52" data-correct="[2]">
+    <div class="question-body">
+      <div class="question-stem">
+        <p>A customer raises three separate issues during one session: a refund inquiry (turns 1-15), a subscription question (turns 16-30), and a payment method update (turns 31-45). At turn 48, the customer asks &quot;What happened with my refund?&quot; The conversation is approaching context limits.</p>
+        <p><strong>What strategy best maintains the agent&#39;s ability to address all issues throughout the session?</strong></p>
+      </div>
+      <div class="choices-section" id="choices-52">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">A.</span>
+          <div class="choice-text">Summarize earlier turns into a narrative description, preserving full message history only for the active issue.</div>
+        </div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">B.</span>
+          <div class="choice-text">Implement sliding window context that retains the most recent 30 turns.</div>
+        </div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">C.</span>
+          <div class="choice-text">Extract and persist structured issue data (order IDs, amounts, statuses) into a separate context layer.</div>
+        </div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">D.</span>
+          <div class="choice-text">Rely on MCP tools to re-fetch relevant information on demand when the customer references earlier issues.</div>
+        </div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-52">
+        <div class="expl-block" data-idx="2">
+          <div class="expl-badge">C</div>
+          <div class="expl-body">
+            <div class="expl-label">Explanation</div>
+            <div class="expl-text">Extract and persist structured issue data (order IDs, amounts, statuses) into a separate context layer.</div>
+          </div>
+        </div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">A customer raises three separate issues during one session: a refund inquiry (turns 1-15), a subscription question (turns 16-30), and a payment method update (turns 31-45). Domain Agentic Architecture & Orchestration</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q53" data-qnum="53" data-correct="[1]">
+    <div class="question-body">
+      <div class="question-stem">
+        <p>When implementing your `lookup_order` MCP tool, the backend sometimes returns errors (e.g., &quot;Order not found&quot; or temporary database failures).</p>
+        <p><strong>What is the correct pattern for communicating these errors back to the agent?</strong></p>
+      </div>
+      <div class="choices-section" id="choices-53">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">A.</span>
+          <div class="choice-text">Return a success response with a &quot;status&quot; field indicating the error type</div>
+        </div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">B.</span>
+          <div class="choice-text">Return the error message in the tool result content with the `isError` flag set to `true`</div>
+        </div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">C.</span>
+          <div class="choice-text">Log the error server-side and return an empty result to avoid confusing the model</div>
+        </div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">D.</span>
+          <div class="choice-text">Throw an exception from the tool handler so the agent framework can catch and log it</div>
+        </div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-53">
+        <div class="expl-block" data-idx="1">
+          <div class="expl-badge">B</div>
+          <div class="expl-body">
+            <div class="expl-label">Explanation</div>
+            <div class="expl-text">Return the error message in the tool result content with the `isError` flag set to `true`</div>
+          </div>
+        </div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">When implementing your `lookup_order` MCP tool, the backend sometimes returns errors (e.g., &quot;Order not found&quot; or temporary database failures). Domain Agentic Architecture & Orchestration</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q54" data-qnum="54" data-correct="[3]">
+    <div class="question-body">
+      <div class="question-stem">
+        <p>Your agent is handling a billing dispute. After calling `get_customer` and `lookup_order`, it identifies that the dispute involves a promotional pricing error requiring manager approval—beyond the agent&#39;s authorization level.</p>
+        <p><strong>How should the workflow handle this mid-process escalation?</strong></p>
+      </div>
+      <div class="choices-section" id="choices-54">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">A.</span>
+          <div class="choice-text">Persist the complete conversation and tool response history to a database, then call `escalate_to_human` with a reference ID.</div>
+        </div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">B.</span>
+          <div class="choice-text">Call `escalate_to_human` passing only the customer&#39;s original message.</div>
+        </div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">C.</span>
+          <div class="choice-text">Attempt the refund with `process_refund` anyway, escalating only if the system rejects the transaction.</div>
+        </div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">D.</span>
+          <div class="choice-text">Compile a structured handoff with customer details, order info, and the identified issue before calling `escalate_to_human`.</div>
+        </div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-54">
+        <div class="expl-block" data-idx="3">
+          <div class="expl-badge">D</div>
+          <div class="expl-body">
+            <div class="expl-label">Explanation</div>
+            <div class="expl-text">Compile a structured handoff with customer details, order info, and the identified issue before calling `escalate_to_human`.</div>
+          </div>
+        </div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Your agent is handling a billing dispute. Domain Agentic Architecture & Orchestration</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q55" data-qnum="55" data-correct="[3]">
+    <div class="question-body">
+      <div class="question-stem">
+        <p>Compliance requires that refunds exceeding $500 must automatically escalate to a human agent—this rule cannot be left to model discretion. Despite clear system prompt instructions, production logs show the agent occasionally processes high-value refunds directly (3% failure rate).</p>
+        <p><strong>How should you achieve guaranteed compliance?</strong></p>
+      </div>
+      <div class="choices-section" id="choices-55">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">A.</span>
+          <div class="choice-text">Add few-shot examples to the prompt showing correct escalation behavior at various refund amounts ($400, $500, $600).</div>
+        </div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">B.</span>
+          <div class="choice-text">Strengthen the system prompt with emphatic language: &quot;CRITICAL POLICY: Refunds over $500 MUST trigger human escalation. NEVER process these directly.&quot;</div>
+        </div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">C.</span>
+          <div class="choice-text">Modify the refund tool to return an error with message &quot;Amount exceeds policy limit—please escalate&quot; when threshold is exceeded.</div>
+        </div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">D.</span>
+          <div class="choice-text">Implement a hook to intercept tool calls; when the refund process amount exceeds $500, block it and invoke human escalation.</div>
+        </div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-55">
+        <div class="expl-block" data-idx="3">
+          <div class="expl-badge">D</div>
+          <div class="expl-body">
+            <div class="expl-label">Explanation</div>
+            <div class="expl-text">Implement a hook to intercept tool calls; when the refund process amount exceeds $500, block it and invoke human escalation.</div>
+          </div>
+        </div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Compliance requires that refunds exceeding $500 must automatically escalate to a human agent—this rule cannot be left to model discretion. Domain Agentic Architecture & Orchestration</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q56" data-qnum="56" data-correct="[1]">
+    <div class="question-body">
+      <div class="question-stem">
+        <p>A customer sends: &quot;This is frustrating. I&#39;ve explained my issue twice and nothing is being resolved. I want to talk to a real person NOW.&quot; The agent has not yet called any tools to investigate their account.</p>
+        <p><strong>What should the agent do?</strong></p>
+      </div>
+      <div class="choices-section" id="choices-56">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">A.</span>
+          <div class="choice-text">Briefly explain what the agent can help with and offer to resolve the issue quickly, escalating only if the customer repeats their request.</div>
+        </div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">B.</span>
+          <div class="choice-text">Immediately call `escalate_to_human` with the conversation history.</div>
+        </div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">C.</span>
+          <div class="choice-text">Acknowledge the frustration and ask one targeted question to understand the specific issue before escalating.</div>
+        </div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">D.</span>
+          <div class="choice-text">First call `get_customer` and `lookup_order` to gather account context, then escalate to a human agent.</div>
+        </div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-56">
+        <div class="expl-block" data-idx="1">
+          <div class="expl-badge">B</div>
+          <div class="expl-body">
+            <div class="expl-label">Explanation</div>
+            <div class="expl-text">Immediately call `escalate_to_human` with the conversation history.</div>
+          </div>
+        </div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">A customer sends: &quot;This is frustrating. Domain Agentic Architecture & Orchestration</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q57" data-qnum="57" data-correct="[2]">
+    <div class="question-body">
+      <div class="question-stem">
+        <p>A customer writes: &quot;I&#39;ve been going back and forth on this return for days. I just want to speak to someone who can actually help me.&quot; The agent has confirmed via `lookup_order` that the return is straightforward—within policy and eligible for immediate processing.</p>
+        <p><strong>What should the agent do?</strong></p>
+      </div>
+      <div class="choices-section" id="choices-57">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">A.</span>
+          <div class="choice-text">Ask what specifically hasn&#39;t worked in previous attempts before deciding whether to escalate or resolve automatically</div>
+        </div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">B.</span>
+          <div class="choice-text">Call `escalate_to_human` immediately to honor the customer&#39;s request</div>
+        </div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">C.</span>
+          <div class="choice-text">Acknowledge frustration, inform them this is resolvable now, and offer to complete it or escalate</div>
+        </div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">D.</span>
+          <div class="choice-text">Process the refund via `process_refund` to resolve the underlying issue, then inform them it&#39;s complete</div>
+        </div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-57">
+        <div class="expl-block" data-idx="2">
+          <div class="expl-badge">C</div>
+          <div class="expl-body">
+            <div class="expl-label">Explanation</div>
+            <div class="expl-text">Acknowledge frustration, inform them this is resolvable now, and offer to complete it or escalate</div>
+          </div>
+        </div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">A customer writes: &quot;I&#39;ve been going back and forth on this return for days. Domain Agentic Architecture & Orchestration</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q58" data-qnum="58" data-correct="[1]">
+    <div class="question-body">
+      <div class="question-stem">
+        <p>When the agent calls `lookup_order` and receives order details showing the item was purchased 45 days ago, how does the agentic loop determine whether to call `process_refund` or `escalate_to_human` next?</p>
+        <p><strong>Select the correct mechanism:</strong></p>
+      </div>
+      <div class="choices-section" id="choices-58">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">A.</span>
+          <div class="choice-text">The orchestration layer automatically routes to the next tool based on the order&#39;s status field.</div>
+        </div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">B.</span>
+          <div class="choice-text">The order details are added to the conversation and the model reasons about which action to take.</div>
+        </div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">C.</span>
+          <div class="choice-text">The agent executes the remaining steps in a tool sequence planned at the start of the request.</div>
+        </div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">D.</span>
+          <div class="choice-text">The agent follows a pre-configured decision tree mapping order attributes to specific tool calls.</div>
+        </div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-58">
+        <div class="expl-block" data-idx="1">
+          <div class="expl-badge">B</div>
+          <div class="expl-body">
+            <div class="expl-label">Explanation</div>
+            <div class="expl-text">The order details are added to the conversation and the model reasons about which action to take.</div>
+          </div>
+        </div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">When the agent calls `lookup_order` and receives order details showing the item was purchased 45 days ago, how does the agentic loop determine whether to call `process_refund` or `escalate_to_human` next? Domain Agentic Architecture & Orchestration</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q59" data-qnum="59" data-correct="[1]">
+    <div class="question-body">
+      <div class="question-stem">
+        <p>After investigating a billing dispute over 25+ turns, you&#39;ve identified that duplicate charges occurred due to a payment gateway timeout triggering retry logic. The required refund ($847) exceeds your $500 authorization limit. You need to call `escalate_to_human`, and the human agent won&#39;t have access to your conversation transcript.</p>
+        <p><strong>What context should you pass to enable effective resolution?</strong></p>
+      </div>
+      <div class="choices-section" id="choices-59">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">A.</span>
+          <div class="choice-text">Your diagnosis and the refund amount only.</div>
+        </div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">B.</span>
+          <div class="choice-text">A structured summary: customer ID, root cause, refund amount, and recommended action.</div>
+        </div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">C.</span>
+          <div class="choice-text">The complete conversation transcript with all tool results.</div>
+        </div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">D.</span>
+          <div class="choice-text">The customer&#39;s original complaint verbatim plus the tool result excerpts showing duplicate transactions.</div>
+        </div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-59">
+        <div class="expl-block" data-idx="1">
+          <div class="expl-badge">B</div>
+          <div class="expl-body">
+            <div class="expl-label">Explanation</div>
+            <div class="expl-text">A structured summary: customer ID, root cause, refund amount, and recommended action.</div>
+          </div>
+        </div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">After investigating a billing dispute over 25+ turns, you&#39;ve identified that duplicate charges occurred due to a payment gateway timeout triggering retry logic. Domain Agentic Architecture & Orchestration</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q60" data-qnum="60" data-correct="[0]">
+    <div class="question-body">
+      <div class="question-stem">
+        <p>Production logs reveal inconsistent error handling: when `lookup_order` fails, the agent sometimes retries 5+ times (wasteful when the order ID doesn&#39;t exist), sometimes escalates immediately (premature for temporary network issues), and sometimes asks users for clarification (inappropriate when the issue is a backend permission error). Investigation shows your MCP tool returns uniform error responses: `{&quot;isError&quot;: true, &quot;content&quot;: [{&quot;type&quot;: &quot;text&quot;, &quot;text&quot;: &quot;Operation failed&quot;}]}`. The agent cannot distinguish between error types.</p>
+        <p><strong>What&#39;s the most effective improvement?</strong></p>
+      </div>
+      <div class="choices-section" id="choices-60">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">A.</span>
+          <div class="choice-text">Enhance error responses with structured metadata: include `errorCategory` (transient/validation/permission), `isRetryable` boolean, and a description of what caused the failure.</div>
+        </div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">B.</span>
+          <div class="choice-text">Create an `analyze_error` MCP tool the agent calls after any failure to determine the error category and recommended action.</div>
+        </div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">C.</span>
+          <div class="choice-text">Implement retry logic with exponential backoff in your MCP server for all errors, returning to the agent only after retries are exhausted.</div>
+        </div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)">
+          <div class="choice-ctrl"></div>
+          <span class="choice-letter">D.</span>
+          <div class="choice-text">Add few-shot examples to the system prompt demonstrating how to interpret error message patterns and select appropriate responses for each.</div>
+        </div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-60">
+        <div class="expl-block" data-idx="0">
+          <div class="expl-badge">A</div>
+          <div class="expl-body">
+            <div class="expl-label">Explanation</div>
+            <div class="expl-text">Enhance error responses with structured metadata: include `errorCategory` (transient/validation/permission), `isRetryable` boolean, and a description of what caused the failure.</div>
+          </div>
+        </div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Production logs reveal inconsistent error handling: when `lookup_order` fails, the agent sometimes retries 5+ times (wasteful when the order ID doesn&#39;t exist), sometimes escalates immediately (premature for temporary network issues), and sometimes asks users for clarification (inappropriate when the issue is a backend permission error). Domain Agentic Architecture & Orchestration</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

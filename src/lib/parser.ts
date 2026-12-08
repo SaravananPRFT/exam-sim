@@ -35,6 +35,8 @@ export function parseSetFromHtml(html: string, filename: string): { set: Questio
   const $ = cheerio.load(html)
   const setId = $('meta[name="set-id"]').attr('content') ?? deriveSetId(filename)
   const title = $('meta[name="set-title"]').attr('content') ?? deriveTitle(filename)
+  const ratingMeta = $('meta[name="set-rating"]').attr('content')
+  const rating = ratingMeta ? parseInt(ratingMeta, 10) : 3
 
   const questions: Question[] = []
   const domainBreakdown: Partial<Record<Domain, number>> = {}
@@ -113,6 +115,7 @@ export function parseSetFromHtml(html: string, filename: string): { set: Questio
     questionCount: questions.length,
     domainBreakdown,
     parsedAt: new Date().toISOString(),
+    rating,
   }
 
   return { set, questions }
