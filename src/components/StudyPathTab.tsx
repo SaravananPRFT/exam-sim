@@ -723,15 +723,16 @@ export function StudyPathTab({
 }: StudyPathTabProps) {
   const { state, toggle } = useChecklist()
 
-  // Auto-rescan once if the Study Guide sets haven't been discovered yet
+  // Auto-rescan once whenever sg- sets are incomplete (Part 4 or D1-D7 missing)
+  const hasPart4 = sets.some(s => s.id === 'sg-ccar-p-part4-practice')
+  const hasDomainSets = sets.some(s => /^sg-ccar-p-d\d+-practice$/.test(s.id))
   const rescannedRef = useRef(false)
-  const sgMissing = !sets.some(s => s.id === 'sg-ccar-p-part4-practice' || /^sg-ccar-p-d\d+-practice$/.test(s.id))
   useEffect(() => {
-    if (sgMissing && onRescan && !rescannedRef.current) {
+    if ((!hasPart4 || !hasDomainSets) && onRescan && !rescannedRef.current) {
       rescannedRef.current = true
       onRescan()
     }
-  }, [sgMissing, onRescan])
+  }, [hasPart4, hasDomainSets, onRescan])
 
   const bestMockPct =
     attempts.length > 0
