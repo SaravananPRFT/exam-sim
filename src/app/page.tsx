@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import type { QuestionSet, ExamMode, AttemptRecord, Certification } from '@/types/exam'
 import { useHistory } from '@/lib/useHistory'
+import { StudyPathTab } from '@/components/StudyPathTab'
 
 type SetWithHistory = QuestionSet & { bestAttempt?: AttemptRecord; attemptCount: number }
 
@@ -152,10 +153,11 @@ function SetCard({
   onToggle: () => void; onStart: (mode: ExamMode) => void
 }) {
   const c = CERT_COLORS[certColor] ?? CERT_COLORS.default
-  const isDomain  = set.id.startsWith('domain-')
-  const isCurated = set.id.toLowerCase().startsWith('curated')
-  const typeLabel = isDomain ? 'Domain Bank' : isCurated ? 'Curated' : 'Mock Exam'
-  const typeCls   = isDomain ? 'bg-blue-50 text-blue-600' : isCurated ? 'bg-amber-50 text-amber-700' : 'bg-slate-100 text-slate-500'
+  const isDomain     = set.id.startsWith('domain-')
+  const isCurated    = set.id.toLowerCase().startsWith('curated')
+  const isStudyGuide = set.id.startsWith('sg-')
+  const typeLabel = isDomain ? 'Domain Bank' : isCurated ? 'Curated' : isStudyGuide ? 'Study Guide' : 'Mock Exam'
+  const typeCls   = isDomain ? 'bg-blue-50 text-blue-600' : isCurated ? 'bg-amber-50 text-amber-700' : isStudyGuide ? 'bg-violet-50 text-violet-700' : 'bg-slate-100 text-slate-500'
   const isImportant = (set.rating ?? 3) >= 5
   const domainCount = Object.keys(set.domainBreakdown).length
 
@@ -329,7 +331,7 @@ export default function LobbyPage() {
   const [rawSets, setRawSets] = useState<QuestionSet[]>([])
   const [loading, setLoading] = useState(true)
   const [rescanning, setRescanning] = useState(false)
-  const [activeTab, setActiveTab] = useState<'sets' | 'builder' | 'resources' | 'history'>('sets')
+  const [activeTab, setActiveTab] = useState<'sets' | 'builder' | 'resources' | 'history' | 'study-path'>('sets')
 
   const [selectedSetIds, setSelectedSetIds] = useState<Set<string>>(new Set())
   const [questionCount, setQuestionCount] = useState(65)
@@ -425,12 +427,16 @@ export default function LobbyPage() {
   const mockSets   = sets.filter(s => !s.id.startsWith('domain-'))
   const domainSets = sets.filter(s => s.id.startsWith('domain-'))
 
-  const tabs = [
+  type TabId = 'sets' | 'builder' | 'resources' | 'history' | 'study-path'
+  const baseTabs: { id: TabId; label: string }[] = [
     { id: 'sets',      label: 'All Sets' },
     { id: 'builder',   label: 'Build Custom Exam' },
     { id: 'resources', label: 'Resources' },
     { id: 'history',   label: certAttempts.length > 0 ? `Past Attempts (${certAttempts.length})` : 'Past Attempts' },
-  ] as const
+  ]
+  const tabs = activeCertId === 'ccar-p'
+    ? [...baseTabs, { id: 'study-path' as TabId, label: 'Study Path' }]
+    : baseTabs
 
   return (
     <div className="min-h-screen flex flex-col bg-gray-50">
@@ -726,6 +732,14 @@ export default function LobbyPage() {
             </button>
           </div>
 
+        ) : activeTab === 'study-path' ? (
+          <StudyPathTab
+            certColor={activeCert?.color ?? 'default'}
+            attempts={certAttempts}
+            sets={sets}
+            onStartSet={startSingleSet}
+            onOpenResources={() => setActiveTab('resources')}
+          />
         ) : (
           <PastAttemptsTab attempts={certAttempts} />
         )}
