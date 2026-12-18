@@ -15,6 +15,16 @@ import pdfplumber
 from pathlib import Path
 
 PDF_PATH = r"C:/Users/saravanan.sankaran/OneDrive - Perficient, Inc/Claude Learning/Claude CA-P/CCAR-P Complete Study Guide - Curated QnA.pdf"
+
+DOMAIN_NAMES = {
+    1: 'Solution Design & Architecture',
+    2: 'Claude Models, Prompting & Context Engineering',
+    3: 'Integration',
+    4: 'Evaluation, Testing & Optimization',
+    5: 'Governance, Safety & Risk Management',
+    6: 'Stakeholder Communication & Lifecycle Management',
+    7: 'Developer Productivity & Operational Enablement',
+}
 OUTPUT_DIR = Path(r"C:/Users/saravanan.sankaran/CCAR-F/anthropic-exam-sim/data/sets/ccar-p")
 
 # 0-indexed page ranges
@@ -167,7 +177,9 @@ def build_q4_card(q: dict) -> str:
             f'<div class="expl-text">{et}</div></div></div>'
         )
 
-    key_txt = html_module.escape(f"Domain {q['domain']}: {q['skill']}")
+    # Format matches parser.ts normalizeDomain regex: "Domain <CanonicalName>"
+    domain_name = DOMAIN_NAMES.get(q['domain'], f"Domain {q['domain']}")
+    key_txt = html_module.escape(f"Domain {domain_name}")
     stem_html = html_module.escape(q['stem'])
 
     return (
@@ -217,7 +229,8 @@ def build_q5_card(q: dict, answer_info: dict) -> str:
             f'<div class="expl-text">{et}</div></div></div>'
         )
 
-    key_txt = html_module.escape(f'Domain {domain} · See Part 4 Q{part4_q} for full explanation')
+    domain_name = DOMAIN_NAMES.get(domain, f'Domain {domain}')
+    key_txt = html_module.escape(f'Domain {domain_name} \u00b7 See Part 4 Q{part4_q} for full explanation')
     stem_html = html_module.escape(q['stem'])
 
     return (
