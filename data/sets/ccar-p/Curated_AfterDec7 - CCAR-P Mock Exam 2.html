@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="set-id" content="curated-afterdec7-p6-mock2">
+  <meta name="set-title" content="Curated_AfterDec7 – CCAR-P Mock Exam 2">
+  <meta name="set-rating" content="5">
+</head>
+<body>
+  <div class="question-card" id="q1" data-qnum="1" data-correct="[2]">
+    <div class="question-body">
+      <div class="question-stem"><p>A client requires that inference run inside their own AWS account. What does this determine?</p></div>
+      <div class="choices-section" id="choices-1">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">The model family only</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">That a data processing agreement is sufficient</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Deployment through Amazon Bedrock in the client&#x27;s account and region</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">That request logging must be disabled</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-1">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">Running inside the client&amp;#x27;s own cloud boundary is what the requirement describes. A contract (B) and logging settings (D) do not keep the data in the account, and the model family (A) is a separate choice</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">&#x1F4A1; Key Learning Point</div>
+        <div class="key-learning-text">Running inside the client&amp;#x27;s own cloud boundary is what the requirement describes. A contract (B) and logging settings (D) do not keep the data in the account, and the model family (A) is a separate choice Domain Integration</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q2" data-qnum="2" data-correct="[0]">
+    <div class="question-body">
+      <div class="question-stem"><p>An enterprise standardized on Google Cloud wants identity and audit handled by existing controls. What follows?</p></div>
+      <div class="choices-section" id="choices-2">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Deploy through Vertex AI so the platform&#x27;s identity, billing, and audit apply</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">Use the Claude API and rebuild the controls</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Use Bedrock for feature parity</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">Let each team decide</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-2">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">Aligning with the governed platform makes existing controls apply without duplication. Rebuilding (B) drifts, a different cloud (C) creates a second control plane, and per-team choice (D) removes governance</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">&#x1F4A1; Key Learning Point</div>
+        <div class="key-learning-text">Aligning with the governed platform makes existing controls apply without duplication. Rebuilding (B) drifts, a different cloud (C) creates a second control plane, and per-team choice (D) removes governance Domain Integration</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q3" data-qnum="3" data-correct="[3]">
+    <div class="question-body">
+      <div class="question-stem"><p>Six teams each call the model directly, with their own key, retry logic, and logging format. A security review asks who can see which prompts, and nobody can answer in one place. An architect proposes routing all model traffic through a single internal service. What is the main architectural benefit?</p></div>
+      <div class="choices-section" id="choices-3">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Lower token prices, since the traffic then arrives as one large account rather than as six smaller ones.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">It removes the need for evaluation, since one service can be tested once on behalf of all six teams at once.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">It guarantees lower latency, since the shared service sits closer to the model than the individual teams do.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">Authentication, rate limiting, logging, and routing are applied consistently in one place.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-3">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">A single integration point is where cross-cutting concerns are enforced and changed once. It does not change unit price (A), remove evaluation (B), or reduce latency (C)</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">&#x1F4A1; Key Learning Point</div>
+        <div class="key-learning-text">A single integration point is where cross-cutting concerns are enforced and changed once. It does not change unit price (A), remove evaluation (B), or reduce latency (C) Domain Integration</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q4" data-qnum="4" data-correct="[1]">
+    <div class="question-body">
+      <div class="question-stem"><p>Two designs both satisfy the requirement; one is materially simpler. What decides?</p></div>
+      <div class="choices-section" id="choices-4">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">The more capable design, since headroom is valuable</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">Whether any stated requirement needs the extra capability, against the ongoing cost of complexity</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Whichever the team prefers to build</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">The one with more components, for flexibility</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-4">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">and Complexity is paid for continuously, so it must be bought by Architecture a real requirement. Headroom (A), preference (C), and speculative flexibility (D) pay that cost without justification</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">&#x1F4A1; Key Learning Point</div>
+        <div class="key-learning-text">and Complexity is paid for continuously, so it must be bought by Architecture a real requirement. Headroom (A), preference (C), and speculative flexibility (D) pay that cost without justification Domain Solution Design &amp; Architecture</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q5" data-qnum="5" data-correct="[1]">
+    <div class="question-body">
+      <div class="question-stem"><p>A required compliance control depends on the model behaving correctly. What is the correct judgment?</p></div>
+      <div class="choices-section" id="choices-5">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Acceptable if measured accuracy is very high</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">Not acceptable: a required control must be enforced deterministically outside the model</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Acceptable with a documented residual risk</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">Acceptable if a larger model is used</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-5">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">and A control that must hold needs a guarantee, which Architecture probabilistic behavior cannot supply. High accuracy (A), documentation (C), and model size (D) do not convert a tendency into a guarantee</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">&#x1F4A1; Key Learning Point</div>
+        <div class="key-learning-text">and A control that must hold needs a guarantee, which Architecture probabilistic behavior cannot supply. High accuracy (A), documentation (C), and model size (D) do not convert a tendency into a guarantee Domain Solution Design &amp; Architecture</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q6" data-qnum="6" data-correct="[3]">
+    <div class="question-body">
+      <div class="question-stem"><p>A solution decides whether to decline a customer&#x27;s insurance claim. The model performs well in testing, the budget would stretch to automating the decision outright, and the client has asked for it to be fully automatic. Where should the boundary of automation be drawn?</p></div>
+      <div class="choices-section" id="choices-6">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Wherever the model performs well in testing, since measured performance is the best evidence the team has.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">As far as the budget allows, since the saving is the reason the project was commissioned in the first place.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">At whatever the client requests, since they own the process and carry its commercial risk themselves.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">Where accountability for the decision sits, keeping those decisions with a person.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-6">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">and Accountability determines what may be automated at all, Architecture and that boundary is an architectural decision. Test performance (A), budget (B), and unexamined requests (C) do not address responsibility</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">&#x1F4A1; Key Learning Point</div>
+        <div class="key-learning-text">and Accountability determines what may be automated at all, Architecture and that boundary is an architectural decision. Test performance (A), budget (B), and unexamined requests (C) do not address responsibility Domain Solution Design &amp; Architecture</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q7" data-qnum="7" data-correct="[0]">
+    <div class="question-body">
+      <div class="question-stem"><p>A team wants to declare a solution production-ready. It has demonstrated well to stakeholders, the engineering team has signed off, and the cost model is complete. Nobody has yet written down what good enough means, or measured the solution against it. What must exist first?</p></div>
+      <div class="choices-section" id="choices-7">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">A defined success criterion and measured performance against representative data.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">A successful demonstration, which shows the solution working end to end on a realistic case.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Sign-off from the engineering team, who understand the system better than anybody else involved does.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">A completed cost model, which establishes that the solution is affordable to run at the volumes expected.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-7">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">, and Readiness is a measured claim against a stated bar. A Optimization demonstration (B), consensus (C), and cost (D) do not establish whether it works</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">&#x1F4A1; Key Learning Point</div>
+        <div class="key-learning-text">, and Readiness is a measured claim against a stated bar. A Optimization demonstration (B), consensus (C), and cost (D) do not establish whether it works Domain Evaluation, Testing &amp; Optimization</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q8" data-qnum="8" data-correct="[2]">
+    <div class="question-body">
+      <div class="question-stem"><p>An evaluation set contains only cases the system already handles. What is the effect?</p></div>
+      <div class="choices-section" id="choices-8">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">It provides a reliable quality measure</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">It is fine if it is large</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">It overstates performance and conceals the failures that matter</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">It matters only in regulated contexts</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-8">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">, and An unrepresentative sample measures the wrong Optimization distribution, and size does not correct bias. It is not reliable (A), scale does not fix it (B), and the problem is general (D)</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">&#x1F4A1; Key Learning Point</div>
+        <div class="key-learning-text">, and An unrepresentative sample measures the wrong Optimization distribution, and size does not correct bias. It is not reliable (A), scale does not fix it (B), and the problem is general (D) Domain Evaluation, Testing &amp; Optimization</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q9" data-qnum="9" data-correct="[3]">
+    <div class="question-body">
+      <div class="question-stem"><p>Compliance asks that every prompt and response be logged for audit. The prompts contain customer records, and nobody on the team yet knows what retention, access control, or scope the audit actually calls for. How should the request be handled?</p></div>
+      <div class="choices-section" id="choices-9">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Implement it as asked, since an audit requirement takes precedence over the other considerations in play.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">Decline, because logging prompts and responses concentrates sensitive material in a single store.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Log responses but not prompts, since the prompts are where the customer records actually appear.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">Establish what the audit requires, because prompts and responses may contain personal or confidential data.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-9">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">, Audit and data protection are both real, and the design must and Risk Management serve the audit purpose without retaining more than warranted. Blanket action (A) or refusal (B) ignores one side, and an arbitrary split (C) is unjustified</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">&#x1F4A1; Key Learning Point</div>
+        <div class="key-learning-text">, Audit and data protection are both real, and the design must and Risk Management serve the audit purpose without retaining more than warranted. Blanket action (A) or refusal (B) ignores one side, and an arbitrary split (C) is unjustified Domain Governance, Safety &amp; Risk Management</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q10" data-qnum="10" data-correct="[2]">
+    <div class="question-body">
+      <div class="question-stem"><p>An automated workflow declines a loan application incorrectly, and the customer complains to the regulator. The prompt was written by one engineer, the model is a vendor&#x27;s, and no person reviewed the decision before it was issued. Who is accountable for the outcome?</p></div>
+      <div class="choices-section" id="choices-10">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">The model provider, whose model produced the output on which the decision was ultimately based.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">The engineer who wrote the prompt, since the prompt is what determined how the model behaved here.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">The organization that deployed it.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">No one, because the decision was taken automatically rather than by any particular person.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-10">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">, Deploying an automated decision means owning its and Risk Management outcomes. The provider (A) supplies a capability, individual authorship (B) does not transfer organizational responsibility, and automation does not remove accountability (D)</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">&#x1F4A1; Key Learning Point</div>
+        <div class="key-learning-text">, Deploying an automated decision means owning its and Risk Management outcomes. The provider (A) supplies a capability, individual authorship (B) does not transfer organizational responsibility, and automation does not remove accountability (D) Domain Governance, Safety &amp; Risk Management</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q11" data-qnum="11" data-correct="[1]">
+    <div class="question-body">
+      <div class="question-stem"><p>A sponsor asks for one number that shows whether the solution is working. What is the right response?</p></div>
+      <div class="choices-section" id="choices-11">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Give the headline accuracy figure</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">Give the measure tied to the decision they face, and state what it does not cover</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Explain that this cannot be reduced to a number</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">Give the model&#x27;s benchmark score</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-11">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">A useful metric matches the decision and is honest about its Communication and limits. A bare accuracy figure (A) and a benchmark (D) can Lifecycle Management mislead, and refusing (C) fails the sponsor</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">&#x1F4A1; Key Learning Point</div>
+        <div class="key-learning-text">A useful metric matches the decision and is honest about its Communication and limits. A bare accuracy figure (A) and a benchmark (D) can Lifecycle Management mislead, and refusing (C) fails the sponsor Domain Stakeholder Communication &amp; Lifecycle Management</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q12" data-qnum="12" data-correct="[0]">
+    <div class="question-body">
+      <div class="question-stem"><p>A ten-user pilot is about to expand to two thousand users. What should the architect raise first?</p></div>
+      <div class="choices-section" id="choices-12">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Which assumptions held at ten users and may not hold at two thousand</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">License cost</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Whether a larger model is needed</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">The training rollout plan</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-12">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">Scale invalidates assumptions about inputs, support, and Communication and edge cases, and surfacing those is the architect&amp;#x27;s Lifecycle Management contribution. Cost (B), model size (C), and training (D) follow from knowing what breaks</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">&#x1F4A1; Key Learning Point</div>
+        <div class="key-learning-text">Scale invalidates assumptions about inputs, support, and Communication and edge cases, and surfacing those is the architect&amp;#x27;s Lifecycle Management contribution. Cost (B), model size (C), and training (D) follow from knowing what breaks Domain Stakeholder Communication &amp; Lifecycle Management</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q13" data-qnum="13" data-correct="[0]">
+    <div class="question-body">
+      <div class="question-stem"><p>A solution contains four distinct tasks: a short classification, a long-document summary, a single-field extraction, and a multi-step plan. The team is deciding what model each should use, and the proposals run from one model everywhere to the largest available everywhere. How should the choice be made?</p></div>
+      <div class="choices-section" id="choices-13">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Match each task to the smallest model meeting its requirement, and evaluate the choices that result.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">One model everywhere, for the simplicity of having a single thing to configure, monitor, and reason about.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">The largest model everywhere, so that no task is ever limited by the capability available to it.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">The newest model everywhere, since the most recent release is the natural starting point for new work.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-13">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">, Different tasks have different requirements, and matching Prompting, and Context each keeps cost proportionate on evidence. Uniform choices Engineering (B, C, D) optimize for convenience rather than fit</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">&#x1F4A1; Key Learning Point</div>
+        <div class="key-learning-text">, Different tasks have different requirements, and matching Prompting, and Context each keeps cost proportionate on evidence. Uniform choices Engineering (B, C, D) optimize for convenience rather than fit Domain Claude Models, Prompting &amp; Context Engineering</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q14" data-qnum="14" data-correct="[1]">
+    <div class="question-body">
+      <div class="question-stem"><p>A production design has a long system prompt, retrieved documents of varying length, and an agent&#x27;s accumulating working state, all competing for the same window. Someone suggests simply moving to a model with a larger window whenever quality drops. How should the context window be treated?</p></div>
+      <div class="choices-section" id="choices-14">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">As capacity to fill as completely as possible, since an unused window is headroom going to waste.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">As a budget allocated deliberately between instructions, retrieved material, and working state.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">As a concern only for long documents, which are the only inputs large enough to put it under strain.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">As a setting to increase whenever quality drops, since more room allows more context to be supplied.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-14">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">, Context is scarce and its allocation drives quality, so it is Prompting, and Context designed. Filling it (A) dilutes, it matters beyond long Engineering documents (C), and enlarging it (D) does not fix allocation</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">&#x1F4A1; Key Learning Point</div>
+        <div class="key-learning-text">, Context is scarce and its allocation drives quality, so it is Prompting, and Context designed. Filling it (A) dilutes, it matters beyond long Engineering documents (C), and enlarging it (D) does not fix allocation Domain Claude Models, Prompting &amp; Context Engineering</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q15" data-qnum="15" data-correct="[2]">
+    <div class="question-body">
+      <div class="question-stem"><p>An organization wants consistent Claude Code practice across dozens of repositories. What is most durable?</p></div>
+      <div class="choices-section" id="choices-15">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">A policy document circulated once</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">A single training session</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Committed project memory and shared skills in each repository, reviewed like code</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">Requiring approval for every use</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-15">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">Conventions persist when they live in the repository and are and Operational reviewed with the work. Policies (A) and training (B) fade, Enablement and per-use approval (D) adds friction without conveying practice Interpreting your score Score Reading 13 to 15 Comfortable. Review anything you missed and book the exam Score Reading 10 to 12 Close. Work the domains where you lost points, then revisit the study notes 7 to 9 More study needed. Return to the study guide and the prep courses before testing 6 or Start from the blueprint and the official exam guide; you are not yet reading questions the fewer way the exam intends This scale is a study aid, not a predictor. The real exam reports a scaled score from 100 to 1,000 with 720 to pass, and it draws from a much larger item pool. Tally your misses by domain using the key above; two or more misses in one domain marks it as your next study target, exactly as the real score report&amp;#x27;s percent-correct breakdown would. Written by the maintainer for self-assessment. Study guide · Study notes · Mock 1 · Mock 3 · Practice questions · Repository index</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">&#x1F4A1; Key Learning Point</div>
+        <div class="key-learning-text">Conventions persist when they live in the repository and are and Operational reviewed with the work. Policies (A) and training (B) fade, Enablement and per-use approval (D) adds friction without conveying practice Interpreting your score Score Reading 13 to 15 Comfortable. Review anything you missed and book the exam Score Reading 10 to 12 Close. Work the domains where you lost points, then revisit the study notes 7 to 9 More study needed. Return to the study guide and the prep courses before testing 6 or Start from the blueprint and the official exam guide; you are not yet reading questions the fewer way the exam intends This scale is a study aid, not a predictor. The real exam reports a scaled score from 100 to 1,000 with 720 to pass, and it draws from a much larger item pool. Tally your misses by domain using the key above; two or more misses in one domain marks it as your next study target, exactly as the real score report&amp;#x27;s percent-correct breakdown would. Written by the maintainer for self-assessment. Study guide · Study notes · Mock 1 · Mock 3 · Practice questions · Repository index Domain Developer Productivity &amp; Operational Enablement</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -6,7 +6,17 @@ export const CCAR_F_DOMAINS = [
   'Context Management & Reliability',
 ] as const
 
-export type Domain = (typeof CCAR_F_DOMAINS)[number] | 'Unknown'
+export const CCAR_P_DOMAINS = [
+  'Solution Design & Architecture',
+  'Claude Models, Prompting & Context Engineering',
+  'Integration',
+  'Evaluation, Testing & Optimization',
+  'Governance, Safety & Risk Management',
+  'Stakeholder Communication & Lifecycle Management',
+  'Developer Productivity & Operational Enablement',
+] as const
+
+export type Domain = (typeof CCAR_F_DOMAINS)[number] | (typeof CCAR_P_DOMAINS)[number] | 'Unknown'
 
 export interface Choice {
   idx: number

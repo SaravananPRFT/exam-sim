@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="set-id" content="curated-afterdec7-p7-mock3">
+  <meta name="set-title" content="Curated_AfterDec7 – CCAR-P Mock Exam 3">
+  <meta name="set-rating" content="5">
+</head>
+<body>
+  <div class="question-card" id="q1" data-qnum="1" data-correct="[2]">
+    <div class="question-body">
+      <div class="question-stem"><p>A client will not accept a solution whose behavior cannot be explained to their auditor. What does this constrain?</p></div>
+      <div class="choices-section" id="choices-1">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">The model family only</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">The cost model</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">The architecture, which must make decisions traceable and the controls inspectable</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">The deployment region</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-1">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">Auditability is an architectural property covering tracing and inspectable controls. Model family (A), cost (B), and region (D) do not by themselves make behavior explicable</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">&#x1F4A1; Key Learning Point</div>
+        <div class="key-learning-text">Auditability is an architectural property covering tracing and inspectable controls. Model family (A), cost (B), and region (D) do not by themselves make behavior explicable Domain Integration</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q2" data-qnum="2" data-correct="[0]">
+    <div class="question-body">
+      <div class="question-stem"><p>An application calls one cloud provider&#x27;s model service directly from a dozen places in its codebase, each passing provider-specific request shapes and parsing provider-specific responses. A second region later requires a different provider. What is the main risk of having built it this way?</p></div>
+      <div class="choices-section" id="choices-2">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Moving later becomes expensive, because the coupling reaches into the application code itself.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">Higher token cost, since calls made without an abstraction cannot be batched together before sending.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Lower accuracy, since provider-specific request shapes constrain the way prompts can be written.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">Slower responses, since every call site establishes its own connection to the service independently.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-2">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">Coupling determines the cost of change, which is the architectural concern. Cost (B), accuracy (C), and latency (D) are not consequences of the coupling itself</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">&#x1F4A1; Key Learning Point</div>
+        <div class="key-learning-text">Coupling determines the cost of change, which is the architectural concern. Cost (B), accuracy (C), and latency (D) are not consequences of the coupling itself Domain Integration</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q3" data-qnum="3" data-correct="[3]">
+    <div class="question-body">
+      <div class="question-stem"><p>A solution must serve users in two regions with different data residency rules. What follows?</p></div>
+      <div class="choices-section" id="choices-3">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">One deployment in the cheaper region</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">A single deployment with encryption in transit</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Whichever region has the lowest latency</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">Separate deployments whose data stays within each region&#x27;s boundary</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-3">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">Residency is satisfied by keeping the data within each boundary. A single deployment (A, B) moves data across it, and latency (C) does not address the rule</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">&#x1F4A1; Key Learning Point</div>
+        <div class="key-learning-text">Residency is satisfied by keeping the data within each boundary. A single deployment (A, B) moves data across it, and latency (C) does not address the rule Domain Integration</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q4" data-qnum="4" data-correct="[1]">
+    <div class="question-body">
+      <div class="question-stem"><p>A requirement is stated as make it as accurate as possible. What should the architect do?</p></div>
+      <div class="choices-section" id="choices-4">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Choose the largest model and optimize from there</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">Establish the accuracy the use case actually needs and what an error costs</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Build the most complex design the budget allows</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">Defer the question until after the pilot</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-4">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">and An unbounded requirement cannot be designed against or Architecture verified, so it must be made concrete. Defaulting to maximum capability (A, C) spends without a target, and deferring (D) leaves the design unanchored</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">&#x1F4A1; Key Learning Point</div>
+        <div class="key-learning-text">and An unbounded requirement cannot be designed against or Architecture verified, so it must be made concrete. Defaulting to maximum capability (A, C) spends without a target, and deferring (D) leaves the design unanchored Domain Solution Design &amp; Architecture</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q5" data-qnum="5" data-correct="[1]">
+    <div class="question-body">
+      <div class="question-stem"><p>Two components each work correctly but the system fails intermittently at their boundary. What does this suggest?</p></div>
+      <div class="choices-section" id="choices-5">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">One component needs a larger model</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">The contract between them is underspecified, particularly for edge and error cases</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">The system needs more components</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">The failure is transient and can be retried</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-5">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">and Boundary failures between correct components point at the Architecture contract. Capability (A) and more components (C) do not define the interface, and retrying (D) hides it</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">&#x1F4A1; Key Learning Point</div>
+        <div class="key-learning-text">and Boundary failures between correct components point at the Architecture contract. Capability (A) and more components (C) do not define the interface, and retrying (D) hides it Domain Solution Design &amp; Architecture</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q6" data-qnum="6" data-correct="[3]">
+    <div class="question-body">
+      <div class="question-stem"><p>A design proposes storing every model interaction indefinitely. What should the architect raise?</p></div>
+      <div class="choices-section" id="choices-6">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Nothing, retention is always safer</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">That storage is expensive</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">That it will slow the system</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">Why the data is needed, for how long, and what obligations retention creates</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-6">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">, and Retention creates obligations and risk, so purpose and Risk Management duration must justify it. Treating retention as free of risk (A) is the error, and cost (B) and speed (C) are minor by comparison</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">&#x1F4A1; Key Learning Point</div>
+        <div class="key-learning-text">, and Retention creates obligations and risk, so purpose and Risk Management duration must justify it. Treating retention as free of risk (A) is the error, and cost (B) and speed (C) are minor by comparison Domain Governance, Safety &amp; Risk Management</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q7" data-qnum="7" data-correct="[0]">
+    <div class="question-body">
+      <div class="question-stem"><p>A pricing agent states a discount tier with complete assurance and is wrong about one case in fifty. Asking it to double-check returns the same answer, and a second model agrees with the first about as often as the first is right. How should a solution handle a model that is confident and wrong?</p></div>
+      <div class="choices-section" id="choices-7">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Design so that consequential outputs are verified against something independent of the model.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">Trust the confidence signal, which is the model&#x27;s own assessment of how far its answer can be relied on.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Ask the model to double-check, giving it a second opportunity to notice the error for itself.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">Use two models and take the answer they agree on, since agreement between them is evidence of correctness.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-7">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">, and Independence is what catches confident error. Confidence Risk Management (B) is not evidence, self-checking (C) is not independent, and two models can agree and both be wrong (D)</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">&#x1F4A1; Key Learning Point</div>
+        <div class="key-learning-text">, and Independence is what catches confident error. Confidence Risk Management (B) is not evidence, self-checking (C) is not independent, and two models can agree and both be wrong (D) Domain Governance, Safety &amp; Risk Management</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q8" data-qnum="8" data-correct="[2]">
+    <div class="question-body">
+      <div class="question-stem"><p>An evaluation shows 94% accuracy. What else must be known before this is actionable?</p></div>
+      <div class="choices-section" id="choices-8">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">The model version only</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">The token cost of the evaluation</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">What the 6% look like, and what each failure costs</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">How long the evaluation took</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-8">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">, and A headline rate is only meaningful alongside the shape and Optimization cost of the failures. Version (A), cost (B), and duration (D) do not describe the risk</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">&#x1F4A1; Key Learning Point</div>
+        <div class="key-learning-text">, and A headline rate is only meaningful alongside the shape and Optimization cost of the failures. Version (A), cost (B), and duration (D) do not describe the risk Domain Evaluation, Testing &amp; Optimization</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q9" data-qnum="9" data-correct="[3]">
+    <div class="question-body">
+      <div class="question-stem"><p>The model behind a production classifier is updated to a new version. The options on the table are to assume compatibility, to watch more closely for a week, to roll back automatically if complaints rise, or to re-run the evaluation suite first. What should happen before the change reaches production traffic?</p></div>
+      <div class="choices-section" id="choices-9">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Nothing, since versions are compatible and the interface has not changed in any respect that matters.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">Increase monitoring for a week, so that any regression shows up in the metrics reasonably quickly.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Roll back automatically if complaints rise, which limits how long any regression is able to persist.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">Re-run the evaluation suite before the change reaches production traffic.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-9">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">, and A change to the thing that determines behavior invalidates Optimization prior measurement. Assuming compatibility (A) is unsafe, and monitoring (B) or reacting to complaints (C) detects after users are affected</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">&#x1F4A1; Key Learning Point</div>
+        <div class="key-learning-text">, and A change to the thing that determines behavior invalidates Optimization prior measurement. Assuming compatibility (A) is unsafe, and monitoring (B) or reacting to complaints (C) detects after users are affected Domain Evaluation, Testing &amp; Optimization</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q10" data-qnum="10" data-correct="[2]">
+    <div class="question-body">
+      <div class="question-stem"><p>A stakeholder asks why the solution cannot simply be fully automated. What is the most useful answer?</p></div>
+      <div class="choices-section" id="choices-10">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">That the technology is not ready</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">That automation is always risky</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Which specific decisions carry accountability or are unverifiable, and what automating them would risk</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">That the budget does not allow it</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-10">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">A specific, reasoned boundary is actionable and can be Communication and revisited. Generic claims about readiness (A) or risk (B) are Lifecycle Management not, and budget (D) is not the reason</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">&#x1F4A1; Key Learning Point</div>
+        <div class="key-learning-text">A specific, reasoned boundary is actionable and can be Communication and revisited. Generic claims about readiness (A) or risk (B) are Lifecycle Management not, and budget (D) is not the reason Domain Stakeholder Communication &amp; Lifecycle Management</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q11" data-qnum="11" data-correct="[1]">
+    <div class="question-body">
+      <div class="question-stem"><p>A solution is handed from the team that built it to the team that will operate it. The handover pack holds the source code, a recorded demonstration, and a list of the prompts used. A year later nobody can say whether it still performs as it did. What should be handed over so that it survives its first year?</p></div>
+      <div class="choices-section" id="choices-11">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">The source code, which is the complete and authoritative description of what the system actually does.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">The evaluation suite, the criteria, the owner, and the routine for re-checking.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">A recorded demonstration, which shows the operating team what correct behavior is supposed to look like.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">A list of the prompts used, so that the operating team can see exactly how the model is being driven.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-11">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">Continuity depends on being able to measure and maintain, Communication and with someone responsible. Code (A), a demonstration (C), Lifecycle Management and prompts (D) are artifacts without the means to verify them</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">&#x1F4A1; Key Learning Point</div>
+        <div class="key-learning-text">Continuity depends on being able to measure and maintain, Communication and with someone responsible. Code (A), a demonstration (C), Lifecycle Management and prompts (D) are artifacts without the means to verify them Domain Stakeholder Communication &amp; Lifecycle Management</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q12" data-qnum="12" data-correct="[0]">
+    <div class="question-body">
+      <div class="question-stem"><p>A team reports the solution has become worse, but nothing was deployed. What is the most likely explanation?</p></div>
+      <div class="choices-section" id="choices-12">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">The inputs or the surrounding usage changed</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">The model degraded on its own</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">The prompts wore out</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">The evaluation was wrong originally</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-12">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">, Behavior changes with what is fed to it, and distribution drift Prompting, and Context is the usual cause. Models do not degrade unprompted (B), Engineering prompts do not wear out (C), and the original evaluation is not the first suspect (D)</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">&#x1F4A1; Key Learning Point</div>
+        <div class="key-learning-text">, Behavior changes with what is fed to it, and distribution drift Prompting, and Context is the usual cause. Models do not degrade unprompted (B), Engineering prompts do not wear out (C), and the original evaluation is not the first suspect (D) Domain Claude Models, Prompting &amp; Context Engineering</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q13" data-qnum="13" data-correct="[0]">
+    <div class="question-body">
+      <div class="question-stem"><p>Prompts determine how a production system behaves. At present they live in a shared document that anyone can edit, changes are made in place whenever somebody notices a problem, and nobody can say which version was live last month. How should prompts of this kind be managed?</p></div>
+      <div class="choices-section" id="choices-13">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Versioned, owned, reviewed, and evaluated on change, like code.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">Edited in place when someone notices a problem, so that fixes reach production without any delay.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Kept in a shared document for easy editing, so that non-engineers are able to improve them directly.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">Frozen after launch, so that the behavior stakeholders accepted cannot drift away from them afterwards.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-13">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">, Anything that determines production behavior needs the Prompting, and Context lifecycle of code. Ad hoc edits (B) and open documents (C) Engineering invite unreviewed change, and freezing (D) blocks improvement</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">&#x1F4A1; Key Learning Point</div>
+        <div class="key-learning-text">, Anything that determines production behavior needs the Prompting, and Context lifecycle of code. Ad hoc edits (B) and open documents (C) Engineering invite unreviewed change, and freezing (D) blocks improvement Domain Claude Models, Prompting &amp; Context Engineering</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q14" data-qnum="14" data-correct="[1]">
+    <div class="question-body">
+      <div class="question-stem"><p>An organization asks how to measure whether Claude Code is worth the license cost. What should be measured?</p></div>
+      <div class="choices-section" id="choices-14">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Number of tool invocations</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">Change in the delivery outcomes the tooling was adopted to improve</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Number of users onboarded</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">Hours spent in the tool</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-14">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">Value is the outcome moved, not the activity generated. and Operational Invocations (A), onboarding (C), and time in tool (D) Enablement measure usage rather than benefit</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">&#x1F4A1; Key Learning Point</div>
+        <div class="key-learning-text">Value is the outcome moved, not the activity generated. and Operational Invocations (A), onboarding (C), and time in tool (D) Enablement measure usage rather than benefit Domain Developer Productivity &amp; Operational Enablement</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q15" data-qnum="15" data-correct="[2]">
+    <div class="question-body">
+      <div class="question-stem"><p>A team&#x27;s first week with Claude Code on a large existing service goes badly: suggestions ignore the project&#x27;s own patterns, put new files in the wrong places, and reintroduce approaches the team abandoned a year ago. The repository is large, polyglot, and has many contributors. What most often blocks good results here?</p></div>
+      <div class="choices-section" id="choices-15">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">The size of the repository, which exceeds what can be held in view at any one time.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">The programming language, since some languages are far better represented than others are.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">The absence of committed context describing the conventions and structure.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">The number of contributors, whose differing styles leave no single pattern there to follow.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-15">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">Missing project context is the usual cause, and it is the one and Operational the team can fix. Size (A), language (B), and contributor Enablement count (D) do not by themselves prevent good results Interpreting your score Score Reading 13 to 15 Comfortable. Review anything you missed and book the exam 10 to 12 Close. Work the domains where you lost points, then revisit the study notes 7 to 9 More study needed. Return to the study guide and the prep courses before testing 6 or Start from the blueprint and the official exam guide; you are not yet reading questions the fewer way the exam intends This scale is a study aid, not a predictor. The real exam reports a scaled score from 100 to 1,000 with 720 to pass, and it draws from a much larger item pool. Tally your misses by domain using the key above; two or more misses in one domain marks it as your next study target, exactly as the real score report&amp;#x27;s percent-correct breakdown would. Written by the maintainer for self-assessment. Study guide · Study notes · Mock 1 · Mock 2 · Practice questions · Repository index</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">&#x1F4A1; Key Learning Point</div>
+        <div class="key-learning-text">Missing project context is the usual cause, and it is the one and Operational the team can fix. Size (A), language (B), and contributor Enablement count (D) do not by themselves prevent good results Interpreting your score Score Reading 13 to 15 Comfortable. Review anything you missed and book the exam 10 to 12 Close. Work the domains where you lost points, then revisit the study notes 7 to 9 More study needed. Return to the study guide and the prep courses before testing 6 or Start from the blueprint and the official exam guide; you are not yet reading questions the fewer way the exam intends This scale is a study aid, not a predictor. The real exam reports a scaled score from 100 to 1,000 with 720 to pass, and it draws from a much larger item pool. Tally your misses by domain using the key above; two or more misses in one domain marks it as your next study target, exactly as the real score report&amp;#x27;s percent-correct breakdown would. Written by the maintainer for self-assessment. Study guide · Study notes · Mock 1 · Mock 2 · Practice questions · Repository index Domain Developer Productivity &amp; Operational Enablement</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

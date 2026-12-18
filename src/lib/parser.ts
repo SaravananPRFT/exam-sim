@@ -2,7 +2,7 @@ import * as cheerio from 'cheerio'
 import fs from 'fs'
 import path from 'path'
 import type { Question, QuestionSet, Choice, Explanation, Domain } from '@/types/exam'
-import { CCAR_F_DOMAINS } from '@/types/exam'
+import { CCAR_F_DOMAINS, CCAR_P_DOMAINS } from '@/types/exam'
 
 function deriveSetId(filename: string): string {
   const m = filename.match(/Set\s+(\d+)/i)
@@ -22,11 +22,11 @@ function deriveTitle(filename: string): string {
 
 function normalizeDomain(raw: string): Domain {
   const trimmed = raw.trim()
-  if ((CCAR_F_DOMAINS as readonly string[]).includes(trimmed)) return trimmed as Domain
-  // partial prefix match
-  for (const d of CCAR_F_DOMAINS) {
-    const prefix = d.split(' & ')[0]
-    if (trimmed.startsWith(prefix)) return d
+  const allDomains = [...CCAR_F_DOMAINS, ...CCAR_P_DOMAINS] as readonly string[]
+  if (allDomains.includes(trimmed)) return trimmed as Domain
+  for (const d of allDomains) {
+    const prefix = d.split(' & ')[0].split(',')[0]
+    if (trimmed.startsWith(prefix)) return d as Domain
   }
   return 'Unknown'
 }
