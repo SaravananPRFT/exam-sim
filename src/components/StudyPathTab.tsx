@@ -110,17 +110,17 @@ const DOMAIN_DISPLAY_ORDER = [
 // ── ReadinessGauge ─────────────────────────────────────────────────────────────
 function ReadinessGauge({
   attempts,
-  checklistState,
+  checklistTicked,
 }: {
   attempts: AttemptRecord[]
-  checklistState: Record<string, boolean>
+  checklistTicked: number
 }) {
   const bestPct =
     attempts.length > 0
       ? Math.max(...attempts.map(a => Math.round((a.rawScore / a.totalQuestions) * 100)))
       : 0
 
-  const ticked = Object.values(checklistState).filter(Boolean).length
+  const ticked = checklistTicked
   const checklistPct = Math.round((ticked / TOTAL_OBJECTIVES) * 100)
 
   const isReady = bestPct >= 85 && checklistPct >= 75
@@ -261,12 +261,16 @@ function StudyPhases({
   onOpenResources,
   weakDomains,
   bestMockPct,
+  phase2Done,
+  phase3Done,
 }: {
   sets: SetWithHistory[]
   onStartSet: (set: SetWithHistory, mode: ExamMode) => void
   onOpenResources: () => void
   weakDomains: string[]
   bestMockPct: number
+  phase2Done: boolean
+  phase3Done: boolean
 }) {
   const [openPhases, setOpenPhases] = useState<Set<number>>(new Set([1]))
 
@@ -310,6 +314,7 @@ function StudyPhases({
       title: 'Study Parts 2 & 3',
       desc: 'Read the foundations and domain concepts from the Complete Study Guide. After each section, explain it in your own words without looking. If you cannot explain a section, re-read it.',
       status: 'in-progress' as const,
+      locked: false,
     },
     {
       num: 2,
@@ -318,6 +323,7 @@ function StudyPhases({
       title: 'Practice by Domain — Part 4',
       desc: `200 practice questions from Part 4 of the Complete Study Guide, covering all 7 exam domains with full per-choice explanations. Practice the full set in one go, or pick individual domains to focus on one area at a time.`,
       status: 'pending' as const,
+      locked: false,
     },
     {
       num: 3,
@@ -326,6 +332,7 @@ function StudyPhases({
       title: 'Redo Weak Areas',
       desc: 'Go back through Part 4 and focus on the domains where you scored below 72%. Tick the Part 7 checklist below — re-study any objective you cannot tick confidently.',
       status: 'pending' as const,
+      locked: !phase2Done,
     },
     {
       num: 4,
@@ -334,6 +341,7 @@ function StudyPhases({
       title: 'Full Mock Exam — Part 5',
       desc: 'Take the Part 5 Mock Exam from the Complete Study Guide in a single sitting with a 120-minute timer — no notes, exam conditions. 70 questions, options reshuffled from Part 4. Aim for 60+ correct (85%) before booking. After finishing, review every miss using the Part 4 question references in the explanations.',
       status: (bestMockPct >= 85 ? 'done' : 'pending') as 'done' | 'pending',
+      locked: !phase3Done,
     },
     {
       num: 5,
@@ -342,6 +350,7 @@ function StudyPhases({
       title: 'Extra Practice — Additional Scenario Sets',
       desc: `Step 2: ${extraTotalQ} additional questions from the 4 Preparation Guide PDFs and curated scenario sets. These are separate from the Complete Study Guide — use them after completing Phases 2–4 to build broader exposure. Includes ${extraDomainSets.length} domain practice sets, ${extraMockSets.length} mock exams, and ${extraCuratedSets.length} curated scenario set${extraCuratedSets.length !== 1 ? 's' : ''}.`,
       status: 'pending' as const,
+      locked: false,
     },
     {
       num: 6,
@@ -350,10 +359,12 @@ function StudyPhases({
       title: 'Quick Review',
       desc: "Re-read Parts 3, 6, and the Glossary from the Complete Study Guide only. Don't cram new material.",
       status: 'pending' as const,
+      locked: false,
     },
   ]
 
-  const statusChip = (s: 'in-progress' | 'pending' | 'done') => {
+  const statusChip = (s: 'in-progress' | 'pending' | 'done' | 'locked') => {
+    if (s === 'locked') return <span className="text-[10px] font-bold bg-orange-100 text-orange-600 px-2 py-0.5 rounded-full">🔒 Locked</span>
     if (s === 'done') return <span className="text-[10px] font-bold bg-green-100 text-green-700 px-2 py-0.5 rounded-full">Done ✓</span>
     if (s === 'in-progress') return <span className="text-[10px] font-bold bg-violet-100 text-violet-700 px-2 py-0.5 rounded-full">Start here</span>
     return <span className="text-[10px] font-semibold bg-gray-100 text-gray-400 px-2 py-0.5 rounded-full">Pending</span>
@@ -364,29 +375,32 @@ function StudyPhases({
       <h2 className="text-sm font-black text-gray-700 uppercase tracking-widest">Study Plan</h2>
 
       {phases.map(ph => (
-        <div key={ph.num} className="bg-white rounded-xl border border-gray-200 overflow-hidden">
+        <div key={ph.num} className={`bg-white rounded-xl border overflow-hidden ${ph.locked ? 'border-gray-100 opacity-60' : 'border-gray-200'}`}>
           {/* Phase header */}
           <button
-            onClick={() => togglePhase(ph.num)}
-            className="w-full flex items-center gap-3 px-5 py-3.5 text-left hover:bg-gray-50 transition-colors"
+            onClick={() => { if (!ph.locked) togglePhase(ph.num) }}
+            disabled={ph.locked}
+            className={`w-full flex items-center gap-3 px-5 py-3.5 text-left transition-colors ${ph.locked ? 'cursor-not-allowed' : 'hover:bg-gray-50'}`}
           >
-            <div className="w-8 h-8 rounded-full bg-violet-600 text-white text-sm font-black flex items-center justify-center flex-shrink-0">
-              {ph.num}
+            <div className={`w-8 h-8 rounded-full text-white text-sm font-black flex items-center justify-center flex-shrink-0 ${ph.locked ? 'bg-gray-400' : 'bg-violet-600'}`}>
+              {ph.locked ? '🔒' : ph.num}
             </div>
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2">
                 <span className="text-sm font-bold text-gray-900">{ph.icon} {ph.title}</span>
-                {statusChip(ph.status)}
+                {statusChip(ph.locked ? 'locked' : ph.status)}
               </div>
               <div className="text-[11px] text-gray-400 mt-0.5">{ph.week}</div>
             </div>
-            <span className="text-gray-400 text-sm flex-shrink-0">
-              {openPhases.has(ph.num) ? '▲' : '▼'}
-            </span>
+            {!ph.locked && (
+              <span className="text-gray-400 text-sm flex-shrink-0">
+                {openPhases.has(ph.num) ? '▲' : '▼'}
+              </span>
+            )}
           </button>
 
           {/* Phase body */}
-          {openPhases.has(ph.num) && (
+          {!ph.locked && openPhases.has(ph.num) && (
             <div className="border-t border-gray-100 px-5 py-4 bg-gray-50">
               <p className="text-sm text-gray-600 leading-relaxed mb-4">{ph.desc}</p>
 
@@ -614,10 +628,14 @@ function StudyPhases({
 // ── ObjectiveChecklist ─────────────────────────────────────────────────────────
 function ObjectiveChecklist({
   state,
-  onToggle,
+  onSetChecked,
+  autoTicked,
+  totalEffectiveTicked,
 }: {
   state: Record<string, boolean>
-  onToggle: (id: string) => void
+  onSetChecked: (id: string, checked: boolean) => void
+  autoTicked: Set<string>
+  totalEffectiveTicked: number
 }) {
   const [openGroups, setOpenGroups] = useState<Set<string>>(new Set())
 
@@ -628,7 +646,11 @@ function ObjectiveChecklist({
       return next
     })
 
-  const ticked = Object.values(state).filter(Boolean).length
+  const isEffectivelyChecked = (id: string) => {
+    if (state[id] === true) return true
+    if (state[id] === false) return false
+    return autoTicked.has(id)
+  }
 
   return (
     <div>
@@ -639,11 +661,11 @@ function ObjectiveChecklist({
             Part 7 Checklist — 39 Objectives
           </h2>
           <p className="text-xs text-gray-400 mt-0.5">
-            Tick each when you can answer it without notes
+            Tick each when you can answer it without notes · domains scoring ≥72% are auto-ticked
           </p>
         </div>
         <div className="text-right">
-          <div className="text-lg font-black text-violet-600">{ticked}<span className="text-sm font-normal text-gray-400"> / {TOTAL_OBJECTIVES}</span></div>
+          <div className="text-lg font-black text-violet-600">{totalEffectiveTicked}<span className="text-sm font-normal text-gray-400"> / {TOTAL_OBJECTIVES}</span></div>
           <div className="text-[10px] text-gray-400">objectives</div>
         </div>
       </div>
@@ -651,9 +673,10 @@ function ObjectiveChecklist({
       {/* Domain groups */}
       <div className="space-y-2">
         {CCAR_P_OBJECTIVES.map(group => {
-          const groupTicked = group.objectives.filter(o => state[o.id]).length
+          const groupTicked = group.objectives.filter(o => isEffectivelyChecked(o.id)).length
           const isOpen = openGroups.has(group.domain)
           const allDone = groupTicked === group.objectives.length
+          const isAutoDomain = group.objectives.every(o => autoTicked.has(o.id))
 
           return (
             <div key={group.domain} className="bg-white rounded-xl border border-gray-200 overflow-hidden">
@@ -667,6 +690,7 @@ function ObjectiveChecklist({
                 <div className="flex-1 min-w-0">
                   <span className="text-sm font-semibold text-gray-800">{group.domain}</span>
                   <span className="ml-2 text-[10px] text-gray-400">{group.weight}%</span>
+                  {isAutoDomain && <span className="ml-2 text-[10px] font-bold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded-full">auto ✓</span>}
                 </div>
                 <span className={`text-xs font-semibold flex-shrink-0 ${allDone ? 'text-violet-600' : 'text-gray-400'}`}>
                   {groupTicked}/{group.objectives.length}
@@ -678,22 +702,27 @@ function ObjectiveChecklist({
 
               {isOpen && (
                 <div className="border-t border-gray-100 divide-y divide-gray-50">
-                  {group.objectives.map(obj => (
-                    <label
-                      key={obj.id}
-                      className="flex items-start gap-3 px-4 py-3 cursor-pointer hover:bg-violet-50 transition-colors"
-                    >
-                      <input
-                        type="checkbox"
-                        checked={!!state[obj.id]}
-                        onChange={() => onToggle(obj.id)}
-                        className="mt-0.5 w-4 h-4 flex-shrink-0 accent-violet-600 cursor-pointer"
-                      />
-                      <span className={`text-sm leading-relaxed ${state[obj.id] ? 'text-violet-700 line-through opacity-60' : 'text-gray-700'}`}>
-                        {obj.text}
-                      </span>
-                    </label>
-                  ))}
+                  {group.objectives.map(obj => {
+                    const checked = isEffectivelyChecked(obj.id)
+                    const isAuto = autoTicked.has(obj.id) && state[obj.id] !== true && state[obj.id] !== false
+                    return (
+                      <label
+                        key={obj.id}
+                        className="flex items-start gap-3 px-4 py-3 cursor-pointer hover:bg-violet-50 transition-colors"
+                      >
+                        <input
+                          type="checkbox"
+                          checked={checked}
+                          onChange={() => onSetChecked(obj.id, !checked)}
+                          className="mt-0.5 w-4 h-4 flex-shrink-0 accent-violet-600 cursor-pointer"
+                        />
+                        <span className={`text-sm leading-relaxed flex-1 ${checked ? 'text-violet-700 line-through opacity-60' : 'text-gray-700'}`}>
+                          {obj.text}
+                          {isAuto && <span className="ml-2 text-[10px] font-bold text-emerald-600 not-italic no-underline">(auto)</span>}
+                        </span>
+                      </label>
+                    )
+                  })}
                 </div>
               )}
             </div>
@@ -721,7 +750,7 @@ export function StudyPathTab({
   onOpenResources,
   onRescan,
 }: StudyPathTabProps) {
-  const { state, toggle } = useChecklist()
+  const { state, setChecked } = useChecklist()
 
   // Auto-rescan once whenever sg- sets are incomplete (Part 4 or D1-D7 missing)
   const hasPart4 = sets.some(s => s.id === 'sg-ccar-p-part4-practice')
@@ -752,9 +781,30 @@ export function StudyPathTab({
     .filter(([, s]) => Math.round((s.correct / s.total) * 100) < 72)
     .map(([d]) => d)
 
+  // Phase locking: Phase 3 unlocks after ≥1 Part 4 attempt; Phase 4 after ≥2
+  const part4Attempts = attempts.filter(a => a.sourceLabel.includes('Part 4'))
+  const phase2Done = part4Attempts.length >= 1
+  const phase3Done = part4Attempts.length >= 2
+
+  // Auto-tick objectives for domains scoring ≥72%
+  const autoTicked = new Set<string>()
+  for (const group of CCAR_P_OBJECTIVES) {
+    const agg = domainAgg[group.domain]
+    if (agg && Math.round((agg.correct / agg.total) * 100) >= 72) {
+      for (const obj of group.objectives) autoTicked.add(obj.id)
+    }
+  }
+
+  // Effective ticked count: manual true OR (auto and not manually false)
+  const effectiveTicked = CCAR_P_OBJECTIVES.flatMap(g => g.objectives).filter(o => {
+    if (state[o.id] === true) return true
+    if (state[o.id] === false) return false
+    return autoTicked.has(o.id)
+  }).length
+
   return (
     <div className="space-y-6 max-w-3xl">
-      <ReadinessGauge attempts={attempts} checklistState={state} />
+      <ReadinessGauge attempts={attempts} checklistTicked={effectiveTicked} />
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <DomainHealth attempts={attempts} />
@@ -775,10 +825,17 @@ export function StudyPathTab({
         onOpenResources={onOpenResources}
         weakDomains={weakDomains}
         bestMockPct={bestMockPct}
+        phase2Done={phase2Done}
+        phase3Done={phase3Done}
       />
 
       <div className="border-t border-gray-200 pt-6">
-        <ObjectiveChecklist state={state} onToggle={toggle} />
+        <ObjectiveChecklist
+          state={state}
+          onSetChecked={setChecked}
+          autoTicked={autoTicked}
+          totalEffectiveTicked={effectiveTicked}
+        />
       </div>
     </div>
   )
