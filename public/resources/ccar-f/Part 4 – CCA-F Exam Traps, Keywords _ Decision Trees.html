@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>CCA-F Wrong Answers Review - Part 4 (Exam Traps & Decision Trees)</title>
+
+<style>
+body{
+    font-family: Segoe UI, Arial, sans-serif;
+    max-width:1400px;
+    margin:auto;
+    padding:25px;
+    background:#f4f6f9;
+    line-height:1.7;
+}
+
+h1{
+    background:#0f172a;
+    color:white;
+    padding:15px;
+    border-radius:8px;
+}
+
+h2{
+    background:#1e40af;
+    color:white;
+    padding:10px;
+    border-radius:6px;
+}
+
+.section{
+    background:white;
+    padding:20px;
+    margin:25px 0;
+    border-radius:10px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.15);
+}
+
+.rule{
+    background:#dbeafe;
+    padding:12px;
+    border-left:6px solid #2563eb;
+    margin:10px 0;
+}
+
+.memory{
+    background:#ede9fe;
+    padding:12px;
+    border-left:6px solid #7c3aed;
+    margin:10px 0;
+}
+
+.warning{
+    background:#fee2e2;
+    padding:12px;
+    border-left:6px solid #dc2626;
+    margin:10px 0;
+}
+
+.success{
+    background:#dcfce7;
+    padding:12px;
+    border-left:6px solid #16a34a;
+    margin:10px 0;
+}
+
+table{
+    border-collapse:collapse;
+    width:100%;
+    margin-top:10px;
+}
+
+th,td{
+    border:1px solid #ddd;
+    padding:10px;
+    text-align:left;
+}
+
+th{
+    background:#2563eb;
+    color:white;
+}
+
+pre{
+    background:#f8fafc;
+    padding:15px;
+    border-radius:6px;
+    overflow:auto;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>CCA-F Exam Master Revision Guide (Part 4)</h1>
+
+<div class="section">
+
+<h2>1. Workflow vs Agent Decision Tree</h2>
+
+<pre>
+Is the process known?
+
+      |
+      +-- YES
+      |      |
+      |      +--> Workflow
+      |
+      +-- NO
+             |
+             +--> Agent
+</pre>
+
+<div class="success">
+✅ Keywords:
+Compliance, Auditability, Reproducibility,
+Deterministic, Contractual Requirement
+</div>
+
+<div class="warning">
+❌ Common Trap:
+Runtime Agent + Logging
+
+Logging improves auditability.
+It does NOT make behavior deterministic.
+</div>
+
+<div class="memory">
+Known Process → Workflow
+
+Unknown Process → Agent
+</div>
+
+</div>
+
+<div class="section">
+
+<h2>2. Prompt vs Programmatic Enforcement</h2>
+
+<table>
+<tr>
+<th>Requirement</th>
+<th>Answer</th>
+</tr>
+
+<tr>
+<td>Must Always Happen</td>
+<td>Hook / Code</td>
+</tr>
+
+<tr>
+<td>Guaranteed Behavior</td>
+<td>Programmatic</td>
+</tr>
+
+<tr>
+<td>Compliance Requirement</td>
+<td>Programmatic</td>
+</tr>
+
+<tr>
+<td>Nice-to-Have Guidance</td>
+<td>Prompt</td>
+</tr>
+</table>
+
+<div class="success">
+✅ Example:
+Controlled-substance query logging
+→ UserPromptSubmit Hook
+</div>
+
+<div class="warning">
+❌ Common Trap:
+"Just improve the prompt"
+</div>
+
+<div class="memory">
+Must → Hook
+
+Should → Prompt
+</div>
+
+</div>
+
+<div class="section">
+
+<h2>3. Batch vs Synchronous API</h2>
+
+<table>
+<tr>
+<th>Scenario</th>
+<th>Use</th>
+</tr>
+
+<tr>
+<td>Chatbot</td>
+<td>Synchronous</td>
+</tr>
+
+<tr>
+<td>Real-time Trading</td>
+<td>Synchronous</td>
+</tr>
+
+<tr>
+<td>Compliance Decision</td>
+<td>Synchronous</td>
+</tr>
+
+<tr>
+<td>500,000 Overnight Records</td>
+<td>Batch</td>
+</tr>
+
+<tr>
+<td>Bulk Processing</td>
+<td>Batch</td>
+</tr>
+</table>
+
+<div class="success">
+✅ Keywords:
+800 milliseconds,
+Real-time,
+Blocking request,
+Immediate decision
+</div>
+
+<div class="warning">
+❌ Common Trap:
+Choosing Batch for cost savings when SLA is strict.
+</div>
+
+<div class="memory">
+User Waiting → Sync
+
+Overnight Job → Batch
+</div>
+
+</div>
+
+<div class="section">
+
+<h2>4. Human Escalation Decision Tree</h2>
+
+<pre>
+Customer Upset?
+
+      |
+      +--> Agent Can Resolve?
+              |
+              +-- YES --> Resolve
+              |
+              +-- NO --> Escalate
+
+
+Explicit Human Request?
+
+      |
+      +-- YES --> Escalate
+</pre>
+
+<table>
+<tr>
+<th>Situation</th>
+<th>Action</th>
+</tr>
+
+<tr>
+<td>Worried</td>
+<td>Continue + Empathize</td>
+</tr>
+
+<tr>
+<td>Upset</td>
+<td>Continue + Empathize</td>
+</tr>
+
+<tr>
+<td>Frustrated</td>
+<td>Continue + Empathize</td>
+</tr>
+
+<tr>
+<td>"I want a nurse"</td>
+<td>Escalate</td>
+</tr>
+
+<tr>
+<td>"Get me a human"</td>
+<td>Escalate</td>
+</tr>
+</table>
+
+<div class="memory">
+Emotion ≠ Escalation
+
+Human Request = Escalation
+</div>
+
+</div>
+
+<div class="section">
+
+<h2>5. Classification Troubleshooting Matrix</h2>
+
+<table>
+<tr>
+<th>Problem</th>
+<th>Fix</th>
+</tr>
+
+<tr>
+<td>Boundary confusion</td>
+<td>Add examples</td>
+</tr>
+
+<tr>
+<td>Critical vs High</td>
+<td>Add examples</td>
+</tr>
+
+<tr>
+<td>Safe vs Sensitive</td>
+<td>Add examples</td>
+</tr>
+
+<tr>
+<td>One category failing</td>
+<td>Improve only that category</td>
+</tr>
+
+<tr>
+<td>Full system failure</td>
+<td>Review definitions</td>
+</tr>
+</table>
+
+<div class="warning">
+❌ Common Trap:
+Rewrite entire classifier.
+</div>
+
+<div class="memory">
+1 category broken → Fix the 1
+
+Not the whole system.
+</div>
+
+</div>
+
+<div class="section">
+
+<h2>6. Few-Shot Prompting Rules</h2>
+
+<table>
+<tr>
+<th>Situation</th>
+<th>Best Action</th>
+</tr>
+
+<tr>
+<td>Borderline Classification</td>
+<td>Add Examples</td>
+</tr>
+
+<tr>
+<td>Human/Model Disagreement</td>
+<td>Add Examples</td>
+</tr>
+
+<tr>
+<td>Category Calibration Issue</td>
+<td>Add Examples</td>
+</tr>
+
+<tr>
+<td>Policy Missing Entirely</td>
+<td>Escalate</td>
+</tr>
+</table>
+
+<div class="memory">
+Instructions define categories.
+
+Examples define boundaries.
+</div>
+
+</div>
+
+<div class="section">
+
+<h2>7. Context Management Rules</h2>
+
+<table>
+<tr>
+<th>Situation</th>
+<th>Answer</th>
+</tr>
+
+<tr>
+<td>Architecture Changed</td>
+<td>Fresh Session</td>
+</tr>
+
+<tr>
+<td>Services Merged</td>
+<td>Fresh Session</td>
+</tr>
+
+<tr>
+<td>Same Task Next Morning</td>
+<td>Resume Session</td>
+</tr>
+
+<tr>
+<td>No Code Changes</td>
+<td>Resume Session</td>
+</tr>
+
+<tr>
+<td>Alternative Approach</td>
+<td>Fork Session</td>
+</tr>
+</table>
+
+<div class="memory">
+Still Valid?
+
+YES → Resume
+
+NO → Fresh Session
+</div>
+
+</div>
+
+<div class="section">
+
+<h2>8. Repository Review Rules</h2>
+
+<table>
+<tr>
+<th>Scenario</th>
+<th>Best Practice</th>
+</tr>
+
+<tr>
+<td>3 Files Changed</td>
+<td>Review files + dependencies</td>
+</tr>
+
+<tr>
+<td>Minor Refactor</td>
+<td>Scope Context</td>
+</tr>
+
+<tr>
+<td>Massive Migration</td>
+<td>Broader Review</td>
+</tr>
+</table>
+
+<div class="warning">
+❌ Common Trap:
+Re-read entire repository.
+</div>
+
+<div class="memory">
+Relevant Context > Maximum Context
+</div>
+
+</div>
+
+<div class="section">
+
+<h2>9. Subagent Rules</h2>
+
+<div class="success">
+✅ Subagents DO NOT inherit coordinator knowledge automatically.
+</div>
+
+<pre>
+Coordinator
+   ↓
+Subagent
+
+Must explicitly pass:
+- Goals
+- Constraints
+- Policies
+- Findings
+- Compliance Requirements
+</pre>
+
+<div class="memory">
+Subagent Starts Blank
+</div>
+
+</div>
+
+<div class="section">
+
+<h2>10. Tool Design Rules</h2>
+
+<p>Good tool descriptions contain:</p>
+
+<ul>
+<li>Purpose</li>
+<li>Inputs</li>
+<li>Example Usage</li>
+<li>When to Use</li>
+<li>When NOT to Use</li>
+</ul>
+
+<div class="warning">
+❌ Common Trap:
+Huge API documentation dumps.
+</div>
+
+<div class="memory">
+Purpose + Inputs + Boundaries
+</div>
+
+</div>
+
+<div class="section">
+
+<h2>11. CLAUDE.md Decision Matrix</h2>
+
+<table>
+<tr>
+<th>Need</th>
+<th>Answer</th>
+</tr>
+
+<tr>
+<td>Global Rule</td>
+<td>Un-scoped Rule</td>
+</tr>
+
+<tr>
+<td>Compliance Rule</td>
+<td>Un-scoped Rule</td>
+</tr>
+
+<tr>
+<td>Directory-Specific Rule</td>
+<td>paths:</td>
+</tr>
+
+<tr>
+<td>File Pattern Rule</td>
+<td>paths glob</td>
+</tr>
+
+<tr>
+<td>Optional Capability</td>
+<td>Skill</td>
+</tr>
+</table>
+
+<div class="memory">
+Global Requirement → Un-scoped
+
+Specific Area → paths:
+</div>
+
+</div>
+
+<div class="section">
+
+<h2>12. Tool Choice Matrix</h2>
+
+<table>
+<tr>
+<th>Setting</th>
+<th>Meaning</th>
+</tr>
+
+<tr>
+<td>auto</td>
+<td>Tool optional</td>
+</tr>
+
+<tr>
+<td>any</td>
+<td>Tool required</td>
+</tr>
+
+<tr>
+<td>Specific Tool</td>
+<td>That tool required</td>
+</tr>
+</table>
+
+<div class="memory">
+Must Call Tool = any
+</div>
+
+</div>
+
+<div class="section">
+
+<h2>13. Hook Selection Matrix</h2>
+
+<table>
+<tr>
+<th>Requirement</th>
+<th>Answer</th>
+</tr>
+
+<tr>
+<td>Before Prompt Processing</td>
+<td>UserPromptSubmit</td>
+</tr>
+
+<tr>
+<td>Before Tool Call</td>
+<td>PreToolUse</td>
+</tr>
+
+<tr>
+<td>After Tool Call</td>
+<td>PostToolUse</td>
+</tr>
+</table>
+
+<div class="memory">
+Earliest enforcement → UserPromptSubmit
+</div>
+
+</div>
+
+<div class="section">
+
+<h2>14. Top 25 Exam Trigger Words</h2>
+
+<table>
+<tr>
+<th>Keyword</th>
+<th>Think</th>
+</tr>
+
+<tr><td>Compliance</td><td>Workflow</td></tr>
+<tr><td>Auditability</td><td>Workflow</td></tr>
+<tr><td>Reproducibility</td><td>Workflow</td></tr>
+<tr><td>Deterministic</td><td>Workflow</td></tr>
+<tr><td>Must Always</td><td>Hook</td></tr>
+<tr><td>Guaranteed</td><td>Programmatic</td></tr>
+<tr><td>Human Request</td><td>Escalate</td></tr>
+<tr><td>Worried</td><td>Empathize</td></tr>
+<tr><td>500k Records</td><td>Batch</td></tr>
+<tr><td>800ms</td><td>Sync</td></tr>
+<tr><td>Changed Architecture</td><td>Fresh Session</td></tr>
+<tr><td>Subagent</td><td>No Inheritance</td></tr>
+<tr><td>Single Lookup</td><td>Tool</td></tr>
+<tr><td>Boundary Problem</td><td>Examples</td></tr>
+<tr><td>Policy Silent</td><td>Escalate</td></tr>
+</table>
+
+</div>
+
+<div class="section">
+
+<h2>15. The 7 Golden Rules</h2>
+
+<ol>
+<li>Workflow > Agent when process is known.</li>
+<li>Programmatic Enforcement > Prompt Instructions.</li>
+<li>Tool > Agent for simple, repetitive tasks.</li>
+<li>Least Privilege > Full Access.</li>
+<li>Fresh Context > Stale Context.</li>
+<li>Resolve > Escalate when capable.</li>
+<li>Examples + Instructions > Instructions Alone.</li>
+</ol>
+
+<div class="success">
+If stuck between two answers, choose the one that is:
+<ul>
+<li>More deterministic</li>
+<li>More governed</li>
+<li>More explicit</li>
+<li>Less assumption-based</li>
+<li>Least privilege</li>
+</ul>
+</div>
+
+<div class="memory">
+CCA-F tests principles more often than technology.
+</div>
+
+</div>
+
+</body>
+</html>
