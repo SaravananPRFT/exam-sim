@@ -560,14 +560,12 @@ function StudyPhases({
                                   <span className="text-[10px] text-gray-400">{s.questionCount}Q · {isMock ? 'Mini mock' : 'Practice set'}</span>
                                 </div>
                                 <div className="flex gap-1.5 flex-shrink-0">
-                                  {isMock && (
-                                    <button
-                                      onClick={() => onStartSet(s, 'proctored')}
-                                      className="text-xs bg-emerald-600 text-white font-semibold px-3 py-1.5 rounded-lg hover:bg-emerald-700 transition-colors"
-                                    >
-                                      Proctored
-                                    </button>
-                                  )}
+                                  <button
+                                    onClick={() => onStartSet(s, 'proctored')}
+                                    className="text-xs bg-emerald-600 text-white font-semibold px-3 py-1.5 rounded-lg hover:bg-emerald-700 transition-colors"
+                                  >
+                                    Proctored
+                                  </button>
                                   <button
                                     onClick={() => onStartSet(s, 'practice')}
                                     className="text-xs bg-white border border-gray-300 text-gray-700 font-medium px-3 py-1.5 rounded-lg hover:bg-gray-50 transition-colors"
