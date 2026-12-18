@@ -1,5 +1,5 @@
 'use client'
-import { useState } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import type { AttemptRecord, ExamMode, QuestionSet } from '@/types/exam'
 import { useChecklist } from '@/lib/useStudyData'
 
@@ -679,6 +679,7 @@ export interface StudyPathTabProps {
   sets: SetWithHistory[]
   onStartSet: (set: SetWithHistory, mode: ExamMode) => void
   onOpenResources: () => void
+  onRescan?: () => Promise<void>
 }
 
 export function StudyPathTab({
@@ -686,8 +687,19 @@ export function StudyPathTab({
   sets,
   onStartSet,
   onOpenResources,
+  onRescan,
 }: StudyPathTabProps) {
   const { state, toggle } = useChecklist()
+
+  // Auto-rescan once if the Study Guide sets haven't been discovered yet
+  const rescannedRef = useRef(false)
+  const sgMissing = !sets.some(s => s.id === 'sg-ccar-p-part4-practice')
+  useEffect(() => {
+    if (sgMissing && onRescan && !rescannedRef.current) {
+      rescannedRef.current = true
+      onRescan()
+    }
+  }, [sgMissing, onRescan])
 
   const bestMockPct =
     attempts.length > 0

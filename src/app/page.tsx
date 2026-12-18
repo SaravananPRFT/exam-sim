@@ -739,6 +739,7 @@ export default function LobbyPage() {
             sets={sets}
             onStartSet={startSingleSet}
             onOpenResources={() => setActiveTab('resources')}
+            onRescan={handleRescan}
           />
         ) : (
           <PastAttemptsTab attempts={certAttempts} />
