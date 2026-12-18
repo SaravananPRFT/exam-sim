@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="set-id" content="sg-ccar-p-d2-practice">
+  <meta name="set-title" content="Part 4 – Domain 2: Models, Prompting & Context (26Q)">
+  <meta name="set-rating" content="5">
+</head>
+<body>
+  <div class="question-card" id="q1" data-qnum="1" data-correct="[0]">
+    <div class="question-body">
+      <div class="question-stem"><p>A content moderation service must classify 5 million short user comments per day into six categories. Requirements: p95 latency under 500 ms, accuracy at least 95% (Haiku tested at 96.5%, Sonnet at 97.8%), and the lowest possible cost. Which tier should be selected?</p></div>
+      <div class="choices-section" id="choices-1">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Haiku, because it meets the accuracy floor and latency target at the lowest cost.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">Sonnet for half the traffic and Haiku for the other half.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Opus, because content moderation is safety-critical and the most capable model should be used whenever harmful content could reach other users.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">Sonnet, because its higher accuracy gives more safety margin above the 95% floor, and moderation errors are costly enough to justify the extra spend at this volume.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-1">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">Select the tier that satisfies every binding constraint at the lowest cost. Haiku passes the 95% floor with margin, is the fastest tier for tight latency, and is cheapest at very high volume.</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">adds cost and complexity with no requirement driving the split</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">is slower and costlier, and the tests already show a cheaper tier passes</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">pays more for accuracy beyond the requirement</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 2: Model Tier Selection</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q2" data-qnum="2" data-correct="[3]">
+    <div class="question-body">
+      <div class="question-stem"><p>A financial research team needs an assistant to read 200-page filings and produce nuanced analysis of accounting risks. Volume is low (about 50 reports a day), latency of a few minutes is acceptable, and quality is the overriding requirement. In evaluation, Haiku misses subtle risks, Sonnet catches most, and Opus catches the most. Which tier fits?</p></div>
+      <div class="choices-section" id="choices-2">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Sonnet, because it is the standard balanced choice for analysis tasks and catches most risks at a lower cost than Opus.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">Haiku, because 50 reports a day is a small workload and the cheapest tier keeps the project’s running cost minimal while still producing a usable draft.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Haiku with extended thinking turned off to keep each report fast, with analysts reviewing the output to catch any risks the model misses.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">Opus, because quality is binding, volume is low, and latency tolerance is generous.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-2">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">is good but measurably below Opus on the binding requirement, and nothing forces the cheaper choice</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">and C fail the quality requirement shown in evaluation</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">When quality is the binding constraint and cost and latency are relaxed (low volume, minutes allowed), the most capable tier that the evaluation favors is the right choice.</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 2: Model Tier Selection</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q3" data-qnum="3" data-correct="[2]">
+    <div class="question-body">
+      <div class="question-stem"><p>A voice assistant for a car manufacturer must start speaking a reply within 800 ms. Responses are short and conversational, and quality tests show Sonnet and Haiku both meet the quality bar. Opus meets it too but its time-to-first-token in tests is often above 800 ms. Which statement best explains the selection?</p></div>
+      <div class="choices-section" id="choices-3">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Opus with streaming disabled, so the full reply is generated before speech starts and the voice output does not stutter mid-sentence.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">Any tier, because time to first token is mainly determined by the network and the car’s connectivity, not by which model is used.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Haiku or Sonnet; latency is binding, both meet quality, and Opus fails latency. Pick the cheaper one if cost matters.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">Opus, because the best possible answer quality matters most in a branded product.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-3">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">disabling streaming makes perceived latency worse</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">is false; tiers differ in speed</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">Identify the binding constraint (time to first token) and reject alternatives that fail it. Among the tiers that pass, cost decides.</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">ignores the binding constraint</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 2: Model Tier Selection</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q4" data-qnum="4" data-correct="[1]">
+    <div class="question-body">
+      <div class="question-stem"><p>A coding agent performs multi-step refactors across large repositories. The team found that a cheaper tier completes simple edits fine but fails on complex cross-file changes, causing costly retries and human cleanup. What is the most cost-effective tier strategy?</p></div>
+      <div class="choices-section" id="choices-4">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Always use the most capable tier for every step, because consistent quality across all tasks avoids the overhead of maintaining routing logic.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">Route by complexity: a capable tier for planning and complex changes, a cheaper tier for simple subtasks, judged on total cost including retries.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Always use the cheapest tier, because retries are inexpensive and the agent eventually succeeds on most complex changes if it is allowed enough attempts.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">Let each developer choose the tier per request, since they understand the complexity of their own refactors better than an automated router.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-4">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">overpays on simple subtasks</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">True cost includes retries and human cleanup. Routing complex work to a capable tier and simple work to a cheap tier usually minimizes total cost while meeting quality.</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">ignores hidden failure costs</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">pushes an architectural decision onto users</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 2: Model Tier Selection</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q5" data-qnum="5" data-correct="[0]">
+    <div class="question-body">
+      <div class="question-stem"><p>A team proposes moving an extraction workload from Sonnet to Haiku to save money. Haiku’s field-level accuracy is 99.1% versus Sonnet’s 99.4%, and the requirement is 99%. However, Haiku fails to return valid JSON 3% of the time. What is the best decision?</p></div>
+      <div class="choices-section" id="choices-5">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Adopt Haiku with structured output (or schema-validated tool output) and re-test; if format and accuracy then pass, Haiku wins on cost.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">Reject Haiku permanently, because a 3% invalid-JSON rate shows the tier is not reliable enough for production extraction work.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Adopt Haiku and accept the format failures, since 99.1% field accuracy already meets the requirement and invalid records can be fixed later.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">Keep Sonnet as the primary extractor and add Haiku as a second opinion, flagging records where the two disagree for manual review.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-5">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">The accuracy floor is met; the gap is format reliability, which structured-output features and schema validation address directly. Re-evaluate after the fix before switching.</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">rejects a viable option without trying the obvious fix</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">lets 3% of records fail downstream</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">adds cost without addressing the requirement</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 2: Model Tier Selection</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q6" data-qnum="6" data-correct="[1]">
+    <div class="question-body">
+      <div class="question-stem"><p>A customer-support assistant’s system prompt says: “You are a helpful assistant for Acme. Answer customer questions.” Users report that it answers questions about competitors’ products, gives legal opinions, and varies wildly in length. Which revision best fixes the underspecification?</p></div>
+      <div class="choices-section" id="choices-6">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Add “Be very careful, accurate, and professional at all times” at the top of the prompt, so the model takes more care with every answer it gives.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">Define scope (Acme products and accounts), how to handle out-of-scope requests (decline, offer a human), and a length and format guide.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Add a list of forbidden words and competitor names, so the model cannot mention competitors or use legal terminology in its answers.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">Switch to a larger, more capable model, which will infer the intended scope and tone from the company name without further instructions.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-6">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">is vague and does not define behavior</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">The failures map to missing scope, missing out-of-scope behavior, and missing format guidance. The revision constrains each one directly while leaving room for legitimate variation (steps when needed).</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">is brittle and over-constrains</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">does not supply missing instructions</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 2: System Prompt Diagnosis and Revision</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q7" data-qnum="7" data-correct="[2]">
+    <div class="question-body">
+      <div class="question-stem"><p>A summarization prompt says: “Summarize the document in exactly 50 words. Never use bullet points. Always include every number from the document.” Summaries of long financial reports are poor and often omit context. What is the main problem with the prompt?</p></div>
+      <div class="choices-section" id="choices-7">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">It needs more emphasis: writing the key rules in capital letters would make the model follow the word limit and number rule more consistently.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">It is underspecified: it does not say who the reader is or what the summary is for, so the model cannot decide which content matters most.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">It over-constrains: a fixed 50 words and “every number” conflict on long reports; use a length range and ask for the most decision-relevant figures.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">It needs a persona such as “You are a senior financial analyst”, which would help the model choose better content within the 50-word limit.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-7">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">adds no clarity</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">misdiagnoses; the prompt has too many rigid rules, not too few</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">The objective includes not over-constraining legitimate variation. Contradictory, rigid rules force poor trade-offs. Explaining the goal (what the reader needs) and giving flexible bounds works better.</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">does not resolve the conflicting constraints</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 2: System Prompt Diagnosis and Revision</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q8" data-qnum="8" data-correct="[3]">
+    <div class="question-body">
+      <div class="question-stem"><p>A ticket-classification prompt lists categories but gives no definitions. The model often confuses “Billing” with “Account” for tickets about changing payment methods. What is the most effective revision?</p></div>
+      <div class="choices-section" id="choices-8">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Allow the model to return both categories when it is unsure, so downstream routing can send the ticket to whichever team picks it up first.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">Remove the Account category and merge it into Billing, which eliminates the confusion and simplifies reporting for the support team.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Tell the model to think harder and double-check each classification before answering, which reduces careless mistakes on similar categories.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">Add a short definition per category, a rule for the boundary case (payment method changes are Billing), and one or two borderline examples.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-8">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">pushes the ambiguity downstream</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">changes business requirements to hide a prompt flaw</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">does not tell the model where the boundary is</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">Inconsistent output on boundary cases usually means the categories are not defined. Definitions, an explicit tie-break rule, and boundary examples fix it without changing the taxonomy.</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 2: System Prompt Diagnosis and Revision</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q9" data-qnum="9" data-correct="[0]">
+    <div class="question-body">
+      <div class="question-stem"><p>An agent’s system prompt was extended over months with new rules appended at the end. It now contains contradictory instructions (one section says “always ask before acting”, another says “act without confirmation for small changes”). Behavior is inconsistent. What is the best fix?</p></div>
+      <div class="choices-section" id="choices-9">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Restructure: resolve the contradiction into one rule with a clear threshold for “small”, group related rules, remove obsolete ones, and re-run evaluations.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">Repeat the most important rule three times in different sections, so the model treats it as the highest-priority instruction.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Move the newest rule to the top of the prompt, since models give more weight to instructions that appear first.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">Add a final line saying “If instructions conflict, use your best judgment”, which lets the model resolve conflicts sensibly case by case.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-9">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">Contradictions produce inconsistency. The fix is to resolve them into a single rule with clear criteria, reorganize, and verify with evaluations.</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">and C rely on position or repetition tricks instead of removing the contradiction</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">leaves the conflict unresolved</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 2: System Prompt Diagnosis and Revision</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q10" data-qnum="10" data-correct="[3]">
+    <div class="question-body">
+      <div class="question-stem"><p>A model must extract invoice data into a fixed JSON schema for an accounting system. Occasionally the output is missing fields or includes extra text before the JSON, which breaks parsing. Which technique best addresses this with minimal token cost?</p></div>
+      <div class="choices-section" id="choices-10">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Ask the model to reason step by step about each field before producing the JSON, so it notices when a required field is missing.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">Add “Return only valid JSON with all fields and no other text” in bold at the end of the prompt, and strip any text before the first brace.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Few-shot prompting with ten complete invoice examples and their JSON output, so the model learns the exact format from demonstration.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">Structured output (a JSON schema or a tool with an input schema), so responses are constrained to valid, schema-conforming JSON.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-10">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">adds reasoning tokens and can add text that breaks parsing</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">helps a little but is not a guarantee</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">adds many tokens and still does not guarantee format</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">The failure is format conformance. Structured output enforces the schema directly and avoids the cost of long examples.</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 2: Prompting Technique Selection</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q11" data-qnum="11" data-correct="[3]">
+    <div class="question-body">
+      <div class="question-stem"><p>A brand-voice rewriting task produces technically correct text that does not match the company’s distinctive tone, despite a detailed description of the tone in the prompt. Which technique is most likely to fix it?</p></div>
+      <div class="choices-section" id="choices-11">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Structured output with a JSON schema that includes fields for tone, formality.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">Extended thinking with a high budget, so the model can reason about the tone description in depth before writing each rewrite.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Lowering the temperature to zero, so the rewrites become consistent and follow the tone description more closely on every request.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">Few-shot prompting with three or four before-and-after examples in the brand voice.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-11">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">controls format, not tone</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">adds reasoning but does not supply the missing style signal</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">reduces randomness but does not teach the voice</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">Style and tone are often easier to show than to describe. A few well- chosen examples communicate the voice efficiently.</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 2: Prompting Technique Selection</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q12" data-qnum="12" data-correct="[3]">
+    <div class="question-body">
+      <div class="question-stem"><p>A multi-step math word-problem solver gets final answers wrong because it jumps to conclusions. The team is choosing between asking the model to “think step by step” in the prompt and enabling native extended thinking. The service uses a model that supports extended thinking. Which is the better choice?</p></div>
+      <div class="choices-section" id="choices-12">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Structured output with separate fields for the answer and units, so the model’s final result is always correctly formatted and easy to grade.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">Prompted step-by-step reasoning, because it makes the working visible in the answer, which lets users check the logic of each solution themselves.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Few-shot examples showing questions and their correct final answers, so the model learns to produce answers in the expected form.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">Native extended thinking, which gives the model dedicated reasoning space separate from the answer; tune budget or effort to problem complexity.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-12">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">does not address reasoning errors</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">prompted reasoning works, but it mixes the working into the answer and is generally the fallback when native thinking is unavailable</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">removes the reasoning that is missing</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">For complex multi-step reasoning on a model that supports it, native thinking is the purpose-built option. It keeps reasoning separate from the answer, and effort can be tuned to control cost.</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 2: Prompting Technique Selection</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q13" data-qnum="13" data-correct="[0]">
+    <div class="question-body">
+      <div class="question-stem"><p>A sentiment classifier for short product reviews (positive, negative, neutral) achieves 97% accuracy zero-shot. A teammate proposes adding extended thinking to every call. Volume is 2 million calls a day. What is the best response?</p></div>
+      <div class="choices-section" id="choices-13">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Keep zero-shot; the task is simple and accurate, and thinking adds latency and cost at this volume without fixing a known failure.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">Add ten few-shot examples to every call, which usually improves accuracy further and makes outputs more consistent across product categories.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Add extended thinking, because even simple classification benefits from reasoning, and higher accuracy will reduce the cost of downstream errors.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">Move to the most capable tier, which would raise accuracy above 97% and reduce the number of misclassified reviews over time.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-13">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">Apply a technique only when it addresses an observed failure. Simple, high-accuracy tasks do not benefit enough to justify the cost at this volume.</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">B, C, and D all add cost without a demonstrated failure to fix.</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">B, C, and D all add cost without a demonstrated failure to fix.</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">B, C, and D all add cost without a demonstrated failure to fix.</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 2: Prompting Technique Selection</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q14" data-qnum="14" data-correct="[0]">
+    <div class="question-body">
+      <div class="question-stem"><p>A legal-clause classifier is accurate on common clauses but fails on rare clause types that have unusual wording. Which technique most directly targets the failure pattern?</p></div>
+      <div class="choices-section" id="choices-14">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Few-shot examples covering the rare clause types and their unusual phrasing.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">Turn on extended thinking for all clauses, so the model reasons through unusual wording before choosing a category for each clause.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Shorten the system prompt so the model focuses on the core classification task instead of being distracted by lengthy guidance.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">Use structured output so the clause category must come from a fixed list.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-14">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">The failure is on specific, underrepresented patterns. Targeted examples of those patterns are the most direct fix.</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">may help slightly but costs more on every call and does not supply the missing pattern knowledge</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">removes guidance</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">controls format, not recognition</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 2: Prompting Technique Selection</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q15" data-qnum="15" data-correct="[0]">
+    <div class="question-body">
+      <div class="question-stem"><p>An agent’s average request is 60,000 input tokens: 45,000 are tool definitions for 80 tools, 10,000 are conversation history, and 5,000 are the system prompt. Most tasks use 3 to 5 tools. Where is the largest opportunity to reduce tokens without losing task-relevant information?</p></div>
+      <div class="choices-section" id="choices-15">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Load tool definitions on demand (tool search or progressive discovery) or scope each agent to the tools it needs.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">Switch to a smaller model, which processes the same 60,000 input tokens at a lower price per token and reduces total spend.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Shorten the 5,000-token system prompt by removing examples and background, since it is the part the team controls most directly.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">Truncate conversation history to the most recent message, since the latest request usually contains everything the agent needs.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-15">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">Tool definitions are 75% of input, and most are unused per task. Loading only relevant tools cuts the largest cost driver without losing information the task needs.</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">changes quality and does not reduce tokens</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">targets the smallest block</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">risks losing task-relevant context</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 2: Context Composition and Token Economics</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q16" data-qnum="16" data-correct="[1]">
+    <div class="question-body">
+      <div class="question-stem"><p>A RAG assistant retrieves the top 20 chunks (about 800 tokens each) for every question. Analysis shows answers almost always rely on the top 3 chunks, and quality is unchanged at top 5. Call volume is 1 million a month. What is the best change?</p></div>
+      <div class="choices-section" id="choices-16">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Increase retrieval to 40 chunks, so the model has extra material for rare questions and the risk of missing an answer is reduced further.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">Retrieve the top 5 chunks (optionally reranked), saving about 12,000 tokens per call with no measured quality loss.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Summarize each of the 20 chunks with a separate cheaper model call before passing them to the answering model, to shrink the input.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">Remove retrieval and rely on the model’s own knowledge for most questions, using retrieval only when users explicitly ask for sources.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-16">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">increases cost with no benefit</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">The data shows quality holds at top 5. Going from 20 to 5 chunks saves about 12,000 tokens per call, which is about 12 billion tokens a month at this volume.</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">adds calls and latency</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">loses grounding</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 2: Context Composition and Token Economics</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q17" data-qnum="17" data-correct="[1]">
+    <div class="question-body">
+      <div class="question-stem"><p>A support agent includes the customer’s full order history (up to 30,000 tokens) in every turn. Most questions are about the most recent order. Which approach preserves task-relevant information while cutting tokens?</p></div>
+      <div class="choices-section" id="choices-17">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Compress the order history with an automatic text-compression step that removes repeated fields and abbreviates product names.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">A compact summary plus the most recent orders, and a tool to fetch older order details on demand.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Include the full order history only on the first turn of each conversation.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">Remove the order history from the prompt entirely, since most questions concern the most recent order, which the customer can describe themselves.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-17">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">still sends history that is rarely needed on every turn</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">Load what is usually needed and make the rest retrievable. A tool for older orders keeps access to all information without paying for it on every turn.</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">history from earlier turns stays in the conversation and keeps costing tokens, and it does not solve relevance</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">loses information the agent sometimes needs</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 2: Context Composition and Token Economics</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q18" data-qnum="18" data-correct="[1]">
+    <div class="question-body">
+      <div class="question-stem"><p>A team measures that their batch summarization job sends the same 8,000-token instruction block and the same 20,000-token reference glossary with each of 100,000 documents. What is the most effective token-economics improvement?</p></div>
+      <div class="choices-section" id="choices-18">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Split each document into ten smaller requests, so each call is shorter and processes faster in parallel.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">Put the instructions and glossary first as a stable prefix and cache it, so repeated requests read it from cache at a fraction of the normal input price.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Put each document first and the glossary last, so the model reads the document before the reference material and focuses on the content.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">Remove the glossary from each request and rely on the instructions alone, since the model already knows most of the terminology.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-18">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">multiplies overhead</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">A large, identical prefix repeated across many calls is the ideal caching case. Placing stable content first makes it cacheable.</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">puts dynamic content first, which breaks the cache prefix</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">may hurt quality</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 2: Context Composition and Token Economics</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q19" data-qnum="19" data-correct="[1]">
+    <div class="question-body">
+      <div class="question-stem"><p>A prompt is structured as: (1) current date and time, (2) a 15,000-token system policy, (3) a 10,000-token product catalog, (4) the user’s question. The team enabled caching but sees almost no cache hits. Why?</p></div>
+      <div class="choices-section" id="choices-19">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">The user’s question is too short to trigger caching, so the team should add more context to each question before sending it.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">The timestamp at the start changes on every call, so the prefix is never identical; move dynamic content after the stable blocks.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Prompt caching is only effective on the largest model tier, so the team should switch tiers to start seeing cache hits.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">The 10,000-token catalog is too large to be cached efficiently, so only the system policy is being cached and the savings are too small to notice.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-19">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">is irrelevant; the question comes last</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">Caching is prefix-based. Any change early in the prompt invalidates everything after it. Stable content must come before dynamic content.</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">is false</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">is false; large stable blocks are ideal</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 2: Cache Breakpoints and Reusable Packaging</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q20" data-qnum="20" data-correct="[2]">
+    <div class="question-body">
+      <div class="question-stem"><p>An agent’s system prompt is stable, its tool definitions are stable, and the conversation grows each turn. Where should cache breakpoints be placed to maximize reuse across a long conversation?</p></div>
+      <div class="choices-section" id="choices-20">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Only at the end of the system prompt, since that is the largest stable block and the conversation changes on every turn.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">No breakpoints are needed, because all content in a request is cached automatically for reuse in later turns.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">After the stable tools and system prompt, and at the end of the latest turn, so each turn reuses everything before it.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">Only at the end of the latest user message, with tool definitions moved after the messages so the most recent content is cached first.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-20">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">misses reuse of the growing conversation</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">overstates; explicit breakpoints (or the API’s caching settings) determine what is cached</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">Put a breakpoint after the stable prefix (tools and system) and another at the end of the growing history. Each turn then reads the prior conversation from cache and only pays full price for new content.</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">misorders content; tools and system come before messages in the prefix</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 2: Cache Breakpoints and Reusable Packaging</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q21" data-qnum="21" data-correct="[3]">
+    <div class="question-body">
+      <div class="question-stem"><p>Four teams each paste the same 6,000-token compliance guidance into their agents’ system prompts, but with slightly different wording and order. The compliance team wants one source of truth, and the platform team wants cache efficiency. Which approach meets both goals?</p></div>
+      <div class="choices-section" id="choices-21">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Ask each team to summarize the guidance in their own words, which shortens it and lets each team emphasize what matters for its use case.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">Move the guidance to the end of each user message, so the model sees it closest to the question and applies it more reliably.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Keep the four copies and ask each team to sync with the compliance team’s master document monthly, with a checklist to confirm alignment.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">Package the guidance as one versioned Skill (or shared module) loaded identically by every team in the stable part of the prompt.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-21">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">and C cause drift</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">puts stable content in the dynamic region, losing caching</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">A shared, identical package gives one source of truth, and identical placement in the stable prefix maximizes cache reuse. Varying wording breaks both.</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 2: Cache Breakpoints and Reusable Packaging</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q22" data-qnum="22" data-correct="[1]">
+    <div class="question-body">
+      <div class="question-stem"><p>A workflow calls Claude three times in sequence for each document: extract, classify, and summarize. Each call currently has a different system prompt containing the same 12,000- token domain reference followed by task-specific instructions. How should the prompts be restructured for reuse?</p></div>
+      <div class="choices-section" id="choices-22">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Merge all three tasks into one 50,000-token prompt, so the reference is sent only once and the model does all three steps together.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">Place the shared 12,000-token reference first and identically in all three calls, cache it, and put task-specific instructions after it.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Remove the domain reference from the classify and summarize calls, since extraction already used it and the later calls can rely on its output.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">Put the task-specific instructions first in each call, so the model focuses on its task before reading the reference material.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-22">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">may degrade each task and loses step-level control</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">An identical shared prefix across the three calls lets all of them read it from cache. Task-specific content goes after the stable part.</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">likely reduces quality</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">breaks the shared prefix</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 2: Cache Breakpoints and Reusable Packaging</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q23" data-qnum="23" data-correct="[1]">
+    <div class="question-body">
+      <div class="question-stem"><p>A research agent runs for hours, calling search tools hundreds of times. After about 90 minutes, quality drops because old tool results fill the context. The task needs the agent’s conclusions, not the raw results from early searches. Which strategy best sustains performance?</p></div>
+      <div class="choices-section" id="choices-23">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Cap the agent at a fixed number of searches per task, which keeps the context from filling up during long research sessions.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">Clear stale tool results with context editing, and save key findings outside the context in a memory tool or notes file.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Switch to a model with a larger context window.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">Start a fresh session every 90 minutes with no carried state, so the context is always clean and the agent stays sharp throughout the task.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-23">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">limits the task</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">Old raw results are the problem; conclusions are what matters. Clearing stale tool results frees space, and persisting findings in memory keeps what is needed across the long run.</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">delays the problem and raises cost</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">loses progress</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 2: Reasoning Effort and Context Lifecycle</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q24" data-qnum="24" data-correct="[0]">
+    <div class="question-body">
+      <div class="question-stem"><p>A customer service agent handles sessions that last up to 300 turns. Near the end of long sessions, the agent forgets commitments it made early on (such as promised refunds). Which context lifecycle approach best fits?</p></div>
+      <div class="choices-section" id="choices-24">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Compaction that preserves commitments, open issues, and customer details, or a structured memory of commitments read each turn.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">Ask the customer to restate important details every 50 turns, so the agent always has current information in the recent part of the context.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Disable tool calls in long sessions to save context space, so more of the conversation can be kept in the window.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">Silently drop the oldest turns when the context is full, since most of the important information in long sessions is in recent turns.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-24">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">Long sessions need a strategy that keeps essential state. Compaction with explicit preservation of commitments, or a structured memory, keeps critical facts while reducing tokens.</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">shifts work to the customer</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">breaks functionality</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">drops exactly the early commitments that are lost</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 2: Reasoning Effort and Context Lifecycle</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q25" data-qnum="25" data-correct="[3]">
+    <div class="question-body">
+      <div class="question-stem"><p>A planning agent must produce a complex multi-week project plan with dependencies. Quality matters more than speed, and the plan is generated a few times per day. A second, high- volume component formats simple status updates. How should reasoning effort be allocated?</p></div>
+      <div class="choices-section" id="choices-25">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">High reasoning effort for both components, so all output is as accurate as possible and the team does not need to tune each step separately.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">Low reasoning effort for both components to minimize cost, since the planning agent can be re-run if a plan looks wrong.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Vary reasoning effort randomly across requests, so overall cost stays balanced while some requests still get deeper reasoning.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">High effort (or a larger thinking budget) for planning, and low or no extended reasoning for the simple formatting step.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-25">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">wastes cost and latency on simple formatting</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">under-serves complex planning</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">has no basis</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">Allocate reasoning where task complexity and quality requirements justify it. Complex, low-volume planning benefits from more reasoning; simple, high-volume formatting does not.</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 2: Reasoning Effort and Context Lifecycle</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q26" data-qnum="26" data-correct="[2]">
+    <div class="question-body">
+      <div class="question-stem"><p>A coding agent works on tasks that span multiple sessions over several days. Each new session starts without knowledge of decisions made earlier, and the agent repeats exploration. Which approach best addresses this?</p></div>
+      <div class="choices-section" id="choices-26">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Paste the full transcripts of all previous sessions into each new session, so the agent has complete knowledge of everything that happened before.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">Require each task to be completed in a single session regardless of length, so no knowledge is ever lost between sessions.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Keep a persistent memory (for example a notes or progress file via a memory tool) of decisions, progress, and next steps, read at each session start.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">Use a higher reasoning effort in each session, so the agent rediscovers earlier decisions faster and repeats less exploration.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-26">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">wastes tokens and may not fit</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">is not realistic for multi-day work</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">Cross-session continuity is the purpose of persistent memory. Concise, structured notes give the next session what it needs without replaying full transcripts.</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">does not recover lost decisions</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 2: Reasoning Effort and Context Lifecycle</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

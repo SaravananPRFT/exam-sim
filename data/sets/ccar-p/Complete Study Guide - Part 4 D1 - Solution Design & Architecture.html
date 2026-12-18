@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="set-id" content="sg-ccar-p-d1-practice">
+  <meta name="set-title" content="Part 4 – Domain 1: Solution Design & Architecture (36Q)">
+  <meta name="set-rating" content="5">
+</head>
+<body>
+  <div class="question-card" id="q1" data-qnum="1" data-correct="[0]">
+    <div class="question-body">
+      <div class="question-stem"><p>An insurance company wants Claude to help with property claims. The process is: classify incoming claim emails, extract policy numbers and damage descriptions, estimate a payout range from a rate table, approve payouts under $2,000, and deny claims that fall outside policy coverage. Regulators require that every denial be signed by a licensed adjuster. Which delegation is most defensible?</p></div>
+      <div class="choices-section" id="choices-1">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Claude classifies, extracts, and estimates; it approves payouts under $2,000 automatically; denials are drafted by Claude and decided and signed by an adjuster.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">Claude handles every step including denials, and an adjuster reviews a weekly sample of denials.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Claude classifies and extracts only; adjusters keep estimation, approval, and denial, so that no step with any financial consequence ever depends on a model output.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">Claude approves and denies all claims, and the adjuster’s signature is applied from a stored credential after an automated policy check, so every denial carries the required signature.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-1">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">Delegate by reversibility, stakes, and accountability. Classification, extraction, and estimation are low-stakes and checkable. Small payouts are bounded in financial exposure and can be recovered, so automating them is reasonable. Denials carry regulatory accountability that must sit with a licensed human, so Claude drafts and the adjuster decides.</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">moves an accountable decision to after-the-fact sampling, which does not meet a per-denial signature requirement</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">over-retains: it gives up value on reversible, low-stakes steps for no risk benefit</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">fakes human accountability; an auto-applied signature is not a human decision and is a compliance violation</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 1: Task Delegation Between Claude and Humans</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q2" data-qnum="2" data-correct="[3]">
+    <div class="question-body">
+      <div class="question-stem"><p>A hospital is designing a discharge-summary assistant. Physicians currently write summaries by hand. The proposal has Claude draft each summary from the chart; the physician reviews, edits, and signs it before it reaches the patient’s record. Which statement best justifies this as a collaborative rather than fully delegated task?</p></div>
+      <div class="choices-section" id="choices-2">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Claude cannot yet read medical charts reliably enough, so the physician must do the substantive work and Claude only tidies the language of the final summary.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">Fully delegating the summary would cost more tokens than collaborative drafting, because the model would need to re-read the whole chart to self-check each section.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Physicians prefer writing their own summaries, so a collaborative design keeps adoption high and avoids resistance from the clinical staff who must use the system daily.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">The summary is a clinical record with patient-safety consequences and named physician accountability, while drafting from structured chart data is where Claude saves the most time.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-2">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">misstates capability; the design assumes Claude drafts well</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">is not true in any meaningful sense and is unrelated to accountability</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">is an adoption consideration, not the delegation justification the objective asks for</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">The collaborative split follows from two facts together: the output is high-stakes with named accountability (the physician signs a clinical record), and the drafting work is where Claude adds clear value. The human keeps the decision; Claude takes the labor.</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 1: Task Delegation Between Claude and Humans</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q3" data-qnum="3" data-correct="[3]">
+    <div class="question-body">
+      <div class="question-stem"><p>A retail bank’s fraud team wants an agent that can freeze customer cards when it detects suspicious transactions. Freezing is reversible within minutes by the customer through the app, but a missed fraud event can cost thousands. Unfreezing after a false freeze generates a support call. Which delegation is most appropriate?</p></div>
+      <div class="choices-section" id="choices-3">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Require an analyst to approve every freeze before it is applied.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">Let the agent freeze cards and also close compromised accounts automatically, since both actions reduce fraud loss and closing an account prevents any further attempts.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Let the agent log suspicious transactions with a risk score for analysts to review at the start of the next business day, keeping all account actions with humans.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">Let the agent freeze cards automatically on high-confidence signals, notify the customer with a one-tap unfreeze, and route ambiguous cases to analysts.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-3">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">adds human latency to a reversible, time-critical action, increasing fraud loss</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">bundles an irreversible, high-stakes action (account closure) with a reversible one; closure needs human accountability</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">delays action until losses have already happened</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">The freeze is fast to reverse and low in harm, while delay is costly. That profile favors automatic action with an easy undo path and human review only where the signal is ambiguous.</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 1: Task Delegation Between Claude and Humans</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q4" data-qnum="4" data-correct="[3]">
+    <div class="question-body">
+      <div class="question-stem"><p>A legal operations team asks which parts of a contract-renewal workflow can be fully delegated to Claude. The steps are: (1) identify contracts expiring in 90 days, (2) summarize changes requested by the counterparty, (3) decide whether to accept a liability-cap increase, (4) send a calendar reminder to the contract owner. Which steps are suitable for full delegation?</p></div>
+      <div class="choices-section" id="choices-4">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">All four steps, because each step can be logged and the liability-cap decision can be reversed later by renegotiating the contract if it proves wrong.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">Steps 2 and 3, because summarizing and evaluating the counterparty’s requests is where Claude’s language skills add the most value to the legal team.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Steps 1 and 4 only, because summarizing counterparty changes could influence the legal decision and should therefore be done by the contract owner.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">Steps 1, 2, and 4, with the liability-cap decision kept with an accountable human.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-4">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">delegates the binding decision</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">delegates the one step that must stay human</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">under-delegates summarization, which is a review aid, not a commitment; a human still reads it before deciding</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">Identifying expiring contracts, summarizing requested changes, and sending reminders are low-stakes, reversible, and easy to verify. Accepting a liability-cap increase is a binding legal and financial commitment that needs an accountable human decision.</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 1: Task Delegation Between Claude and Humans</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q5" data-qnum="5" data-correct="[1]">
+    <div class="question-body">
+      <div class="question-stem"><p>A procurement team proposes that Claude negotiate supplier prices by email and accept any offer within 3% of a target price. Finance objects. Which concern is the strongest basis for redesigning the delegation?</p></div>
+      <div class="choices-section" id="choices-5">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Negotiation threads are long and grow with every reply, so the token cost per negotiation will be high; summarizing each thread before every turn would fix the design.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">Accepting an offer creates a binding external commitment, so acceptance needs an accountable human or a system-enforced limit, not the model’s judgment of “within 3%”.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Email is an unstructured channel, so Claude is likely to misread prices and units in supplier replies; the negotiation should move to a structured supplier portal first.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">Suppliers may prefer negotiating with a person, and an automated counterpart could damage long-term relationships.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-5">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">is a cost detail that does not address risk</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">The issue is accountability and irreversibility. An accepted offer binds the company externally. Either a human approves acceptance, or acceptance is gated by deterministic checks outside the model (price parsed and validated by code against a limit) with clear ownership.</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">is a possible quality issue, but not the core delegation flaw</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">is a relationship preference</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 1: Task Delegation Between Claude and Humans</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q6" data-qnum="6" data-correct="[1]">
+    <div class="question-body">
+      <div class="question-stem"><p>A company deploys Claude to triage IT tickets. Claude may reset passwords, assign tickets to queues, and grant access to shared drives. A security review flags one of these for redesign. Which one, and why?</p></div>
+      <div class="choices-section" id="choices-6">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Queue assignment, because misrouting delays tickets and breaches resolution targets, so routing decisions should be confirmed by a team lead before they are applied.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">Granting drive access, because it changes authorization, can expose sensitive data, and is hard to detect afterwards; it needs an owner-approval step.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">None of them, because each action can be reversed by an administrator and every action is logged, which gives sufficient control for full delegation.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">Password resets, because their high volume means even a small error rate produces many locked-out users, so each reset should be approved by the service desk.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-6">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">misrouting is cheap to fix</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">Access grants change who can see data. Exposure cannot be undone once data is viewed, and the action needs the data owner’s accountability. Password resets (with proper identity verification) and queue routing are bounded and reversible.</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">revoking access later does not reverse exposure that already happened</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">volume is a reason to automate, not to gate</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 1: Task Delegation Between Claude and Humans</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q7" data-qnum="7" data-correct="[3]">
+    <div class="question-body">
+      <div class="question-stem"><p>A support assistant architecture is: user message → Claude (Sonnet) with a 40-page product manual in the system prompt → answer. It serves 50 requests per minute today. Marketing plans a launch expected to bring 2,000 requests per minute for a week. The manual is identical for every request. Which component fails first under the launch load, and what is the fix?</p></div>
+      <div class="choices-section" id="choices-7">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">The model’s answer quality degrades under very high request volume, so the team should switch to Opus for the launch week to keep answers consistent under load.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">The front end will be the first to fail at 2,000 requests per minute, so the team should add a CDN and auto-scaling web servers before worrying about the model layer.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">The 40-page manual will exceed the context window once traffic increases, so the manual should be split across several calls and the answers merged afterwards.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">Rate limits and input-token throughput, because the full manual is re-sent at full price on every request; cache the manual prefix and raise limits before launch.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-7">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">model quality does not degrade with volume, and Opus would be slower and costlier</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">is not a Claude-architecture component, and nothing suggests it is the bottleneck</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">40 pages fits comfortably in context</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">At 40x the volume, the binding constraint is token throughput against rate limits and cost. The large identical prefix is a perfect caching candidate: cached reads cost a fraction of normal input and reduce pressure on input-token limits. Raising limits ahead of a known spike is standard capacity planning.</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 1: End-to-End Architecture Evaluation</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q8" data-qnum="8" data-correct="[2]">
+    <div class="question-body">
+      <div class="question-stem"><p>An internal HR assistant answers employee questions by retrieving from a document store that contains both general policies and individual salary letters. Every employee uses the same retrieval index and service account. Which requirement does this architecture fail first?</p></div>
+      <div class="choices-section" id="choices-8">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Latency, because salary letters are large scanned documents that slow down retrieval for everyone.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">Scalability, because a single shared index cannot serve thousands of employees concurrently; the index should be sharded by department to spread the query load.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Access control, because retrieval is not filtered by the requesting user’s permissions, so salary letters can appear in anyone’s answers.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">Maintainability, because policies change often and a shared index makes updates risky; separate indexes per policy area would make updates safer and faster.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-8">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">is not supported by anything in the scenario</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">one index scales fine</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">A shared index under one service account means retrieval returns whatever is most relevant, regardless of who is asking. Permissions must be enforced at retrieval time (filter by the user’s entitlements) or by separate indexes, never by asking the model not to reveal things.</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">is a real but secondary concern</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 1: End-to-End Architecture Evaluation</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q9" data-qnum="9" data-correct="[3]">
+    <div class="question-body">
+      <div class="question-stem"><p>A design for a document-processing pipeline has a single Claude call that receives an uploaded PDF, extracts fields, validates them against business rules, writes them to the ERP system, and emails a confirmation. The team needs to add new validation rules monthly and audit which rule rejected a document. Which change best improves maintainability and auditability?</p></div>
+      <div class="choices-section" id="choices-9">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">List all validation rules in the system prompt as a numbered list and require Claude to cite the rule number for every rejection, which provides an audit trail.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">Move to a larger model so that the single call can apply more validation rules reliably, and record the model’s stated reason for each rejection in the logs.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Run the single call twice and compare the outputs, flagging documents where the two runs disagree, which shows where rules are being applied inconsistently.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">Split into stages: Claude extracts into a schema; deterministic code applies versioned business rules and logs each decision; a separate step writes and emails.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-9">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">keeps rules in the prompt, where application is probabilistic and audit evidence is the model’s own claim</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">does not fix the coupling</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">doubles cost without making rules auditable</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">Business rules that change monthly and must be audited belong in versioned, deterministic code with logging. Claude does what it is good at (extraction into structured output). Separating the write and email steps also isolates side effects.</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 1: End-to-End Architecture Evaluation</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q10" data-qnum="10" data-correct="[0]">
+    <div class="question-body">
+      <div class="question-stem"><p>A research assistant runs an orchestrator that spawns up to 20 parallel subagents per query, each with web search. Under a load test of 100 concurrent queries, the system degrades. Which component most likely fails first?</p></div>
+      <div class="choices-section" id="choices-10">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">The shared rate limit and concurrency budget, since 100 queries can fan out to 2,000 concurrent model and search calls.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">The orchestrator’s context window, because coordinating 20 subagents per query fills it with results.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">The final synthesis step, because merging 20 subagent reports produces output too long for a single response, so synthesis should be split into several calls.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">The web search tool’s result formatting, because inconsistent result formats from 20 parallel searches make the subagents fail when the load increases.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-10">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">Fan-out multiplies load. 100 queries times 20 subagents produces up to 2,000 simultaneous calls, which exhausts rate limits and concurrency first. Mitigations include capping fan-out per query, a global concurrency limiter with queueing, and adapting subagent count to query complexity.</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">each orchestrator holds only its own query</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">and D are not load-sensitive</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 1: End-to-End Architecture Evaluation</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q11" data-qnum="11" data-correct="[0]">
+    <div class="question-body">
+      <div class="question-stem"><p>A customer-facing chatbot passes the user’s raw message into a prompt that also contains the customer’s account data and an internal tool that can issue refunds. Which part of this architecture fails first under an adversarial-user condition?</p></div>
+      <div class="choices-section" id="choices-11">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">The refund tool, because a manipulated model can call it; refunds need server-side policy checks and limits that do not depend on the model.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">The account data, because including it in every prompt uses many tokens and gives attackers more material, so it should be summarized before each turn.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">The response format, because free-text answers can be manipulated into leaking data, so all responses should be forced into a fixed JSON template.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">The model tier, because a smaller model is easier to manipulate.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-11">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">Under adversarial input, the model’s behavior cannot be fully trusted. The component that turns manipulation into harm is the side-effecting refund tool. The fix is enforcement outside the model: amount caps, eligibility checks against order data, and approval for exceptions.</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">is a cost concern</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">is irrelevant to the trust condition</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">a larger model does not remove the risk</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 1: End-to-End Architecture Evaluation</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q12" data-qnum="12" data-correct="[3]">
+    <div class="question-body">
+      <div class="question-stem"><p>A logistics company wants an architecture that reads delivery-exception emails, decides on a resolution, updates the shipment system, and learns from dispatcher corrections. The proposal has no step where dispatcher corrections are captured. Which property of an end-to-end architecture is missing?</p></div>
+      <div class="choices-section" id="choices-12">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Output formatting: resolutions should follow a fixed template so that dispatchers can review them faster and the shipment system can parse them reliably.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">Input normalization: delivery-exception emails should be cleaned and converted into a standard format before Claude reads them, so resolutions become consistent.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Horizontal scaling: the pipeline should run on auto-scaling workers.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">The feedback loop: dispatcher corrections should be captured, labeled, and fed into evaluation sets and prompt revisions.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-12">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">A, B, and C are generic concerns that the scenario does not point to; the stated requirement, learning from corrections, maps directly to the feedback stage.</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">A, B, and C are generic concerns that the scenario does not point to; the stated requirement, learning from corrections, maps directly to the feedback stage.</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">A, B, and C are generic concerns that the scenario does not point to; the stated requirement, learning from corrections, maps directly to the feedback stage.</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">An end-to-end architecture covers input, processing, output, and feedback. Without capturing corrections, the system cannot measure its error rate or improve, and regressions go unnoticed.</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 1: End-to-End Architecture Evaluation</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q13" data-qnum="13" data-correct="[3]">
+    <div class="question-body">
+      <div class="question-stem"><p>A bank needs to process mortgage applications through a fixed regulated sequence: verify identity, pull credit, calculate debt-to-income, and produce a decision package for an underwriter. Every application must follow the same steps in the same order, and auditors review each step. Which pattern fits best?</p></div>
+      <div class="choices-section" id="choices-13">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">A multi-agent system where specialized agents for identity, credit, and income negotiate the order of steps based on what each application needs.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">A single augmented-LLM call with all verification tools available.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">A fully autonomous agent that decides which steps to run for each application, since it can skip steps that are unnecessary and finish simple applications faster.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">A workflow: a fixed sequence of steps, with Claude used inside specific steps such as document extraction and package drafting.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-13">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">and C introduce path variability that auditors would have to reason about and that adds no value</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">gives the model freedom over a sequence that must be fixed</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">When the path is known, fixed, and audited, a workflow gives predictability and step-level observability. Claude adds value inside steps, not in choosing the path.</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 1: Architectural Pattern Selection</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q14" data-qnum="14" data-correct="[0]">
+    <div class="question-body">
+      <div class="question-stem"><p>A software company wants an assistant that investigates production incidents. The steps vary widely: sometimes it needs logs, sometimes metrics, sometimes recent deploys, and the number of steps cannot be predicted. Which pattern fits best?</p></div>
+      <div class="choices-section" id="choices-14">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">An agentic pattern where the model chooses tools based on what it finds, with read-only tools and a step budget.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">A Skills-only pattern that packages the team’s incident runbooks, so the model follows the documented procedure without needing live tool access.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">A fixed workflow that runs every diagnostic step in a set order for each incident.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">A single prompt with all recent logs, metrics, and deploy history pasted in, so the model can see everything at once and find the cause in one pass.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-14">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">Open-ended investigation with an unpredictable path is the textbook case for an agent. Risk is controlled through read-only tools, budgets, and escalation rather than by fixing the path.</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">a Skill packages instructions; without tools the assistant cannot gather evidence</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">wastes time and tokens running irrelevant steps</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">cannot fit all logs and cannot adapt</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 1: Architectural Pattern Selection</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q15" data-qnum="15" data-correct="[2]">
+    <div class="question-body">
+      <div class="question-stem"><p>Five product teams each build Claude features that need to format financial figures according to the company’s reporting standard. The standard changes twice a year. Governance wants one place to update it. Which pattern best meets the reuse and governance constraint?</p></div>
+      <div class="choices-section" id="choices-15">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Ask each team to build a validation agent that checks figures against the standard.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">Copy the reporting standard into each team’s system prompt, and ask the finance team to send an update to all five teams whenever the standard changes.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Package the standard as a shared Skill that each team’s application loads, owned and versioned by the finance team.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">Fine-tune a model on examples of correctly formatted figures, so the standard is built into the model and teams do not need to include it in prompts.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-15">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">multiplies inconsistency</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">creates five copies that drift</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">A Skill packages instructions and resources for reuse. A single owned, versioned Skill gives one update point and loads only when needed, so it does not cost context until relevant.</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">is slow to update and not a standard way to package changing rules</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 1: Architectural Pattern Selection</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q16" data-qnum="16" data-correct="[2]">
+    <div class="question-body">
+      <div class="question-stem"><p>A marketing team wants a tool that rewrites product descriptions into a brand voice. Each request is independent, has a single input and output, and needs no external data. Which pattern is the simplest that works?</p></div>
+      <div class="choices-section" id="choices-16">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">An autonomous agent with web search, so it can look up current brand campaigns and competitor descriptions before rewriting each product description.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">A workflow with several sequential refinement steps (draft, tone check, polish, final review), so quality is improved at each stage before delivery.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">An augmented LLM: one Claude call with a clear system prompt and a few examples.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">A writer agent and a critic agent working together, so that every rewrite is reviewed against the brand voice before it is returned to the marketing team.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-16">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">A, B, and D add latency, cost, and failure modes without a stated requirement that calls for them.</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">A, B, and D add latency, cost, and failure modes without a stated requirement that calls for them.</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">Start with the simplest pattern that meets requirements. A single well- prompted call handles independent, self-contained transformations. Add complexity only when evaluation shows it is needed.</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">A, B, and D add latency, cost, and failure modes without a stated requirement that calls for them.</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 1: Architectural Pattern Selection</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q17" data-qnum="17" data-correct="[0]">
+    <div class="question-body">
+      <div class="question-stem"><p>A healthcare provider wants an agent that can read patient records, draft care-plan suggestions, and place pharmacy orders. Compliance says the model must never place an order without clinician sign-off, and every suggestion must trace to chart data. Which design best establishes the delegation boundary?</p></div>
+      <div class="choices-section" id="choices-17">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">An agent with read and draft tools only; ordering stays in a clinician workflow step that requires sign-off, and drafts must cite chart entries.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">A fixed workflow that places the pharmacy order automatically once the care-plan draft passes a completeness check, with the clinician notified afterwards.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">An agent with all three tools, and a system prompt rule requiring it to ask the clinician for confirmation before placing any pharmacy order.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">A Skill containing pharmacy and prescribing rules, loaded by an agent that has ordering access, so the agent applies the rules correctly before ordering.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-17">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">The boundary is enforced structurally: the agent does not hold the ordering capability at all. Ordering happens in a workflow step that requires sign-off. Citation requirements give traceability.</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">removes the human</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">relies on a prompt instruction for an irreversible, high-stakes action</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">adds knowledge but leaves the dangerous capability in the agent’s hands</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 1: Architectural Pattern Selection</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q18" data-qnum="18" data-correct="[3]">
+    <div class="question-body">
+      <div class="question-stem"><p>A company is choosing between a workflow and an agent for an invoice-matching task. In tests, 92% of invoices match a purchase order on the first lookup, and the rest need a varied search across vendors and amendments. Which design best balances predictability and flexibility?</p></div>
+      <div class="choices-section" id="choices-18">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Use a workflow for every invoice and send all unmatched invoices to the accounts payable team, since humans resolve exceptions most reliably.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">Use two independent agents on every invoice and accept a match only when both agree, which increases confidence on the difficult cases.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Use an agent for every invoice, since it handles both easy and hard cases and keeps a single code path that is simpler to maintain and monitor.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">A deterministic workflow for the common path, an agent with read-only search for exceptions, and human review for what the agent cannot resolve.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-18">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">sends 8% to humans when much of it could be resolved automatically</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">doubles cost without addressing the split</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">pays agent cost and variability on the easy 92%</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">Route the predictable majority through a cheap, auditable workflow, and reserve agentic flexibility for the variable minority. This is a common production pattern.</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 1: Architectural Pattern Selection</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q19" data-qnum="19" data-correct="[0]">
+    <div class="question-body">
+      <div class="question-stem"><p>An orchestrator splits a market-research request into five subagents: one per competitor. Each subagent returns a free-text summary. The orchestrator then must build a comparison table of pricing, features, and market share. Results are often inconsistent and hard to compare. Where does the decomposition fail?</p></div>
+      <div class="choices-section" id="choices-19">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Result synthesis: subagents return free text, so the orchestrator cannot align fields; they should return a shared schema with citations.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">Too few subagents: adding a separate subagent per data type (pricing, features, market share) would give the orchestrator cleaner inputs for the table.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Context sharing: the subagents should share one context window so each can see what the others found and keep their summaries consistent.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">The orchestrator’s model: a smaller, faster model would follow the table format more strictly and produce more consistent comparisons.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-19">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">The decomposition is fine (one subagent per competitor), but the contract between subagent and orchestrator is missing. A structured output schema makes synthesis reliable and makes gaps visible.</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">more subagents does not fix format</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">defeats the purpose of context isolation</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">is unrelated</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 1: Orchestrator and Subagent Decomposition</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q20" data-qnum="20" data-correct="[3]">
+    <div class="question-body">
+      <div class="question-stem"><p>A code-migration orchestrator assigns each of 40 files to a subagent. If a subagent fails, the orchestrator retries the whole job from the beginning. Jobs often take hours and fail late. Which change best meets the error-recovery requirement?</p></div>
+      <div class="choices-section" id="choices-20">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Use a larger model for the orchestrator so that it makes fewer planning mistakes, which reduces the number of late failures that trigger a full restart.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">Increase every subagent’s timeout so that slow files have more time to finish, which reduces the number of failures that trigger a restart.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Remove the subagents and process all 40 files in one context.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">Track per-file task state durably; on failure, retry only the failed subtask with bounded retries, and send persistent failures to a human.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-20">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">does not change recovery behavior</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">treats a symptom</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">loses parallelism and risks context overflow</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">Recovery should happen at the task boundary. Durable per-task state lets the system resume rather than restart, and bounded retries with escalation prevent loops.</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 1: Orchestrator and Subagent Decomposition</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q21" data-qnum="21" data-correct="[2]">
+    <div class="question-body">
+      <div class="question-stem"><p>An operations team cannot tell which subagent produced a wrong figure in a final report. Logs show only the orchestrator’s input and final output. Which requirement does the design fail?</p></div>
+      <div class="choices-section" id="choices-21">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Latency: the orchestrator waits too long for subagents and fills in missing figures itself, so subagent timeouts should be increased.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">Cost efficiency: the system spends too much on subagents, so it should use fewer of them, which also makes it easier to see where errors come from.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Observability: each subagent call needs a trace with its input, tool calls, output, and a correlation ID linking it to the parent task.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">Scalability: the system cannot handle enough reports, so errors appear when many subagents run at once and the orchestrator mixes up their results.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-21">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">The scenario describes an inability to attribute errors, which is an observability failure, not a scale, cost, or latency problem.</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">The scenario describes an inability to attribute errors, which is an observability failure, not a scale, cost, or latency problem.</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">Multi-agent systems need distributed tracing. Without per-subagent spans, root-cause analysis is guesswork.</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">The scenario describes an inability to attribute errors, which is an observability failure, not a scale, cost, or latency problem.</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 1: Orchestrator and Subagent Decomposition</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q22" data-qnum="22" data-correct="[1]">
+    <div class="question-body">
+      <div class="question-stem"><p>An orchestrator gives three subagents overlapping tasks: “research the company’s history”, “research its founders”, and “research its early products”. The final report repeats the same facts three times, and the subagents spent tokens duplicating searches. Where does the decomposition fail?</p></div>
+      <div class="choices-section" id="choices-22">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Output length: the final report should be capped at a shorter length, which forces the orchestrator to remove repeated facts during synthesis.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">Task boundaries: the subtasks overlap, so the orchestrator should define distinct scopes with explicit exclusions and expected outputs.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Control flow: the three subagents should run one after another.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">Tooling: the subagents need more specialized search tools, so that each one finds different sources and the report contains less repetition.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-22">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">hides the symptom</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">Overlapping scopes cause duplication. Clear subtask definitions (objective, scope, what is out of scope, output format) are the orchestrator’s main job.</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">sequencing does not remove overlap and loses parallelism</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">does not address overlap</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 1: Orchestrator and Subagent Decomposition</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q23" data-qnum="23" data-correct="[1]">
+    <div class="question-body">
+      <div class="question-stem"><p>A team designs a pipeline where subagent B needs subagent A’s output, and subagent C needs B’s output. They run all three in parallel to save time, and C frequently fails with missing inputs. Where does the design fail?</p></div>
+      <div class="choices-section" id="choices-23">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Model tier: subagent C should use a more capable model so that it can infer the missing inputs when B’s output is incomplete.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">Control flow: dependent tasks were run in parallel; dependencies must run in sequence, or be restructured so only independent tasks run together.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Result synthesis: the orchestrator should merge partial results from B and C, using placeholders where A’s output has not arrived yet.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">Tool permissions: subagent C probably lacks permission to read B’s output location, so it should be granted access to the shared workspace.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-23">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">The failure is a missing-input race, which is a control- flow issue, not synthesis, permissions, or model choice.</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">Parallelism only helps for independent tasks. A dependency chain must be ordered, or redesigned so each task has its inputs before it starts.</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">The failure is a missing-input race, which is a control- flow issue, not synthesis, permissions, or model choice.</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">The failure is a missing-input race, which is a control- flow issue, not synthesis, permissions, or model choice.</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 1: Orchestrator and Subagent Decomposition</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q24" data-qnum="24" data-correct="[1]">
+    <div class="question-body">
+      <div class="question-stem"><p>A legal research system uses one orchestrator and ten subagents. The orchestrator passes its entire 150k-token conversation history to every subagent “so they have full context”. Costs are high and subagent answers drift off-topic. What is the best correction?</p></div>
+      <div class="choices-section" id="choices-24">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Move to a model with a larger context window.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">Give each subagent only its task brief and the specific material it needs, and have it return a compact result.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Keep passing the full history, but add an instruction telling each subagent to ignore anything unrelated to its assigned research question.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">Reduce the number of subagents from ten to three, so the full history is copied fewer times and total cost drops by roughly two thirds.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-24">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">pays more for the same problem</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">A key benefit of subagents is context isolation. Passing full history removes that benefit, multiplies cost ten-fold, and dilutes focus.</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">asks the model to ignore what should not have been sent</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">reduces parallelism without fixing the cause</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 1: Orchestrator and Subagent Decomposition</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q25" data-qnum="25" data-correct="[3]">
+    <div class="question-body">
+      <div class="question-stem"><p>A call center handles 40,000 calls a month. Two proposals compete for a fixed budget: (1) real- time agent assist that suggests answers during calls, projected to cut handle time by 15%; (2) after-call summarization projected to save 90 seconds of wrap-up per call. Average handle time is 8 minutes and wrap-up is 2 minutes. Which proposal delivers more time savings per month?</p></div>
+      <div class="choices-section" id="choices-25">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Proposal 1, saving about 48,000 minutes a month, because shorter calls also reduce customer wait times, which makes it more valuable overall.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">Proposal 1, saving about 72,000 minutes a month, because a 15% handle-time cut applies to the full 10 minutes of each call including wrap-up.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">The proposals are equal, since both save a little over a minute per call, so the choice should be made on implementation cost alone.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">Proposal 2, saving about 60,000 minutes a month.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-25">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">states proposal 1’s savings correctly but it is the smaller number</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">and C are calculation errors</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">Proposal 1 saves 15% of 8 minutes = 1.2 minutes per call, or 48,000 minutes a month. Proposal 2 saves 1.5 minutes per call, or 60,000 minutes a month. Summarization is also asynchronous, lower risk, and cheaper to run.</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 1: Value-Based Architectural Decisions</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q26" data-qnum="26" data-correct="[2]">
+    <div class="question-body">
+      <div class="question-stem"><p>A company’s SLA requires 95% of chatbot replies within 3 seconds. A proposal adds a second “quality review” Claude call after every reply, which raises accuracy by 2% but adds 2.5 seconds. Which decision is best?</p></div>
+      <div class="choices-section" id="choices-26">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Adopt it, because accuracy matters most for customer trust.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">Switch the main model to a smaller, faster tier to free up latency budget, then add the review call so total latency stays under 3 seconds.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Reject it as proposed because it breaks the SLA; apply the review only to high-risk intents, or run it asynchronously to flag replies.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">Adopt it now and renegotiate the SLA with the business afterwards, using the accuracy improvement as the justification for the longer response time.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-26">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">and D ignore a binding constraint</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">might degrade the base quality more than the review improves it, and nothing supports that trade</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">Value decisions work within stated ceilings. The SLA is binding, so the option must fit it. Targeting the review where risk is highest, or moving it off the critical path, keeps most of the benefit without breaking the SLA.</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 1: Value-Based Architectural Decisions</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q27" data-qnum="27" data-correct="[0]">
+    <div class="question-body">
+      <div class="question-stem"><p>A firm must choose one of three Claude projects with similar costs. Project X automates a task that two analysts spend 10% of their time on. Project Y reduces errors in a billing process where errors cost $400,000 a year. Project Z adds a chatbot that leadership finds exciting but has no defined metric. Which is the strongest value-based choice?</p></div>
+      <div class="choices-section" id="choices-27">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Project Y, because it targets a large, measurable business outcome.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">Run all three projects at a third of the budget each.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Project Z, because strong executive sponsorship drives adoption across the organization, which usually matters more than a predefined metric.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">Project X, because automating any recurring task delivers compounding returns over time, and it is the easiest of the three to measure.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-27">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">Choose the option with the largest measurable impact for the cost. Y addresses a quantified $400k annual loss. X’s value is small (0.2 FTE). Z has no metric to evaluate.</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">spreads resources and risks delivering none</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">has no measurable value</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">overstates a small gain</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 1: Value-Based Architectural Decisions</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q28" data-qnum="28" data-correct="[0]">
+    <div class="question-body">
+      <div class="question-stem"><p>A team can cut monthly model spend by 60% by moving a summarization workload from Opus to Haiku. Evaluation shows the summaries drop below the quality floor for long technical documents but stay above it for short ones. What is the best decision?</p></div>
+      <div class="choices-section" id="choices-28">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Route short documents to Haiku and long technical ones to a higher tier, checked against the quality floor for each group.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">Move all documents to Haiku to capture the full 60% saving, and accept slightly lower quality on long documents as a reasonable trade-off.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Keep all documents on Opus, because any quality drop on technical documents could damage trust, and the saving is not worth the risk.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">Let users choose the model for each document, since they know best whether a document needs the higher-quality summary.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-28">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">Routing by segment captures most of the savings while respecting the quality floor where it binds. Value decisions should be segment-aware, and the routing must be checked by evaluation.</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">violates the quality floor</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">gives up savings that are safe to take</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">is not an architectural decision</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 1: Value-Based Architectural Decisions</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q29" data-qnum="29" data-correct="[0]">
+    <div class="question-body">
+      <div class="question-stem"><p>Leadership asks for a Claude feature that “transforms” customer onboarding. Discovery shows onboarding takes 14 days, mainly waiting for document verification that a human team does in batches. Which proposal targets the business value pillar most directly?</p></div>
+      <div class="choices-section" id="choices-29">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Claude-assisted document checks as documents arrive, with humans reviewing exceptions.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">A sentiment-analysis dashboard for onboarding emails.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">An onboarding FAQ chatbot that answers common questions instantly, which reduces the number of support tickets and improves the customer experience.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">A redesigned onboarding web page with clearer instructions and a progress tracker, so customers understand where they are in the 14-day process.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-29">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">Value should map to the bottleneck. The delay comes from batch document verification, so speeding that step changes the outcome. The others do not touch the constraint.</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">B, C, and D may help experience at the margins but do not address the 14-day wait.</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">B, C, and D may help experience at the margins but do not address the 14-day wait.</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">B, C, and D may help experience at the margins but do not address the 14-day wait.</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 1: Value-Based Architectural Decisions</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q30" data-qnum="30" data-correct="[1]">
+    <div class="question-body">
+      <div class="question-stem"><p>A product manager proposes adding extended thinking to every request in a high-volume classification service to “improve quality”. Current accuracy is 98.5% against a 98% target, and cost per request is the main business metric. What is the best decision?</p></div>
+      <div class="choices-section" id="choices-30">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Enable extended thinking for all requests, because higher accuracy reduces downstream errors and the extra cost is small for a classification task.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">Decline the change: the quality target is already met, and it would raise cost and latency on the metric the business cares about.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Enable extended thinking and move to a larger model at the same time, so the service has a wider accuracy margin above the 98% target.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">Enable thinking for a random half of requests, so the team can collect data on whether it improves accuracy before deciding.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-30">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">and C add cost without business need</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">When the binding requirement (quality floor) is already met, adding cost for unneeded quality reduces value. Optimize the metric that matters while holding the floor.</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">adds cost and variability without a hypothesis to test</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 1: Value-Based Architectural Decisions</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q31" data-qnum="31" data-correct="[3]">
+    <div class="question-body">
+      <div class="question-stem"><p>A European insurer requires all model inputs to be processed within its existing cloud provider account in an EU region, where it already holds compliance attestations. It also wants the latest Claude features. Which statement is correct?</p></div>
+      <div class="choices-section" id="choices-31">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Use the Anthropic API for processing and copy all inputs and outputs into the insurer’s cloud account afterwards, so the records stay within the boundary.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">Choose any surface, because all surfaces offer identical features and data handling, so the decision can be based on price alone.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Use the Anthropic API with a zero-data-retention arrangement, because data that is never stored cannot breach residency rules, and all features stay available.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">Use Claude through the insurer’s cloud provider in an EU region; residency is binding, and the insurer accepts that some features may arrive later.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-31">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">still sends inputs outside the boundary</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">is false; surfaces differ in features and data handling</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">zero data retention controls retention, not processing location</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">Residency within an existing cloud boundary is a hard constraint, so the cloud provider surface is required. The trade-off is that feature availability on third-party surfaces can lag the first-party API.</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 1: Deployment Surface and Agent Runtime Selection</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q32" data-qnum="32" data-correct="[2]">
+    <div class="question-body">
+      <div class="question-stem"><p>A startup with a small platform team wants to run long-running agents with file and code execution, and does not want to operate sandboxes, session storage, or scaling infrastructure. Data residency is not a constraint. Which runtime best fits?</p></div>
+      <div class="choices-section" id="choices-32">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">A custom Messages API loop with a local Docker container per user.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">Headless Claude Code running on developer machines, which is fast to set up and lets the team iterate on agent behavior quickly.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Claude Managed Agents, where Anthropic hosts the agent loop, sandboxed execution, and session state.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">A self-hosted Agent SDK deployment on the team’s own Kubernetes cluster, which gives full control over scaling and session storage as the product grows.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-32">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">and D make the team own exactly what it wants to avoid</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">is not a production hosting model</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">The constraint is operational ownership. A managed agent runtime offloads hosting, sandboxing, and session state, which matches a small team with no residency constraint.</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 1: Deployment Surface and Agent Runtime Selection</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q33" data-qnum="33" data-correct="[3]">
+    <div class="question-body">
+      <div class="question-stem"><p>A defense contractor must keep all data, including agent session state and tool outputs, inside its own network. It wants agentic workflows with tools. Which runtime choice best satisfies the constraint?</p></div>
+      <div class="choices-section" id="choices-33">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Any runtime, provided the system prompt instructs the agent not to store data and session logs are deleted at the end of each day.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">A browser-extension agent that runs locally on employee machines and sends requests directly to a public model endpoint, avoiding any server-side storage.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Claude Managed Agents on the Anthropic API, because the hosted runtime provides strong sandboxing and isolation that satisfies most data-custody policies.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">A self-hosted agent runtime (Agent SDK or headless Claude Code) in the contractor’s environment, calling Claude through an approved surface.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-33">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">a prompt instruction cannot enforce data custody</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">is clearly non-compliant</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">places session state and execution in Anthropic-hosted infrastructure</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">When data custody requires session state and tool execution to stay in your environment, self-hosting the agent runtime keeps state and sandboxes under your control. The trade-off is owning operations.</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 1: Deployment Surface and Agent Runtime Selection</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q34" data-qnum="34" data-correct="[2]">
+    <div class="question-body">
+      <div class="question-stem"><p>A company’s agent must call internal systems and needs a simple stateless request-response pattern: classify a ticket, return a label, done. The team is debating Claude Managed Agents versus a direct Messages API call. Which is most appropriate?</p></div>
+      <div class="choices-section" id="choices-34">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Claude Managed Agents, because a hosted runtime makes it easier to add features later, even if the current task is simple.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">Headless Claude Code, because it can read and edit files, which allows the classifier to update tickets directly in the internal system.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">A direct Messages API call, because it is a single stateless call with no need for a hosted session, sandbox, or long-running loop.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">An agent-to-agent handoff to a specialist classification agent, so ticket routing logic stays separate from the calling application.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-34">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">and B add infrastructure and latency without benefit</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">Match the runtime to the task. A single classification call needs no session state or sandbox; a direct API call is simplest, cheapest, and lowest latency.</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">adds a second agent for no reason</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 1: Deployment Surface and Agent Runtime Selection</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q35" data-qnum="35" data-correct="[1]">
+    <div class="question-body">
+      <div class="question-stem"><p>A global retailer already runs all workloads on Microsoft Azure, has negotiated committed spend there, and requires procurement through existing vendor contracts. Which deployment surface consideration is decisive?</p></div>
+      <div class="choices-section" id="choices-35">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Deploy a self-hosted open-source model on Azure instead, which satisfies the procurement constraint without depending on any external model provider.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">Use Claude through Microsoft Foundry, since procurement and operational constraints favor the existing cloud; confirm the needed models and features are available.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Use the Anthropic API because it is the default surface with the newest features, and handle procurement through a separate contract outside Azure.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">Use Google Vertex AI because it typically offers lower latency in the retailer’s main regions, which matters more than the procurement channel.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-35">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">abandons Claude without reason</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">Procurement and operational constraints can decide the surface. Using the existing cloud relationship satisfies them, but you must confirm model and feature availability on that surface before committing.</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">ignores the stated constraint</div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">contradicts the Azure requirement</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 1: Deployment Surface and Agent Runtime Selection</div>
+      </div>
+    </div>
+  </div>
+  <div class="question-card" id="q36" data-qnum="36" data-correct="[3]">
+    <div class="question-body">
+      <div class="question-stem"><p>A team chooses a cloud provider surface for residency reasons. Midway through the project, the product team wants to use a newly released Claude feature that is currently available only on the Anthropic API. What is the right response?</p></div>
+      <div class="choices-section" id="choices-36">
+        <div class="choice-row" data-idx="0" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">A.</span><div class="choice-text">Ask the cloud provider’s support team to enable the feature on the existing deployment through a configuration change.</div></div>
+        <div class="choice-row" data-idx="1" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">B.</span><div class="choice-text">Use the Anthropic API for the new feature only, sending just the requests that need it, while keeping all other traffic on the cloud provider surface.</div></div>
+        <div class="choice-row" data-idx="2" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">C.</span><div class="choice-text">Move to the Anthropic API immediately, because the new feature delivers business value now, and residency can be handled with contractual terms later.</div></div>
+        <div class="choice-row" data-idx="3" onclick="selectChoice(this)"><div class="choice-ctrl"></div><span class="choice-letter">D.</span><div class="choice-text">Keep the current surface, record the feature gap in the decision record, design around it, and plan adoption when the surface supports it.</div></div>
+      </div>
+      <div class="explanations-section quiz-hidden" id="expls-36">
+        <div class="expl-block" data-idx="0"><div class="expl-badge">A</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">assumes a configuration switch exists, which is not how feature rollout works</div></div></div>
+        <div class="expl-block" data-idx="1"><div class="expl-badge">B</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">and C break residency. Domain 2: Claude Models, Prompting, and Context Engineering (13%)</div></div></div>
+        <div class="expl-block" data-idx="2"><div class="expl-badge">C</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text"></div></div></div>
+        <div class="expl-block" data-idx="3"><div class="expl-badge">D</div><div class="expl-body"><div class="expl-label">Explanation</div><div class="expl-text">A hard compliance constraint outranks a feature preference. The gap is an accepted trade-off of the surface choice and should be documented, with a plan to adopt the feature later.</div></div></div>
+      </div>
+      <div class="key-learning-box quiz-hidden">
+        <div class="key-learning-label">💡 Key Learning Point</div>
+        <div class="key-learning-text">Domain 1: Deployment Surface and Agent Runtime Selection</div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

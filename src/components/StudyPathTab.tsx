@@ -280,6 +280,13 @@ function StudyPhases({
   // Step 1 — Study Guide sets (Part 4 practice + Part 5 mock)
   const sgPart4Set = sets.find(s => s.id === 'sg-ccar-p-part4-practice')
   const sgPart5Set = sets.find(s => s.id === 'sg-ccar-p-part5-mock')
+  const sgDomainSets = sets
+    .filter(s => /^sg-ccar-p-d\d+-practice$/.test(s.id))
+    .sort((a, b) => {
+      const na = parseInt(a.id.replace(/^sg-ccar-p-d(\d+)-practice$/, '$1'))
+      const nb = parseInt(b.id.replace(/^sg-ccar-p-d(\d+)-practice$/, '$1'))
+      return na - nb
+    })
 
   // Step 2 — Extra practice: everything that is NOT the Study Guide sets
   const extraDomainSets = sets.filter(s => s.id.startsWith('domain-'))
@@ -309,7 +316,7 @@ function StudyPhases({
       week: 'Weeks 2–3',
       icon: '✏️',
       title: 'Practice by Domain — Part 4',
-      desc: `Work through the ${sgPart4Set?.questionCount ?? 200} practice questions from Part 4 of the Complete Study Guide. These questions cover all 7 exam domains with full per-choice explanations. For each question: cover the answer, pick your answer, then read the full explanation — especially why each wrong option fails.`,
+      desc: `200 practice questions from Part 4 of the Complete Study Guide, covering all 7 exam domains with full per-choice explanations. Practice the full set in one go, or pick individual domains to focus on one area at a time.`,
       status: 'pending' as const,
     },
     {
@@ -393,19 +400,46 @@ function StudyPhases({
                 </button>
               )}
 
-              {/* Phase 2: Study Guide Part 4 */}
+              {/* Phase 2: Study Guide Part 4 — domain sets + full set */}
               {ph.num === 2 && (
-                sgPart4Set ? (
-                  <div className="flex flex-wrap gap-2">
-                    <button
-                      onClick={() => onStartSet(sgPart4Set, 'practice')}
-                      className="text-xs bg-white border border-violet-200 text-violet-700 font-medium px-3 py-1.5 rounded-lg hover:bg-violet-50 hover:border-violet-400 transition-colors"
-                    >
-                      {sgPart4Set.title} ({sgPart4Set.questionCount}Q)
-                    </button>
+                (sgPart4Set || sgDomainSets.length > 0) ? (
+                  <div className="space-y-3">
+                    {/* Domain-wise buttons */}
+                    {sgDomainSets.length > 0 && (
+                      <div>
+                        <div className="text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-2">By Domain</div>
+                        <div className="flex flex-wrap gap-2">
+                          {sgDomainSets.map(s => {
+                            const domNum = s.id.replace(/^sg-ccar-p-d(\d+)-practice$/, 'D$1')
+                            const shortTitle = s.title.replace(/^Part 4 – Domain \d+: /, '')
+                            return (
+                              <button
+                                key={s.id}
+                                onClick={() => onStartSet(s, 'practice')}
+                                className="text-xs bg-white border border-violet-200 text-violet-700 font-medium px-3 py-1.5 rounded-lg hover:bg-violet-50 hover:border-violet-400 transition-colors"
+                              >
+                                <span className="font-bold">{domNum}</span> · {shortTitle} <span className="text-violet-400">({s.questionCount}Q)</span>
+                              </button>
+                            )
+                          })}
+                        </div>
+                      </div>
+                    )}
+                    {/* Full set */}
+                    {sgPart4Set && (
+                      <div>
+                        <div className="text-[10px] font-bold text-gray-500 uppercase tracking-wider mb-2">Full Set</div>
+                        <button
+                          onClick={() => onStartSet(sgPart4Set, 'practice')}
+                          className="text-xs bg-violet-600 text-white font-semibold px-4 py-2 rounded-lg hover:bg-violet-700 transition-colors"
+                        >
+                          All 7 Domains — {sgPart4Set.questionCount}Q
+                        </button>
+                      </div>
+                    )}
                   </div>
                 ) : (
-                  <p className="text-xs text-gray-400">Part 4 practice set not found — run the extraction script first</p>
+                  <p className="text-xs text-gray-400">Part 4 sets loading…</p>
                 )
               )}
 
@@ -693,7 +727,7 @@ export function StudyPathTab({
 
   // Auto-rescan once if the Study Guide sets haven't been discovered yet
   const rescannedRef = useRef(false)
-  const sgMissing = !sets.some(s => s.id === 'sg-ccar-p-part4-practice')
+  const sgMissing = !sets.some(s => s.id === 'sg-ccar-p-part4-practice' || /^sg-ccar-p-d\d+-practice$/.test(s.id))
   useEffect(() => {
     if (sgMissing && onRescan && !rescannedRef.current) {
       rescannedRef.current = true
